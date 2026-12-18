@@ -1,0 +1,5 @@
+ajuste=27668.00
+ajuste_anterior=26520.25
+deslocamento=-285
+data=2026-12-17
+fonte=Pior Cote Black Arrow
