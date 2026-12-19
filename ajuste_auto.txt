@@ -1,5 +1,5 @@
-ajuste=27668.00
-ajuste_anterior=26520.25
+ajuste=28118.25
+ajuste_anterior=27668.00
 deslocamento=-285
-data=2026-12-17
-fonte=Pior Cote Black Arrow
+data=2026-12-18
+fonte=CME Daily Bulletin 18/12/2026 (preliminar), MNQ MAR27
