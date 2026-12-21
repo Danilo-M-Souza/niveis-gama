@@ -110,38 +110,38 @@
 
   <header>
     <h1>Painel de <span>Níveis</span></h1>
-    <div class="meta">Segunda-feira, 21/12/2026 · Pregão B3 + CME · Gama e notícias automáticos · termômetros com delay declarado · DIs/calendário: leitura da manhã</div>
+    <div class="meta">Segunda-feira, 21/12/2026 · Pregão B3 + CME</div>
   </header>
 
   <!-- TERMÔMETROS -->
   <section class="thermo">
     <div class="tcard">
-      <div class="name">US 10Y <span class="badge delay" id="t-10y-badge">leitura 11:15</span></div>
+      <div class="name">US 10Y <span class="badge delay" id="t-10y-badge" title="Hora da última atualização">11:15</span></div>
       <div class="val" id="t-10y-val">5,021%</div>
-      <div class="chg up" id="t-10y-chg">+0,90% no dia · CBOE</div>
+      <div class="chg up" id="t-10y-chg">+0,90% no dia</div>
     </div>
     <div class="tcard">
-      <div class="name">DXY <span class="badge delay" id="t-dxy-badge">leitura 11:15</span></div>
+      <div class="name">DXY <span class="badge delay" id="t-dxy-badge" title="Hora da última atualização">11:15</span></div>
       <div class="val" id="t-dxy-val">105,80</div>
       <div class="chg down" id="t-dxy-chg">-0,17% no dia</div>
     </div>
     <div class="tcard">
-      <div class="name">VIX <span class="badge delay" id="t-vix-badge">leitura 11:15</span></div>
+      <div class="name">VIX <span class="badge delay" id="t-vix-badge" title="Hora da última atualização">11:15</span></div>
       <div class="val" id="t-vix-val">19,20</div>
       <div class="chg down" id="t-vix-chg">-2,06% no dia</div>
     </div>
     <div class="tcard">
-      <div class="name">WTI <span class="badge delay" id="t-wti-badge">leitura 11:15</span></div>
+      <div class="name">WTI <span class="badge delay" id="t-wti-badge" title="Hora da última atualização">11:15</span></div>
       <div class="val" id="t-wti-val">81,87</div>
       <div class="chg up" id="t-wti-chg">+1,46% no dia</div>
     </div>
     <div class="tcard">
-      <div class="name">USD/BRL <span class="badge delay" id="t-brl-badge">leitura 11:15</span></div>
+      <div class="name">USD/BRL <span class="badge delay" id="t-brl-badge" title="Hora da última atualização">11:15</span></div>
       <div class="val" id="t-brl-val">5,6650</div>
       <div class="chg down" id="t-brl-chg">-0,23% no dia</div>
     </div>
     <div class="tcard">
-      <div class="name">Ibov futuro <span class="badge delay" id="t-ibov-badge">leitura 11:15</span></div>
+      <div class="name">Ibov futuro <span class="badge delay" id="t-ibov-badge" title="Hora da última atualização">11:15</span></div>
       <div class="val" id="t-ibov-val">168.990</div>
       <div class="chg up" id="t-ibov-chg">+0,59% no dia</div>
     </div>
@@ -152,7 +152,7 @@
     <!-- LATERAL ESQUERDA: NOTÍCIAS -->
     <div class="col">
       <section class="card">
-        <h2><span class="title">Notícias</span> <span class="badge delay" id="news-badge">exemplo · ligando feed…</span></h2>
+        <h2><span class="title">Notícias</span> <span class="badge delay" id="news-badge" title="Hora da última atualização">—</span></h2>
         <div class="filter" data-filter-for="news-list">
           <button type="button" data-min="3" class="active">Só alto impacto ●●●</button>
           <button type="button" data-min="2">Médio+ ●●○</button>
@@ -170,7 +170,7 @@
       </section>
 
       <section class="card">
-        <h2><span class="title">Calendário econômico</span> <span class="badge">horário BRT</span></h2>
+        <h2><span class="title">Calendário econômico</span></h2>
         <div class="filter" data-filter-for="cal-table">
           <button type="button" data-min="3" class="active">Só alto impacto ●●●</button>
           <button type="button" data-min="2">Médio+ ●●○</button>
@@ -193,7 +193,7 @@
     <!-- CENTRO: DIFERENCIAL -->
     <div class="col">
       <section class="card">
-        <h2><span class="title">Mapa de gama — MNQ</span> <span class="badge calc">cálculo próprio · 15 min</span></h2>
+        <h2><span class="title">Mapa de gama — MNQ</span></h2>
         <div class="level call"><span class="lname">Call Wall</span><span class="lval" id="gama-call">28.162</span></div>
         <div class="level flipdia"><span class="lname">Gamma Flip do dia (0DTE)</span><span class="lval" id="gama-flip-dia">27.732</span></div>
         <div class="level flip"><span class="lname">Gamma Flip</span><span class="lval" id="gama-flip">27.347</span></div>
@@ -203,7 +203,7 @@
       </section>
 
       <section class="card">
-        <h2><span class="title">Ajuste CME — MNQ</span> <span class="badge calc">nível do dia</span></h2>
+        <h2><span class="title">Ajuste CME — MNQ</span></h2>
         <div class="level"><span class="lname">+1,50%</span><span class="lval" style="color:var(--orange)">28.540</span></div>
         <div class="level"><span class="lname">+0,75%</span><span class="lval" style="color:var(--lime)">28.329</span></div>
         <div class="level ajuste"><span class="lname">Ajuste (settlement)</span><span class="lval">28.118,25</span></div>
@@ -213,7 +213,7 @@
       </section>
 
       <section class="card">
-        <h2><span class="title">Ranges B3 — WING27</span> <span class="badge calc">estudo próprio · 75 pregões</span></h2>
+        <h2><span class="title">Ranges B3 — WING27</span></h2>
         <div class="ranges">
           <div class="range r2"><span class="pct">+1,50%</span><span class="pts">170.409</span></div>
           <div class="range neg r2"><span class="pct">-1,50%</span><span class="pts">165.373</span></div>
@@ -236,7 +236,7 @@
     <!-- LATERAL DIREITA: TÍTULOS + DIs -->
     <div class="col">
       <section class="card">
-        <h2><span class="title">Títulos — Treasuries</span> <span class="badge delay" id="tre-badge">leitura 11:15</span></h2>
+        <h2><span class="title">Títulos — Treasuries</span> <span class="badge delay" id="tre-badge" title="Hora da última atualização">11:15</span></h2>
         <table>
           <tr><th>Prazo</th><th>Yield</th><th>Var. dia</th></tr>
           <tr><td>US 2Y</td><td>4,84%</td><td class="up">+0,58%</td></tr>
@@ -248,7 +248,7 @@
       </section>
 
       <section class="card">
-        <h2><span class="title">Juros futuros — DI</span> <span class="badge delay">leitura da manhã</span></h2>
+        <h2><span class="title">Juros futuros — DI</span> <span class="badge delay" title="Hora da última atualização">11:06</span></h2>
         <table>
           <tr><th>Vencimento</th><th>Taxa</th><th>vs sexta</th></tr>
           <tr><td>jan/28</td><td>13,55%</td><td class="down">-4 pb</td></tr>
@@ -262,17 +262,26 @@
       </section>
 
       <section class="card">
-        <h2><span class="title">Leitura do dia</span> <span class="badge calc">síntese própria</span></h2>
+        <h2><span class="title">Leitura do dia</span></h2>
         <p style="font-size:13px;line-height:1.6">MNQ acima do gamma flip, regime de amortecimento, call wall <span id="leitura-call">28.162</span> como teto e ajuste 28.118 como base institucional. Na B3, DIs em queda sustentam o índice; ranges do ajuste marcam as zonas de decisão. 10Y subindo é o contrapeso a vigiar.</p>
       </section>
     </div>
   </div>
 
   <footer>
-    <b>Fontes e delay, sem esconder nada:</b>
-    Mapa de gama e ajuste = cálculo próprio sobre dados CBOE/CME, atualização a cada 15 min e às 20h05 ·
-    Ranges B3 = estudo próprio sobre dados oficiais B3 ·
-    Notícias ao vivo via RSS público (FinancialJuice direto; InfoMoney/CNBC via rss2json), manchete + link para a fonte, impacto classificado por palavras-chave · Termômetros/Treasuries via Yahoo Finance (delay da fonte, selo por card; USD/BRL via AwesomeAPI) com fallback rotulado 11:15 se a fonte bloquear o navegador · DIs e calendário seguem leitura da manhã/exemplo declarados ·
+    <b>Fontes e delay</b> — o selo de cada card mostra só a hora da última atualização (BRT); o detalhe fica aqui, sem esconder nada:
+    <ul style="margin:6px 0 6px 16px">
+      <li><b>Termômetros (10Y, DXY, VIX, WTI, Ibov):</b> Yahoo Finance, delay da fonte; leitura publicada em cotacoes.json e atualizada pela rotina a cada 15 min no pregão. Se a fonte bloquear, fica a última leitura com a hora no selo.</li>
+      <li><b>USD/BRL:</b> AwesomeAPI, ~tempo real, atualizado a cada 2 min.</li>
+      <li><b>Títulos (Treasuries 5Y/10Y/30Y):</b> índices CBOE via Yahoo, delay da fonte, mesma leitura dos termômetros; 2Y é leitura manual das 11:15 (sem símbolo gratuito confiável).</li>
+      <li><b>Notícias:</b> RSS público ao vivo (FinancialJuice direto; InfoMoney/CNBC via rss2json), manchete + link para a fonte original, recarrega a cada 5 min; impacto ● classificado por palavras-chave. Se o feed falhar, as manchetes de exemplo ficam rotuladas no card.</li>
+      <li><b>Calendário econômico:</b> horários em BRT, ordem Atual · Projeção · Anterior; valores marcados “ex.” são de exemplo até a fonte do calendário entrar.</li>
+      <li><b>Mapa de gama — MNQ:</b> cálculo próprio sobre a cadeia de opções da CBOE (atraso ~15 min), recalculado a cada 15 min no pregão americano e buscado pela página a cada minuto; registro de prova com critérios travados antes do pregão.</li>
+      <li><b>Ajuste CME — MNQ:</b> settlement oficial, nível do dia; ajuste novo vale das 20h de Brasília (reabertura da CME).</li>
+      <li><b>Ranges B3 — WING27:</b> estudo próprio sobre 75 pregões de dados oficiais da B3, a partir do ajuste anterior.</li>
+      <li><b>Juros futuros — DI:</b> leitura da manhã (11:06), ainda sem feed automático.</li>
+      <li><b>Leitura do dia:</b> síntese própria a partir dos cards acima.</li>
+    </ul>
     Conteúdo educacional, não é recomendação de investimento.
   </footer>
 
@@ -377,7 +386,7 @@
           '<span class="src">'+esc(it.fonte)+'</span><a href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.titulo)+'</a></li>';
       }).join('');
       var badge=document.getElementById('news-badge');
-      badge.textContent='ao vivo · RSS · '+horaBRT(new Date())+' BRT';
+      badge.textContent=horaBRT(new Date());
       badge.className='badge live';
       document.getElementById('news-note').textContent='Manchete + link para a fonte original ('+ok+' de 3 fontes responderam). Impacto ● classificado por palavras-chave — confira na fonte.';
       var ativo=document.querySelector('.filter[data-filter-for="news-list"] button.active');
@@ -411,7 +420,7 @@
     /* cotacoes.json publicado junto do gama_auto.txt (Yahoo nao manda CORS,
        entao o navegador nao le a fonte direto; mesma origem resolve) */
     var quando=new Date(j.gerado_em), idadeMin=(Date.now()-quando.getTime())/60000;
-    var selo='leitura '+horaBRT(quando)+' BRT · Yahoo delay';
+    var selo=horaBRT(quando);
     var mapa=[['t-10y',3,'%'],['t-dxy',2,''],['t-vix',2,''],['t-wti',2,''],['t-ibov',0,'']];
     mapa.forEach(function(m){var q=j.quotes[m[0]];if(q)setQuote(m[0],q.preco,q.chg_pct,m[1],m[2],selo);});
     ['tre-5y','tre-10y','tre-30y'].forEach(function(id){
@@ -434,14 +443,14 @@
       .catch(function(){
         /* sem cotacoes.json publicado: tenta Yahoo direto/proxy, fallback rotulado */
         mapa.forEach(function(m){
-          yahoo(m[1]).then(function(q){setQuote(m[0],q.preco,q.chg,m[2],m[3],'Yahoo · delay fonte');}).catch(function(){});
+          yahoo(m[1]).then(function(q){setQuote(m[0],q.preco,q.chg,m[2],m[3],horaBRT(new Date()));}).catch(function(){});
         });
         [['tre-5y','^FVX'],['tre-10y','^TNX'],['tre-30y','^TYX']].forEach(function(m){
           yahoo(m[1]).then(function(q){
             var v=document.getElementById(m[0]+'-val'),c=document.getElementById(m[0]+'-chg');
             if(v)v.textContent=fmtBR(q.preco,3)+'%';
             if(c&&q.chg!=null){c.textContent=(q.chg>=0?'+':'')+fmtBR(q.chg,2)+'%';}
-            var b=document.getElementById('tre-badge');b.textContent='Yahoo/CBOE · delay fonte';b.className='badge live';
+            var b=document.getElementById('tre-badge');b.textContent=horaBRT(new Date());b.className='badge live';
             document.getElementById('tre-note').textContent='5Y/10Y/30Y via Yahoo (indices CBOE, delay da fonte); 2Y segue leitura das 11:15.';
           }).catch(function(){});
         });
@@ -449,8 +458,8 @@
     /* USD/BRL: AwesomeAPI tem CORS aberto */
     fetch('https://economia.awesomeapi.com.br/last/USD-BRL',{cache:'no-store'})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-      .then(function(j){var d=j.USDBRL;setQuote('t-brl',parseFloat(d.bid),parseFloat(d.pctChange),4,'','AwesomeAPI · ~tempo real');})
-      .catch(function(){return yahoo('BRL=X').then(function(q){setQuote('t-brl',q.preco,q.chg,4,'','Yahoo · delay fonte');});})
+      .then(function(j){var d=j.USDBRL;setQuote('t-brl',parseFloat(d.bid),parseFloat(d.pctChange),4,'',horaBRT(new Date()));})
+      .catch(function(){return yahoo('BRL=X').then(function(q){setQuote('t-brl',q.preco,q.chg,4,'',horaBRT(new Date()));});})
       .catch(function(){});
   }
   carregarTermometros(); setInterval(carregarTermometros, 120000);
