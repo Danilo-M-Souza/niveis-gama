@@ -1,9 +1,9 @@
-call_wall=28062
-put_wall=27262
-gamma_flip=27152
-call_wall_dia=28062
-put_wall_dia=27262
-gamma_flip_dia=27451
+call_wall=28298
+put_wall=27287
+gamma_flip=27535
+call_wall_dia=28348
+put_wall_dia=28096
+gamma_flip_dia=27750
 deslocamento=-285
-data=2026-12-18
-fonte=CBOE
+data=2026-12-21
+fonte=FaculdadeTrader
