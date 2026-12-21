@@ -110,38 +110,38 @@
 
   <header>
     <h1>Painel de <span>Níveis</span></h1>
-    <div class="meta">Segunda-feira, 21/12/2026 · Pregão B3 + CME · Atualizado 11:15 BRT</div>
+    <div class="meta">Segunda-feira, 21/12/2026 · Pregão B3 + CME · Gama automático · demais cards: leitura das 11:15 BRT</div>
   </header>
 
   <!-- TERMÔMETROS -->
   <section class="thermo">
     <div class="tcard">
-      <div class="name">US 10Y <span class="badge live">~tempo real</span></div>
+      <div class="name">US 10Y <span class="badge delay">leitura 11:15</span></div>
       <div class="val">5,021%</div>
       <div class="chg up">+0,90% no dia · CBOE</div>
     </div>
     <div class="tcard">
-      <div class="name">DXY <span class="badge live">~tempo real</span></div>
+      <div class="name">DXY <span class="badge delay">leitura 11:15</span></div>
       <div class="val">105,80</div>
       <div class="chg down">-0,17% no dia</div>
     </div>
     <div class="tcard">
-      <div class="name">VIX <span class="badge live">~tempo real</span></div>
+      <div class="name">VIX <span class="badge delay">leitura 11:15</span></div>
       <div class="val">19,20</div>
       <div class="chg down">-2,06% no dia</div>
     </div>
     <div class="tcard">
-      <div class="name">WTI <span class="badge live">~tempo real</span></div>
+      <div class="name">WTI <span class="badge delay">leitura 11:15</span></div>
       <div class="val">81,87</div>
       <div class="chg up">+1,46% no dia</div>
     </div>
     <div class="tcard">
-      <div class="name">USD/BRL <span class="badge delay">15 min</span></div>
+      <div class="name">USD/BRL <span class="badge delay">leitura 11:15</span></div>
       <div class="val">5,6650</div>
       <div class="chg down">-0,23% no dia</div>
     </div>
     <div class="tcard">
-      <div class="name">Ibov futuro <span class="badge delay">15 min</span></div>
+      <div class="name">Ibov futuro <span class="badge delay">leitura 11:15</span></div>
       <div class="val">168.990</div>
       <div class="chg up">+0,59% no dia</div>
     </div>
@@ -152,7 +152,7 @@
     <!-- LATERAL ESQUERDA: NOTÍCIAS -->
     <div class="col">
       <section class="card">
-        <h2><span class="title">Notícias</span> <span class="badge live">headline + link</span></h2>
+        <h2><span class="title">Notícias</span> <span class="badge delay">exemplo · feed em ligação</span></h2>
         <div class="filter" data-filter-for="news-list">
           <button type="button" data-min="3" class="active">Só alto impacto ●●●</button>
           <button type="button" data-min="2">Médio+ ●●○</button>
@@ -166,7 +166,7 @@
           <li data-impact="1"><span class="time">10:50</span><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span><span class="src">FinancialJuice</span><a href="#">OpenAI estreia GPT-Ada via Voyager, mirando clientes de cibersegurança</a></li>
         </ul>
         <p class="empty" id="news-empty">Nenhuma notícia neste nível agora. Selecione “Médio+” ou “Tudo” para ver mais.</p>
-        <p class="note">Manchetes com link para a fonte original. Sem reprodução de texto integral.</p>
+        <p class="note">Manchetes de exemplo nesta versão de teste — o feed ao vivo (headline + link para a fonte original) ainda está sendo ligado.</p>
       </section>
 
       <section class="card">
@@ -236,7 +236,7 @@
     <!-- LATERAL DIREITA: TÍTULOS + DIs -->
     <div class="col">
       <section class="card">
-        <h2><span class="title">Títulos — Treasuries</span> <span class="badge live">~tempo real</span></h2>
+        <h2><span class="title">Títulos — Treasuries</span> <span class="badge delay">leitura 11:15</span></h2>
         <table>
           <tr><th>Prazo</th><th>Yield</th><th>Var. dia</th></tr>
           <tr><td>US 2Y</td><td>4,84%</td><td class="up">+0,58%</td></tr>
@@ -248,7 +248,7 @@
       </section>
 
       <section class="card">
-        <h2><span class="title">Juros futuros — DI</span> <span class="badge delay">15 min de atraso</span></h2>
+        <h2><span class="title">Juros futuros — DI</span> <span class="badge delay">leitura da manhã</span></h2>
         <table>
           <tr><th>Vencimento</th><th>Taxa</th><th>vs sexta</th></tr>
           <tr><td>jan/28</td><td>13,55%</td><td class="down">-4 pb</td></tr>
@@ -272,9 +272,8 @@
     <b>Fontes e delay, sem esconder nada:</b>
     Mapa de gama e ajuste = cálculo próprio sobre dados CBOE/CME, atualização a cada 15 min e às 20h05 ·
     Ranges B3 = estudo próprio sobre dados oficiais B3 ·
-    Treasuries, DXY, VIX e WTI = índices CBOE, perto de tempo real ·
-    USD/BRL, Ibov futuro e DIs = <b>15 minutos de atraso</b> ·
-    Notícias = manchete + link para a fonte original ·
+    Nesta versão de teste, só o mapa de gama atualiza sozinho; termômetros, Treasuries, DIs e notícias são leitura/exemplo das 11:15 BRT, declarados card a card ·
+    Notícias ao vivo = manchete + link para a fonte original, em ligação ·
     Conteúdo educacional, não é recomendação de investimento.
   </footer>
 
