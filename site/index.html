@@ -71,7 +71,16 @@
   .news a{color:var(--text);text-decoration:none}
   .news a:hover{text-decoration:underline}
   /* calendário */
-  .cal td:first-child{color:var(--text)}
+  .cal td:first-child{color:var(--text);white-space:nowrap}
+  .cal td,.cal th{padding:7px 4px}
+  .cal .ev{text-align:left}
+  .cal .num{text-align:right;white-space:nowrap}
+  .cal .atual{font-weight:700}
+  .cal .ex{color:var(--muted);font-size:10px;vertical-align:super}
+  @media(max-width:680px){
+    .cal td,.cal th{padding:6px 3px;font-size:12px}
+    .cal .impact{display:none}
+  }
   .impact{font-size:10px;padding:1px 6px;border-radius:999px;border:1px solid var(--border)}
   .impact.high{color:var(--red);border-color:#7f1d1d}
   .impact.med{color:var(--gold);border-color:#713f12}
@@ -168,13 +177,14 @@
           <button type="button" data-min="1">Tudo</button>
         </div>
         <table class="cal" id="cal-table">
-          <tr><th>Hora</th><th>Evento</th><th>Impacto</th></tr>
-          <tr data-impact="2"><td>08:25</td><td>Boletim Focus</td><td><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span> <span class="impact med">médio</span></td></tr>
-          <tr data-impact="1"><td>10:30</td><td>Índice Fed Chicago</td><td><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span> <span class="impact low">baixo</span></td></tr>
-          <tr data-impact="2"><td>13:30</td><td>Leilão T-Bill 3 meses</td><td><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span> <span class="impact med">médio</span></td></tr>
-          <tr data-impact="2"><td>13:30</td><td>Leilão T-Bill 6 meses</td><td><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span> <span class="impact med">médio</span></td></tr>
-          <tr data-impact="3"><td>qua 10:30</td><td>PCE + PIB (EUA)</td><td><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span> <span class="impact high">alto</span></td></tr>
+          <tr><th>Hora</th><th class="ev">Evento</th><th>Atual</th><th>Projeção</th><th>Anterior</th><th>Impacto</th></tr>
+          <tr data-impact="2"><td>08:25</td><td class="ev">Boletim Focus</td><td class="num atual">—</td><td class="num">13,75%<span class="ex">ex.</span></td><td class="num">13,75%<span class="ex">ex.</span></td><td><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span> <span class="impact med">médio</span></td></tr>
+          <tr data-impact="1"><td>10:30</td><td class="ev">Índice Fed Chicago</td><td class="num atual">-0,15</td><td class="num">0,00</td><td class="num">—</td><td><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span> <span class="impact low">baixo</span></td></tr>
+          <tr data-impact="2"><td>13:30</td><td class="ev">Leilão T-Bill 3 meses</td><td class="num atual">—</td><td class="num">4,211%</td><td class="num">4,280%</td><td><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span> <span class="impact med">médio</span></td></tr>
+          <tr data-impact="2"><td>13:30</td><td class="ev">Leilão T-Bill 6 meses</td><td class="num atual">—</td><td class="num">—</td><td class="num">4,435%</td><td><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span> <span class="impact med">médio</span></td></tr>
+          <tr data-impact="3"><td>qua 10:30</td><td class="ev">PCE + PIB (EUA)</td><td class="num atual">—</td><td class="num">0,2%<span class="ex">ex.</span></td><td class="num">0,3%<span class="ex">ex.</span></td><td><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span> <span class="impact high">alto</span></td></tr>
         </table>
+        <p class="note">Ordem do Investing: Atual · Projeção · Anterior. “—” = dado ainda não saiu. Valores com <span class="ex">ex.</span> são de exemplo, até a fonte do calendário entrar.</p>
         <p class="empty" id="cal-empty">Nenhum evento neste nível agora. Selecione “Médio+” ou “Tudo” para ver mais.</p>
         <p class="note">Quinta 24/12: CME fecha cedo. Sexta 25/12: Natal, mercado fechado. Reabre domingo 27/12 às 20h.</p>
       </section>
