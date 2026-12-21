@@ -1,0 +1,54 @@
+{
+  "gerado_em": "2026-12-21T18:32:58-03:00",
+  "fonte": "Yahoo Finance (indices CBOE p/ Treasuries/VIX), delay da fonte",
+  "quotes": {
+    "t-10y": {
+      "preco": 5.01,
+      "chg_pct": 0.623,
+      "ts": 1797883192,
+      "simbolo": "^TNX"
+    },
+    "t-dxy": {
+      "preco": 106.197,
+      "chg_pct": -0.089,
+      "ts": 1797888174,
+      "simbolo": "DX-Y.NYB"
+    },
+    "t-vix": {
+      "preco": 17.0,
+      "chg_pct": -2.241,
+      "ts": 1797887701,
+      "simbolo": "^VIX"
+    },
+    "t-wti": {
+      "preco": 81.78,
+      "chg_pct": 1.351,
+      "ts": 1797888166,
+      "simbolo": "CL=F"
+    },
+    "t-ibov": {
+      "preco": 167388.4,
+      "chg_pct": 1.41,
+      "ts": 1797887820,
+      "simbolo": "^BVSP"
+    },
+    "tre-5y": {
+      "preco": 4.854,
+      "chg_pct": 0.747,
+      "ts": 1797883192,
+      "simbolo": "^FVX"
+    },
+    "tre-10y": {
+      "preco": 5.01,
+      "chg_pct": 0.623,
+      "ts": 1797883192,
+      "simbolo": "^TNX"
+    },
+    "tre-30y": {
+      "preco": 5.399,
+      "chg_pct": 0.503,
+      "ts": 1797883192,
+      "simbolo": "^TYX"
+    }
+  }
+}
