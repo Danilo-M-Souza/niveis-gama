@@ -110,40 +110,40 @@
 
   <header>
     <h1>Painel de <span>Níveis</span></h1>
-    <div class="meta">Segunda-feira, 21/12/2026 · Pregão B3 + CME · Gama automático · demais cards: leitura das 11:15 BRT</div>
+    <div class="meta">Segunda-feira, 21/12/2026 · Pregão B3 + CME · Gama e notícias automáticos · termômetros com delay declarado · DIs/calendário: leitura da manhã</div>
   </header>
 
   <!-- TERMÔMETROS -->
   <section class="thermo">
     <div class="tcard">
-      <div class="name">US 10Y <span class="badge delay">leitura 11:15</span></div>
-      <div class="val">5,021%</div>
-      <div class="chg up">+0,90% no dia · CBOE</div>
+      <div class="name">US 10Y <span class="badge delay" id="t-10y-badge">leitura 11:15</span></div>
+      <div class="val" id="t-10y-val">5,021%</div>
+      <div class="chg up" id="t-10y-chg">+0,90% no dia · CBOE</div>
     </div>
     <div class="tcard">
-      <div class="name">DXY <span class="badge delay">leitura 11:15</span></div>
-      <div class="val">105,80</div>
-      <div class="chg down">-0,17% no dia</div>
+      <div class="name">DXY <span class="badge delay" id="t-dxy-badge">leitura 11:15</span></div>
+      <div class="val" id="t-dxy-val">105,80</div>
+      <div class="chg down" id="t-dxy-chg">-0,17% no dia</div>
     </div>
     <div class="tcard">
-      <div class="name">VIX <span class="badge delay">leitura 11:15</span></div>
-      <div class="val">19,20</div>
-      <div class="chg down">-2,06% no dia</div>
+      <div class="name">VIX <span class="badge delay" id="t-vix-badge">leitura 11:15</span></div>
+      <div class="val" id="t-vix-val">19,20</div>
+      <div class="chg down" id="t-vix-chg">-2,06% no dia</div>
     </div>
     <div class="tcard">
-      <div class="name">WTI <span class="badge delay">leitura 11:15</span></div>
-      <div class="val">81,87</div>
-      <div class="chg up">+1,46% no dia</div>
+      <div class="name">WTI <span class="badge delay" id="t-wti-badge">leitura 11:15</span></div>
+      <div class="val" id="t-wti-val">81,87</div>
+      <div class="chg up" id="t-wti-chg">+1,46% no dia</div>
     </div>
     <div class="tcard">
-      <div class="name">USD/BRL <span class="badge delay">leitura 11:15</span></div>
-      <div class="val">5,6650</div>
-      <div class="chg down">-0,23% no dia</div>
+      <div class="name">USD/BRL <span class="badge delay" id="t-brl-badge">leitura 11:15</span></div>
+      <div class="val" id="t-brl-val">5,6650</div>
+      <div class="chg down" id="t-brl-chg">-0,23% no dia</div>
     </div>
     <div class="tcard">
-      <div class="name">Ibov futuro <span class="badge delay">leitura 11:15</span></div>
-      <div class="val">168.990</div>
-      <div class="chg up">+0,59% no dia</div>
+      <div class="name">Ibov futuro <span class="badge delay" id="t-ibov-badge">leitura 11:15</span></div>
+      <div class="val" id="t-ibov-val">168.990</div>
+      <div class="chg up" id="t-ibov-chg">+0,59% no dia</div>
     </div>
   </section>
 
@@ -152,7 +152,7 @@
     <!-- LATERAL ESQUERDA: NOTÍCIAS -->
     <div class="col">
       <section class="card">
-        <h2><span class="title">Notícias</span> <span class="badge delay">exemplo · feed em ligação</span></h2>
+        <h2><span class="title">Notícias</span> <span class="badge delay" id="news-badge">exemplo · ligando feed…</span></h2>
         <div class="filter" data-filter-for="news-list">
           <button type="button" data-min="3" class="active">Só alto impacto ●●●</button>
           <button type="button" data-min="2">Médio+ ●●○</button>
@@ -166,7 +166,7 @@
           <li data-impact="1"><span class="time">10:50</span><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span><span class="src">FinancialJuice</span><a href="#">OpenAI estreia GPT-Ada via Voyager, mirando clientes de cibersegurança</a></li>
         </ul>
         <p class="empty" id="news-empty">Nenhuma notícia neste nível agora. Selecione “Médio+” ou “Tudo” para ver mais.</p>
-        <p class="note">Manchetes de exemplo nesta versão de teste — o feed ao vivo (headline + link para a fonte original) ainda está sendo ligado.</p>
+        <p class="note" id="news-note">Manchetes de exemplo enquanto o feed ao vivo carrega. Se o feed falhar, o exemplo fica rotulado assim.</p>
       </section>
 
       <section class="card">
@@ -236,15 +236,15 @@
     <!-- LATERAL DIREITA: TÍTULOS + DIs -->
     <div class="col">
       <section class="card">
-        <h2><span class="title">Títulos — Treasuries</span> <span class="badge delay">leitura 11:15</span></h2>
+        <h2><span class="title">Títulos — Treasuries</span> <span class="badge delay" id="tre-badge">leitura 11:15</span></h2>
         <table>
           <tr><th>Prazo</th><th>Yield</th><th>Var. dia</th></tr>
           <tr><td>US 2Y</td><td>4,84%</td><td class="up">+0,58%</td></tr>
-          <tr><td>US 5Y</td><td>4,85%</td><td class="up">+0,75%</td></tr>
-          <tr class="hl"><td>US 10Y</td><td>5,021%</td><td class="up">+0,90%</td></tr>
-          <tr><td>US 30Y</td><td>5,40%</td><td class="up">+0,58%</td></tr>
+          <tr><td>US 5Y</td><td><span id="tre-5y-val">4,85%</span></td><td class="up"><span id="tre-5y-chg">+0,75%</span></td></tr>
+          <tr class="hl"><td>US 10Y</td><td><span id="tre-10y-val">5,021%</span></td><td class="up"><span id="tre-10y-chg">+0,90%</span></td></tr>
+          <tr><td>US 30Y</td><td><span id="tre-30y-val">5,40%</span></td><td class="up"><span id="tre-30y-chg">+0,58%</span></td></tr>
         </table>
-        <p class="note">O 10Y é o termômetro principal: precifica crédito, hipoteca e valuation. Leitura das 11:15 BRT.</p>
+        <p class="note">O 10Y é o termômetro principal: precifica crédito, hipoteca e valuation. <span id="tre-note">Leitura das 11:15 BRT.</span></p>
       </section>
 
       <section class="card">
@@ -272,8 +272,7 @@
     <b>Fontes e delay, sem esconder nada:</b>
     Mapa de gama e ajuste = cálculo próprio sobre dados CBOE/CME, atualização a cada 15 min e às 20h05 ·
     Ranges B3 = estudo próprio sobre dados oficiais B3 ·
-    Nesta versão de teste, só o mapa de gama atualiza sozinho; termômetros, Treasuries, DIs e notícias são leitura/exemplo das 11:15 BRT, declarados card a card ·
-    Notícias ao vivo = manchete + link para a fonte original, em ligação ·
+    Notícias ao vivo via RSS público (FinancialJuice direto; InfoMoney/CNBC via rss2json), manchete + link para a fonte, impacto classificado por palavras-chave · Termômetros/Treasuries via Yahoo Finance (delay da fonte, selo por card; USD/BRL via AwesomeAPI) com fallback rotulado 11:15 se a fonte bloquear o navegador · DIs e calendário seguem leitura da manhã/exemplo declarados ·
     Conteúdo educacional, não é recomendação de investimento.
   </footer>
 
@@ -333,6 +332,129 @@
   }
   atualizarGama();
   setInterval(atualizarGama, 60000);
+
+  /* ===== Feed ao vivo: notícias RSS + termômetros ===== */
+  function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
+  function bulls(n){var on='●'.repeat(n),off='●'.repeat(3-n);
+    return '<span class="bulls" title="Impacto '+(n===3?'alto':n===2?'médio':'baixo')+'"><span class="on">'+on+'</span>'+(off?'<span class="off">'+off+'</span>':'')+'</span>';}
+  var ALTO=/fed\b|federal reserve|powell|infla|pce|cpi|payroll|emprego|juros|selic|copom|treasur|yield|guerra|war|tarifa|tariff|trump|recess|pib|gdp|banco central|central bank/i;
+  var MEDIO=/mercado|bolsa|ibovespa|dólar|dolar|petróleo|oil|banco|lucro|resultado|ações|acoes|stock|earnings|china|europa|brasil/i;
+  function impacto(t){return ALTO.test(t)?3:(MEDIO.test(t)?2:1);}
+  function horaBRT(d){try{return d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});}catch(e){return '';}}
+  function parseRSS(xml, fonte){
+    var doc=new DOMParser().parseFromString(xml,'text/xml'), out=[];
+    doc.querySelectorAll('item').forEach(function(it){
+      var t=(it.querySelector('title')||{}).textContent||'';
+      var l=(it.querySelector('link')||{}).textContent||'#';
+      var p=(it.querySelector('pubDate')||{}).textContent||'';
+      t=t.replace(/^FinancialJuice:\s*/,'').trim();
+      if(t) out.push({titulo:t,link:l.trim(),fonte:fonte,data:p?new Date(p):new Date(0)});
+    }); return out;
+  }
+  function fetchTexto(url){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});}
+  function viaRss2json(url,fonte){
+    return fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(j){if(j.status!=='ok')throw new Error('rss2json');
+        return j.items.map(function(it){return {titulo:(it.title||'').trim(),link:it.link,fonte:fonte,data:new Date(it.pubDate.replace(' ','T')+'Z')};});});
+  }
+  function carregarNoticias(){
+    var fontes=[
+      fetchTexto('https://www.financialjuice.com/feed.ashx?xy=rss').then(function(x){return parseRSS(x,'FinancialJuice');}),
+      viaRss2json('https://www.infomoney.com.br/feed/','InfoMoney'),
+      viaRss2json('https://www.cnbc.com/id/100003114/device/rss/rss.html','CNBC')
+    ];
+    Promise.allSettled(fontes).then(function(rs){
+      var itens=[], ok=0;
+      rs.forEach(function(r){if(r.status==='fulfilled'&&r.value.length){ok++;itens=itens.concat(r.value.slice(0,12));}});
+      if(!itens.length) return; /* fallback: exemplo rotulado permanece */
+      itens.sort(function(a,b){return b.data-a.data;});
+      itens=itens.slice(0,18);
+      var ul=document.getElementById('news-list');
+      ul.innerHTML=itens.map(function(it){
+        var imp=impacto(it.titulo);
+        return '<li data-impact="'+imp+'"><span class="time">'+horaBRT(it.data)+'</span>'+bulls(imp)+
+          '<span class="src">'+esc(it.fonte)+'</span><a href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.titulo)+'</a></li>';
+      }).join('');
+      var badge=document.getElementById('news-badge');
+      badge.textContent='ao vivo · RSS · '+horaBRT(new Date())+' BRT';
+      badge.className='badge live';
+      document.getElementById('news-note').textContent='Manchete + link para a fonte original ('+ok+' de 3 fontes responderam). Impacto ● classificado por palavras-chave — confira na fonte.';
+      var ativo=document.querySelector('.filter[data-filter-for="news-list"] button.active');
+      applyFilter('news-list', ativo?parseInt(ativo.getAttribute('data-min'),10):3);
+    }).catch(function(){});
+  }
+  carregarNoticias(); setInterval(carregarNoticias, 300000);
+
+  function fmtBR(v,dec){return Number(v).toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+  function setQuote(id,val,chg,dec,sufixo,badgeTxt){
+    var v=document.getElementById(id+'-val'),c=document.getElementById(id+'-chg'),b=document.getElementById(id+'-badge');
+    if(!v||val==null||isNaN(val))return;
+    v.textContent=fmtBR(val,dec)+(sufixo||'');
+    if(c&&chg!=null&&!isNaN(chg)){c.textContent=(chg>=0?'+':'')+fmtBR(chg,2)+'% no dia';c.className='chg '+(chg>0?'up':chg<0?'down':'flat');}
+    if(b&&badgeTxt){b.textContent=badgeTxt;b.className='badge live';}
+  }
+  function yahoo(sym){
+    var url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(sym)+'?range=1d&interval=5m';
+    var tentativas=[url,
+      'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
+      'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)];
+    function tenta(i){
+      if(i>=tentativas.length) return Promise.reject(new Error('yahoo'));
+      return fetch(tentativas[i],{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+        .then(function(j){var m=j.chart.result[0].meta;return {preco:m.regularMarketPrice,chg:m.regularMarketChangePercent,ts:m.regularMarketTime};})
+        .catch(function(){return tenta(i+1);});
+    }
+    return tenta(0);
+  }
+  function aplicarCotacoes(j){
+    /* cotacoes.json publicado junto do gama_auto.txt (Yahoo nao manda CORS,
+       entao o navegador nao le a fonte direto; mesma origem resolve) */
+    var quando=new Date(j.gerado_em), idadeMin=(Date.now()-quando.getTime())/60000;
+    var selo='leitura '+horaBRT(quando)+' BRT · Yahoo delay';
+    var mapa=[['t-10y',3,'%'],['t-dxy',2,''],['t-vix',2,''],['t-wti',2,''],['t-ibov',0,'']];
+    mapa.forEach(function(m){var q=j.quotes[m[0]];if(q)setQuote(m[0],q.preco,q.chg_pct,m[1],m[2],selo);});
+    ['tre-5y','tre-10y','tre-30y'].forEach(function(id){
+      var q=j.quotes[id];if(!q)return;
+      var v=document.getElementById(id+'-val'),c=document.getElementById(id+'-chg');
+      if(v)v.textContent=fmtBR(q.preco,3)+'%';
+      if(c&&q.chg_pct!=null)c.textContent=(q.chg_pct>=0?'+':'')+fmtBR(q.chg_pct,2)+'%';
+    });
+    var b=document.getElementById('tre-badge');
+    if(b){b.textContent=selo;b.className='badge '+(idadeMin<=45?'live':'delay');}
+    var nota=document.getElementById('tre-note');
+    if(nota)nota.textContent='5Y/10Y/30Y via Yahoo (indices CBOE, delay da fonte), leitura das '+horaBRT(quando)+' BRT; 2Y segue leitura das 11:15.';
+    return true;
+  }
+  function carregarTermometros(){
+    var mapa=[['t-10y','^TNX',3,'%'],['t-dxy','DX-Y.NYB',2,''],['t-vix','^VIX',2,''],['t-wti','CL=F',2,''],['t-ibov','^BVSP',0,'']];
+    fetch('../cotacoes.json',{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(aplicarCotacoes)
+      .catch(function(){
+        /* sem cotacoes.json publicado: tenta Yahoo direto/proxy, fallback rotulado */
+        mapa.forEach(function(m){
+          yahoo(m[1]).then(function(q){setQuote(m[0],q.preco,q.chg,m[2],m[3],'Yahoo · delay fonte');}).catch(function(){});
+        });
+        [['tre-5y','^FVX'],['tre-10y','^TNX'],['tre-30y','^TYX']].forEach(function(m){
+          yahoo(m[1]).then(function(q){
+            var v=document.getElementById(m[0]+'-val'),c=document.getElementById(m[0]+'-chg');
+            if(v)v.textContent=fmtBR(q.preco,3)+'%';
+            if(c&&q.chg!=null){c.textContent=(q.chg>=0?'+':'')+fmtBR(q.chg,2)+'%';}
+            var b=document.getElementById('tre-badge');b.textContent='Yahoo/CBOE · delay fonte';b.className='badge live';
+            document.getElementById('tre-note').textContent='5Y/10Y/30Y via Yahoo (indices CBOE, delay da fonte); 2Y segue leitura das 11:15.';
+          }).catch(function(){});
+        });
+      });
+    /* USD/BRL: AwesomeAPI tem CORS aberto */
+    fetch('https://economia.awesomeapi.com.br/last/USD-BRL',{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(j){var d=j.USDBRL;setQuote('t-brl',parseFloat(d.bid),parseFloat(d.pctChange),4,'','AwesomeAPI · ~tempo real');})
+      .catch(function(){return yahoo('BRL=X').then(function(q){setQuote('t-brl',q.preco,q.chg,4,'','Yahoo · delay fonte');});})
+      .catch(function(){});
+  }
+  carregarTermometros(); setInterval(carregarTermometros, 120000);
+
 })();
 </script>
 </body>
