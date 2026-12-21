@@ -184,12 +184,12 @@
     <div class="col">
       <section class="card">
         <h2><span class="title">Mapa de gama — MNQ</span> <span class="badge calc">cálculo próprio · 15 min</span></h2>
-        <div class="level call"><span class="lname">Call Wall</span><span class="lval">28.298</span></div>
-        <div class="level flipdia"><span class="lname">Gamma Flip do dia (0DTE)</span><span class="lval">27.750</span></div>
-        <div class="level flip"><span class="lname">Gamma Flip</span><span class="lval">27.535</span></div>
-        <div class="level put"><span class="lname">Put Wall</span><span class="lval">27.287</span></div>
+        <div class="level call"><span class="lname">Call Wall</span><span class="lval" id="gama-call">28.162</span></div>
+        <div class="level flipdia"><span class="lname">Gamma Flip do dia (0DTE)</span><span class="lval" id="gama-flip-dia">27.732</span></div>
+        <div class="level flip"><span class="lname">Gamma Flip</span><span class="lval" id="gama-flip">27.347</span></div>
+        <div class="level put"><span class="lname">Put Wall</span><span class="lval" id="gama-put">27.287</span></div>
         <div class="regime">Regime: <b>gama positivo</b> acima do flip — dealer amortece, comprar quedas. Call wall logo acima é o teto do dia.</div>
-        <p class="note">Níveis calculados da cadeia de opções (fonte CBOE, atraso ~15 min). Registro de prova com critérios travados antes do pregão.</p>
+        <p class="note">Níveis calculados da cadeia de opções (fonte CBOE, atraso ~15 min). <span id="gama-status">Atualiza sozinho a cada minuto a partir do arquivo publicado pela rotina.</span> Registro de prova com critérios travados antes do pregão.</p>
       </section>
 
       <section class="card">
@@ -253,7 +253,7 @@
 
       <section class="card">
         <h2><span class="title">Leitura do dia</span> <span class="badge calc">síntese própria</span></h2>
-        <p style="font-size:13px;line-height:1.6">MNQ acima do gamma flip, regime de amortecimento, call wall 28.298 como teto e ajuste 28.118 como base institucional. Na B3, DIs em queda sustentam o índice; ranges do ajuste marcam as zonas de decisão. 10Y subindo é o contrapeso a vigiar.</p>
+        <p style="font-size:13px;line-height:1.6">MNQ acima do gamma flip, regime de amortecimento, call wall <span id="leitura-call">28.162</span> como teto e ajuste 28.118 como base institucional. Na B3, DIs em queda sustentam o índice; ranges do ajuste marcam as zonas de decisão. 10Y subindo é o contrapeso a vigiar.</p>
       </section>
     </div>
   </div>
@@ -295,6 +295,35 @@
     });
     applyFilter(listId, 3); /* padrão: só alto impacto */
   });
+
+  /* Gama automático: lê o mesmo gama_auto.txt que a rotina publica no repo
+     (site/ fica um nível abaixo da raiz) e troca os níveis sem recarregar. */
+  function fmt(v){ return Number(v).toLocaleString('pt-BR'); }
+  function setGama(id, v){
+    var el=document.getElementById(id);
+    if(el && v && !isNaN(Number(v))) el.textContent=fmt(v);
+  }
+  function atualizarGama(){
+    fetch('../gama_auto.txt?t='+Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function(txt){
+        var d={};
+        txt.split(/\r?\n/).forEach(function(linha){
+          var i=linha.indexOf('=');
+          if(i>0) d[linha.slice(0,i).trim()]=linha.slice(i+1).trim();
+        });
+        setGama('gama-call', d.call_wall);
+        setGama('gama-flip-dia', d.gamma_flip_dia);
+        setGama('gama-flip', d.gamma_flip);
+        setGama('gama-put', d.put_wall);
+        setGama('leitura-call', d.call_wall);
+        var st=document.getElementById('gama-status');
+        if(st && d.data) st.textContent='Níveis de '+d.data.split('-').reverse().join('/')+' ('+(d.fonte||'CBOE')+'), conferidos agora — a página busca nível novo a cada minuto.';
+      })
+      .catch(function(){ /* mantém os últimos níveis exibidos */ });
+  }
+  atualizarGama();
+  setInterval(atualizarGama, 60000);
 })();
 </script>
 </body>
