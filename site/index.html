@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e8eefc}
+.wrap{padding:18px;max-width:760px;margin:auto}h1{font-size:22px;margin:0 0 4px}.sub{color:#9fb0d0;font-size:13px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:#131e33;border:1px solid #26365a;border-radius:14px;padding:13px}.card b{font-size:15px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#1d3a2a;color:#7ee2a8;margin-bottom:7px}
+.tag.amber{background:#3a2f1d;color:#ffd37e}.tag.red{background:#3a1d24;color:#ff9db0}
+ul{margin:8px 0 0;padding-left:17px;font-size:13px;line-height:1.55;color:#c7d3ec}
+.flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:14px 0;font-size:12.5px}
+.pill{background:#182642;border:1px solid #2c4470;border-radius:99px;padding:6px 10px}.arr{color:#6f86ad}
+.stair{margin-top:6px}.step{display:flex;justify-content:space-between;gap:10px;background:#131e33;border:1px solid #26365a;border-radius:12px;padding:11px 13px;margin-top:8px;font-size:13px}
+.step span{color:#9fb0d0}.step strong{white-space:nowrap}.note{font-size:12px;color:#8fa1c2;margin-top:12px;line-height:1.5}
+.hero{background:linear-gradient(135deg,#16294d,#10203c);border:1px solid #2c4470;border-radius:14px;padding:13px;font-size:14px;line-height:1.5;margin-bottom:12px}
+</style></head><body><div class="wrap">
+<h1>⚔️ Nosso painel — esqueleto v0</h1><div class="sub">Não competir com o Ask em notícia. Vender o que ele não tem: níveis + termômetros pra clicar.</div>
+<div class="hero"><b>A sacada:</b> vender <b>dado derivado</b> (níveis de gama, ajuste, ranges, leitura do 10Y) — não cotação bruta em tempo real. É o derivado que evita, no começo, a licença cara de redistribuição.</div>
+<div class="grid">
+<div class="card"><span class="tag">TELA 1 · JÁ TEMOS</span><br><b>Mapa do dia</b><ul><li>Call/Put Wall, Gamma Flip (SPX + Nasdaq)</li><li>Ajuste CME + faixas %</li><li>Regime Pos/Pos etc.</li><li>Registro de prova: respeitou ou rompeu</li></ul></div>
+<div class="card"><span class="tag">TELA 2 · JÁ TEMOS</span><br><b>B3 / WIN</b><ul><li>Ajuste falso B3 (ranges 0,50–1,50%)</li><li>Estudo dos 75 pregões virando leitura</li><li>Briefing consolidado pré-abertura</li></ul></div>
+<div class="card"><span class="tag amber">TELA 3 · NOVO</span><br><b>Termômetros</b><ul><li>10Y como principal, 2Y/30Y contexto</li><li>Curva oficial do Tesouro (grátis)</li><li>Intraday só quando houver licença</li></ul></div>
+</div>
+<div class="flow"><span class="pill">Fontes grátis/oficiais</span><span class="arr">→</span><span class="pill">Nosso cálculo</span><span class="arr">→</span><span class="pill">Níveis + leitura</span><span class="arr">→</span><span class="pill">Assinante</span><span class="arr">→</span><span class="pill">Indicadores MT5/Black Arrow</span></div>
+<div class="stair">
+<div class="step"><div><b>Fase 1 — derivado/delayed</b><br><span>infra + domínio, sem cotação bruta</span></div><strong>~R$ 150–400/mês*</strong></div>
+<div class="step"><div><b>Fase 2 — delayed licenciado</b><br><span>B3 snapshot R$ 320/dataset · OPRA delayed US$ 650/mês</span></div><strong>centenas de assinantes</strong></div>
+<div class="step"><div><b>Fase 3 — tempo real total</b><br><span>B3 R$ 6.000/dataset · OPRA US$ 1.500/mês · CME ~US$ 29 mil/ano por bolsa</span></div><strong>só com payback provado</strong></div>
+</div>
+<p class="note">*Estimativa de infra, a confirmar. Licenças: tabelas públicas B3/CME/OPRA consultadas em 21/12/2026, antes de qualquer contratação. Trade Stark e BLASY entram depois, com prova — robô não é a porta de entrada.</p>
+</div></body></html>
