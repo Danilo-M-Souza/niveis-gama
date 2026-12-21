@@ -1,29 +1,301 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Níveis — Gama, Ajuste e Termômetros</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e8eefc}
-.wrap{padding:18px;max-width:760px;margin:auto}h1{font-size:22px;margin:0 0 4px}.sub{color:#9fb0d0;font-size:13px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
-.card{background:#131e33;border:1px solid #26365a;border-radius:14px;padding:13px}.card b{font-size:15px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#1d3a2a;color:#7ee2a8;margin-bottom:7px}
-.tag.amber{background:#3a2f1d;color:#ffd37e}.tag.red{background:#3a1d24;color:#ff9db0}
-ul{margin:8px 0 0;padding-left:17px;font-size:13px;line-height:1.55;color:#c7d3ec}
-.flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:14px 0;font-size:12.5px}
-.pill{background:#182642;border:1px solid #2c4470;border-radius:99px;padding:6px 10px}.arr{color:#6f86ad}
-.stair{margin-top:6px}.step{display:flex;justify-content:space-between;gap:10px;background:#131e33;border:1px solid #26365a;border-radius:12px;padding:11px 13px;margin-top:8px;font-size:13px}
-.step span{color:#9fb0d0}.step strong{white-space:nowrap}.note{font-size:12px;color:#8fa1c2;margin-top:12px;line-height:1.5}
-.hero{background:linear-gradient(135deg,#16294d,#10203c);border:1px solid #2c4470;border-radius:14px;padding:13px;font-size:14px;line-height:1.5;margin-bottom:12px}
-</style></head><body><div class="wrap">
-<h1>⚔️ Nosso painel — esqueleto v0</h1><div class="sub">Não competir com o Ask em notícia. Vender o que ele não tem: níveis + termômetros pra clicar.</div>
-<div class="hero"><b>A sacada:</b> vender <b>dado derivado</b> (níveis de gama, ajuste, ranges, leitura do 10Y) — não cotação bruta em tempo real. É o derivado que evita, no começo, a licença cara de redistribuição.</div>
-<div class="grid">
-<div class="card"><span class="tag">TELA 1 · JÁ TEMOS</span><br><b>Mapa do dia</b><ul><li>Call/Put Wall, Gamma Flip (SPX + Nasdaq)</li><li>Ajuste CME + faixas %</li><li>Regime Pos/Pos etc.</li><li>Registro de prova: respeitou ou rompeu</li></ul></div>
-<div class="card"><span class="tag">TELA 2 · JÁ TEMOS</span><br><b>B3 / WIN</b><ul><li>Ajuste falso B3 (ranges 0,50–1,50%)</li><li>Estudo dos 75 pregões virando leitura</li><li>Briefing consolidado pré-abertura</li></ul></div>
-<div class="card"><span class="tag amber">TELA 3 · NOVO</span><br><b>Termômetros</b><ul><li>10Y como principal, 2Y/30Y contexto</li><li>Curva oficial do Tesouro (grátis)</li><li>Intraday só quando houver licença</li></ul></div>
+  :root{
+    --bg:#0b0e13; --panel:#12161f; --panel2:#171c28; --border:#232a3a;
+    --text:#e6eaf2; --muted:#8b94a7; --green:#22c55e; --red:#ef4444;
+    --gold:#f5b301; --blue:#3b82f6; --lime:#84cc16; --orange:#f97316;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;padding:14px}
+  .wrap{max-width:1440px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  header h1{font-size:20px;letter-spacing:.5px}
+  header h1 span{color:var(--gold)}
+  header .meta{color:var(--muted);font-size:12px}
+  .badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+  .badge.live{color:var(--green);border-color:#14532d}
+  .badge.delay{color:var(--gold);border-color:#713f12}
+  .badge.calc{color:var(--blue);border-color:#1e3a8a}
+  /* termômetros */
+  .thermo{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px}
+  .tcard{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+  .tcard .name{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .tcard .val{font-size:22px;font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .tcard .chg{font-size:12px;font-variant-numeric:tabular-nums}
+  .up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
+  /* grade principal */
+  .grid{display:grid;grid-template-columns:300px 1fr 300px;gap:12px;align-items:start}
+  .col{display:flex;flex-direction:column;gap:12px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px}
+  .card h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+  .card h2 .title{color:var(--text)}
+  /* níveis */
+  .level{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;background:var(--panel2);margin-bottom:6px;border-left:3px solid var(--border)}
+  .level .lname{font-size:12px;color:var(--muted)}
+  .level .lval{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+  .level.call{border-left-color:var(--lime)} .level.call .lval{color:var(--lime)}
+  .level.put{border-left-color:var(--red)} .level.put .lval{color:var(--red)}
+  .level.flip{border-left-color:var(--gold)} .level.flip .lval{color:var(--gold)}
+  .level.flipdia{border-left-color:#eab308} .level.flipdia .lval{color:#eab308}
+  .level.ajuste{border-left-color:var(--blue)} .level.ajuste .lval{color:var(--blue)}
+  .regime{margin-top:10px;padding:10px;border-radius:8px;background:#052e16;border:1px solid #14532d;font-size:13px;line-height:1.5}
+  .regime b{color:var(--green)}
+  .note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+  /* ranges B3 */
+  .ranges{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .range{display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px;background:var(--panel2);font-variant-numeric:tabular-nums}
+  .range .pct{font-size:12px;color:var(--muted)}
+  .range .pts{font-weight:700}
+  .range.r1 .pts{color:var(--lime)} .range.r2 .pts{color:var(--orange)}
+  .range.neg.r1 .pts{color:var(--red)} .range.neg.r2 .pts{color:var(--orange)}
+  .center{text-align:center;padding:8px;font-size:13px;color:var(--muted)}
+  .center b{color:var(--blue);font-size:16px}
+  /* tabelas */
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  td,th{padding:7px 6px;font-size:13px;border-bottom:1px solid var(--border);text-align:right}
+  td:first-child,th:first-child{text-align:left;color:var(--muted)}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  .hl td{color:var(--gold);font-weight:700}
+  /* notícias */
+  .news{list-style:none}
+  .news li{padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.45}
+  .news li:last-child{border-bottom:none}
+  .news .time{color:var(--muted);font-size:11px;margin-right:6px;font-variant-numeric:tabular-nums}
+  .news .src{color:var(--gold);font-size:11px;float:right}
+  .news a{color:var(--text);text-decoration:none}
+  .news a:hover{text-decoration:underline}
+  /* calendário */
+  .cal td:first-child{color:var(--text)}
+  .impact{font-size:10px;padding:1px 6px;border-radius:999px;border:1px solid var(--border)}
+  .impact.high{color:var(--red);border-color:#7f1d1d}
+  .impact.med{color:var(--gold);border-color:#713f12}
+  .impact.low{color:var(--muted)}
+  .bulls{letter-spacing:2px;font-size:11px}
+  .bulls .on{color:var(--red)} .bulls .off{color:#3a4358}
+  .news .bulls{margin-right:6px}
+  .filter{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+  .filter button{background:var(--panel2);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:4px 11px;font-size:11px;cursor:pointer;font-family:inherit}
+  .filter button:hover{color:var(--text)}
+  .filter button.active{background:var(--gold);border-color:var(--gold);color:#111;font-weight:700}
+  .empty{font-size:12px;color:var(--muted);padding:8px 0;display:none}
+  footer{margin-top:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;font-size:11px;color:var(--muted);line-height:1.7}
+  footer b{color:var(--text)}
+  @media(max-width:1100px){
+    .grid{grid-template-columns:1fr 1fr}
+    .thermo{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:680px){
+    .grid{grid-template-columns:1fr}
+    .thermo{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Painel de <span>Níveis</span></h1>
+    <div class="meta">Segunda-feira, 21/12/2026 · Pregão B3 + CME · Atualizado 11:15 BRT</div>
+  </header>
+
+  <!-- TERMÔMETROS -->
+  <section class="thermo">
+    <div class="tcard">
+      <div class="name">US 10Y <span class="badge live">~tempo real</span></div>
+      <div class="val">5,021%</div>
+      <div class="chg up">+0,90% no dia · CBOE</div>
+    </div>
+    <div class="tcard">
+      <div class="name">DXY <span class="badge live">~tempo real</span></div>
+      <div class="val">105,80</div>
+      <div class="chg down">-0,17% no dia</div>
+    </div>
+    <div class="tcard">
+      <div class="name">VIX <span class="badge live">~tempo real</span></div>
+      <div class="val">19,20</div>
+      <div class="chg down">-2,06% no dia</div>
+    </div>
+    <div class="tcard">
+      <div class="name">WTI <span class="badge live">~tempo real</span></div>
+      <div class="val">81,87</div>
+      <div class="chg up">+1,46% no dia</div>
+    </div>
+    <div class="tcard">
+      <div class="name">USD/BRL <span class="badge delay">15 min</span></div>
+      <div class="val">5,6650</div>
+      <div class="chg down">-0,23% no dia</div>
+    </div>
+    <div class="tcard">
+      <div class="name">Ibov futuro <span class="badge delay">15 min</span></div>
+      <div class="val">168.990</div>
+      <div class="chg up">+0,59% no dia</div>
+    </div>
+  </section>
+
+  <div class="grid">
+
+    <!-- LATERAL ESQUERDA: NOTÍCIAS -->
+    <div class="col">
+      <section class="card">
+        <h2><span class="title">Notícias</span> <span class="badge live">headline + link</span></h2>
+        <div class="filter" data-filter-for="news-list">
+          <button type="button" data-min="3" class="active">Só alto impacto ●●●</button>
+          <button type="button" data-min="2">Médio+ ●●○</button>
+          <button type="button" data-min="1">Tudo</button>
+        </div>
+        <ul class="news" id="news-list">
+          <li data-impact="2"><span class="time">11:09</span><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span><span class="src">FinancialJuice</span><a href="#">Vice-primeiro-ministro russo: exportações de gás podem subir a 155 bcm em 2026</a></li>
+          <li data-impact="3"><span class="time">11:06</span><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span><span class="src">CNBC</span><a href="#">Yields dos Treasuries sobem no início da semana curta de Natal</a></li>
+          <li data-impact="2"><span class="time">11:00</span><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span><span class="src">FinancialJuice</span><a href="#">Fed Funds efetiva em 4,14% em 18/dez, igual a 17/dez</a></li>
+          <li data-impact="1"><span class="time">10:55</span><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span><span class="src">InfoMoney</span><a href="#">BCE recomenda dinheiro em espécie na zona do euro</a></li>
+          <li data-impact="1"><span class="time">10:50</span><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span><span class="src">FinancialJuice</span><a href="#">OpenAI estreia GPT-Ada via Voyager, mirando clientes de cibersegurança</a></li>
+        </ul>
+        <p class="empty" id="news-empty">Nenhuma notícia neste nível agora. Selecione “Médio+” ou “Tudo” para ver mais.</p>
+        <p class="note">Manchetes com link para a fonte original. Sem reprodução de texto integral.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="title">Calendário econômico</span> <span class="badge">horário BRT</span></h2>
+        <div class="filter" data-filter-for="cal-table">
+          <button type="button" data-min="3" class="active">Só alto impacto ●●●</button>
+          <button type="button" data-min="2">Médio+ ●●○</button>
+          <button type="button" data-min="1">Tudo</button>
+        </div>
+        <table class="cal" id="cal-table">
+          <tr><th>Hora</th><th>Evento</th><th>Impacto</th></tr>
+          <tr data-impact="2"><td>08:25</td><td>Boletim Focus</td><td><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span> <span class="impact med">médio</span></td></tr>
+          <tr data-impact="1"><td>10:30</td><td>Índice Fed Chicago</td><td><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span> <span class="impact low">baixo</span></td></tr>
+          <tr data-impact="2"><td>13:30</td><td>Leilão T-Bill 3 meses</td><td><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span> <span class="impact med">médio</span></td></tr>
+          <tr data-impact="2"><td>13:30</td><td>Leilão T-Bill 6 meses</td><td><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span> <span class="impact med">médio</span></td></tr>
+          <tr data-impact="3"><td>qua 10:30</td><td>PCE + PIB (EUA)</td><td><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span> <span class="impact high">alto</span></td></tr>
+        </table>
+        <p class="empty" id="cal-empty">Nenhum evento neste nível agora. Selecione “Médio+” ou “Tudo” para ver mais.</p>
+        <p class="note">Quinta 24/12: CME fecha cedo. Sexta 25/12: Natal, mercado fechado. Reabre domingo 27/12 às 20h.</p>
+      </section>
+    </div>
+
+    <!-- CENTRO: DIFERENCIAL -->
+    <div class="col">
+      <section class="card">
+        <h2><span class="title">Mapa de gama — MNQ</span> <span class="badge calc">cálculo próprio · 15 min</span></h2>
+        <div class="level call"><span class="lname">Call Wall</span><span class="lval">28.298</span></div>
+        <div class="level flipdia"><span class="lname">Gamma Flip do dia (0DTE)</span><span class="lval">27.750</span></div>
+        <div class="level flip"><span class="lname">Gamma Flip</span><span class="lval">27.535</span></div>
+        <div class="level put"><span class="lname">Put Wall</span><span class="lval">27.287</span></div>
+        <div class="regime">Regime: <b>gama positivo</b> acima do flip — dealer amortece, comprar quedas. Call wall logo acima é o teto do dia.</div>
+        <p class="note">Níveis calculados da cadeia de opções (fonte CBOE, atraso ~15 min). Registro de prova com critérios travados antes do pregão.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="title">Ajuste CME — MNQ</span> <span class="badge calc">nível do dia</span></h2>
+        <div class="level"><span class="lname">+1,50%</span><span class="lval" style="color:var(--orange)">28.540</span></div>
+        <div class="level"><span class="lname">+0,75%</span><span class="lval" style="color:var(--lime)">28.329</span></div>
+        <div class="level ajuste"><span class="lname">Ajuste (settlement)</span><span class="lval">28.118,25</span></div>
+        <div class="level"><span class="lname">-0,75%</span><span class="lval" style="color:var(--red)">27.907</span></div>
+        <div class="level"><span class="lname">-1,50%</span><span class="lval" style="color:var(--orange)">27.696</span></div>
+        <p class="note">Ajuste novo vale das 20h de Brasília (reabertura da CME). Institucional usa o ajuste como base, não a abertura.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="title">Ranges B3 — WING27</span> <span class="badge calc">estudo próprio · 75 pregões</span></h2>
+        <div class="ranges">
+          <div class="range r2"><span class="pct">+1,50%</span><span class="pts">170.409</span></div>
+          <div class="range neg r2"><span class="pct">-1,50%</span><span class="pts">165.373</span></div>
+          <div class="range r2"><span class="pct">+1,25%</span><span class="pts">169.990</span></div>
+          <div class="range neg r2"><span class="pct">-1,25%</span><span class="pts">165.792</span></div>
+          <div class="range r2"><span class="pct">+1,00%</span><span class="pts">169.570</span></div>
+          <div class="range neg r2"><span class="pct">-1,00%</span><span class="pts">166.212</span></div>
+          <div class="range r1"><span class="pct">+0,75%</span><span class="pts">169.150</span></div>
+          <div class="range neg r1"><span class="pct">-0,75%</span><span class="pts">166.632</span></div>
+          <div class="range r1"><span class="pct">+0,625%</span><span class="pts">168.940</span></div>
+          <div class="range neg r1"><span class="pct">-0,625%</span><span class="pts">166.842</span></div>
+          <div class="range r1"><span class="pct">+0,50%</span><span class="pts">168.730</span></div>
+          <div class="range neg r1"><span class="pct">-0,50%</span><span class="pts">167.052</span></div>
+        </div>
+        <div class="center">Ajuste B3 de sexta: <b>167.891</b></div>
+        <p class="note">±0,50% é a primeira zona de decisão (~67-71% dos dias), ±0,75% a fronteira do dia normal, aceitação além de ±1,00% marca dia de tendência. Mediana da máxima +0,78%, da mínima -0,96%.</p>
+      </section>
+    </div>
+
+    <!-- LATERAL DIREITA: TÍTULOS + DIs -->
+    <div class="col">
+      <section class="card">
+        <h2><span class="title">Títulos — Treasuries</span> <span class="badge live">~tempo real</span></h2>
+        <table>
+          <tr><th>Prazo</th><th>Yield</th><th>Var. dia</th></tr>
+          <tr><td>US 2Y</td><td>4,84%</td><td class="up">+0,58%</td></tr>
+          <tr><td>US 5Y</td><td>4,85%</td><td class="up">+0,75%</td></tr>
+          <tr class="hl"><td>US 10Y</td><td>5,021%</td><td class="up">+0,90%</td></tr>
+          <tr><td>US 30Y</td><td>5,40%</td><td class="up">+0,58%</td></tr>
+        </table>
+        <p class="note">O 10Y é o termômetro principal: precifica crédito, hipoteca e valuation. Leitura das 11:15 BRT.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="title">Juros futuros — DI</span> <span class="badge delay">15 min de atraso</span></h2>
+        <table>
+          <tr><th>Vencimento</th><th>Taxa</th><th>vs sexta</th></tr>
+          <tr><td>jan/28</td><td>13,55%</td><td class="down">-4 pb</td></tr>
+          <tr><td>jan/29</td><td>13,46%</td><td class="down">-5,5 pb</td></tr>
+          <tr><td>jan/31</td><td>13,66%</td><td class="down">-7,5 pb</td></tr>
+          <tr><td>jan/33</td><td>13,83%</td><td class="flat">—</td></tr>
+          <tr><td>jan/35</td><td>13,88%</td><td class="flat">—</td></tr>
+          <tr><td>jan/36</td><td>13,88%</td><td class="flat">—</td></tr>
+        </table>
+        <p class="note">Curva caindo hoje, ponta longa caindo mais — vento a favor pro índice. Selic em 13,75%.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="title">Leitura do dia</span> <span class="badge calc">síntese própria</span></h2>
+        <p style="font-size:13px;line-height:1.6">MNQ acima do gamma flip, regime de amortecimento, call wall 28.298 como teto e ajuste 28.118 como base institucional. Na B3, DIs em queda sustentam o índice; ranges do ajuste marcam as zonas de decisão. 10Y subindo é o contrapeso a vigiar.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <b>Fontes e delay, sem esconder nada:</b>
+    Mapa de gama e ajuste = cálculo próprio sobre dados CBOE/CME, atualização a cada 15 min e às 20h05 ·
+    Ranges B3 = estudo próprio sobre dados oficiais B3 ·
+    Treasuries, DXY, VIX e WTI = índices CBOE, perto de tempo real ·
+    USD/BRL, Ibov futuro e DIs = <b>15 minutos de atraso</b> ·
+    Notícias = manchete + link para a fonte original ·
+    Conteúdo educacional, não é recomendação de investimento.
+  </footer>
+
 </div>
-<div class="flow"><span class="pill">Fontes grátis/oficiais</span><span class="arr">→</span><span class="pill">Nosso cálculo</span><span class="arr">→</span><span class="pill">Níveis + leitura</span><span class="arr">→</span><span class="pill">Assinante</span><span class="arr">→</span><span class="pill">Indicadores MT5/Black Arrow</span></div>
-<div class="stair">
-<div class="step"><div><b>Fase 1 — derivado/delayed</b><br><span>infra + domínio, sem cotação bruta</span></div><strong>~R$ 150–400/mês*</strong></div>
-<div class="step"><div><b>Fase 2 — delayed licenciado</b><br><span>B3 snapshot R$ 320/dataset · OPRA delayed US$ 650/mês</span></div><strong>centenas de assinantes</strong></div>
-<div class="step"><div><b>Fase 3 — tempo real total</b><br><span>B3 R$ 6.000/dataset · OPRA US$ 1.500/mês · CME ~US$ 29 mil/ano por bolsa</span></div><strong>só com payback provado</strong></div>
-</div>
-<p class="note">*Estimativa de infra, a confirmar. Licenças: tabelas públicas B3/CME/OPRA consultadas em 21/12/2026, antes de qualquer contratação. Trade Stark e BLASY entram depois, com prova — robô não é a porta de entrada.</p>
-</div></body></html>
+<script>
+(function(){
+  function applyFilter(listId, min){
+    var list=document.getElementById(listId);
+    if(!list) return;
+    var items=list.querySelectorAll('[data-impact]');
+    var visible=0;
+    items.forEach(function(el){
+      var show=parseInt(el.getAttribute('data-impact'),10)>=min;
+      el.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    var empty=document.getElementById(listId==='news-list'?'news-empty':'cal-empty');
+    if(empty) empty.style.display=visible?'none':'block';
+  }
+  document.querySelectorAll('.filter').forEach(function(group){
+    var listId=group.getAttribute('data-filter-for');
+    group.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        group.querySelectorAll('button').forEach(function(b){b.classList.remove('active')});
+        btn.classList.add('active');
+        applyFilter(listId, parseInt(btn.getAttribute('data-min'),10));
+      });
+    });
+    applyFilter(listId, 3); /* padrão: só alto impacto */
+  });
+})();
+</script>
+</body>
+</html>
