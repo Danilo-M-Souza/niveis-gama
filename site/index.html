@@ -248,12 +248,12 @@
 
       <section class="card">
         <h2><span class="title">Ajuste CME — MNQ</span></h2>
-        <div class="level"><span class="lname">+1,50%</span><span class="lval" style="color:var(--orange)">28.540</span></div>
-        <div class="level"><span class="lname">+0,75%</span><span class="lval" style="color:var(--lime)">28.329</span></div>
-        <div class="level ajuste"><span class="lname">Ajuste (settlement)</span><span class="lval">28.118,25</span></div>
-        <div class="level"><span class="lname">-0,75%</span><span class="lval" style="color:var(--red)">27.907</span></div>
-        <div class="level"><span class="lname">-1,50%</span><span class="lval" style="color:var(--orange)">27.696</span></div>
-        <p class="note">Ajuste novo vale das 20h de Brasília (reabertura da CME). Institucional usa o ajuste como base, não a abertura.</p>
+        <div class="level"><span class="lname">+1,50%</span><span class="lval" id="ajuste-mais-150" style="color:var(--orange)">28.540</span></div>
+        <div class="level"><span class="lname">+0,75%</span><span class="lval" id="ajuste-mais-075" style="color:var(--lime)">28.329</span></div>
+        <div class="level ajuste"><span class="lname">Ajuste (settlement)</span><span class="lval" id="ajuste-val">28.118,25</span></div>
+        <div class="level"><span class="lname">-0,75%</span><span class="lval" id="ajuste-menos-075" style="color:var(--red)">27.907</span></div>
+        <div class="level"><span class="lname">-1,50%</span><span class="lval" id="ajuste-menos-150" style="color:var(--orange)">27.696</span></div>
+        <p class="note">Ajuste novo vale das 20h de Brasília (reabertura da CME). Institucional usa o ajuste como base, não a abertura. <span id="ajuste-status"></span></p>
       </section>
 
       <section class="card">
@@ -307,7 +307,7 @@
 
       <section class="card">
         <h2><span class="title">Leitura do dia</span></h2>
-        <p style="font-size:13px;line-height:1.6">MNQ acima do gamma flip, regime de amortecimento, call wall <span id="leitura-call">28.162</span> como teto e ajuste 28.118 como base institucional. Na B3, DIs em queda sustentam o índice; ranges do ajuste marcam as zonas de decisão. 10Y subindo é o contrapeso a vigiar.</p>
+        <p style="font-size:13px;line-height:1.6">MNQ acima do gamma flip, regime de amortecimento, call wall <span id="leitura-call">28.162</span> como teto e ajuste <span id="leitura-ajuste">28.118</span> como base institucional. Na B3, DIs em queda sustentam o índice; ranges do ajuste marcam as zonas de decisão. 10Y subindo é o contrapeso a vigiar.</p>
       </section>
     </div>
   </div>
@@ -321,7 +321,7 @@
       <li><b>Notícias:</b> RSS público ao vivo (FinancialJuice direto; InfoMoney/CNBC via rss2json), manchete + link para a fonte original, recarrega a cada 5 min; impacto ● classificado por palavras-chave. Se o feed falhar, as manchetes de exemplo ficam rotuladas no card.</li>
       <li><b>Calendário econômico:</b> horários em BRT, ordem Atual · Projeção · Anterior; valores marcados “ex.” são de exemplo até a fonte do calendário entrar.</li>
       <li><b>Mapa de gama — MNQ:</b> cálculo próprio sobre a cadeia de opções da CBOE (atraso ~15 min), recalculado a cada 15 min no pregão americano e buscado pela página a cada minuto; registro de prova com critérios travados antes do pregão.</li>
-      <li><b>Ajuste CME — MNQ:</b> settlement oficial, nível do dia; ajuste novo vale das 20h de Brasília (reabertura da CME).</li>
+      <li><b>Ajuste CME — MNQ:</b> settlement oficial publicado em ajuste_auto.txt e buscado pela página a cada minuto, com faixas de ±0,75% e ±1,50% calculadas sobre ele; ajuste novo vale das 20h de Brasília (reabertura da CME).</li>
       <li><b>Ranges B3 — WING27:</b> estudo próprio sobre 75 pregões de dados oficiais da B3, a partir do ajuste anterior.</li>
       <li><b>Juros futuros — DI:</b> leitura da manhã (11:06), ainda sem feed automático.</li>
       <li><b>Leitura do dia:</b> síntese própria a partir dos cards acima.</li>
@@ -400,6 +400,35 @@
   }
   atualizarGama();
   setInterval(atualizarGama, 60000);
+
+  /* Ajuste automático: lê o ajuste_auto.txt que a rotina das 20h05 publica
+     no repo e recalcula as faixas, igual ao gama. */
+  function fmt2(v){ return Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function atualizarAjuste(){
+    fetch('../ajuste_auto.txt?t='+Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function(txt){
+        var d={};
+        txt.split(/\r?\n/).forEach(function(linha){
+          var i=linha.indexOf('=');
+          if(i>0) d[linha.slice(0,i).trim()]=linha.slice(i+1).trim();
+        });
+        var a=Number(d.ajuste);
+        if(!a || isNaN(a)) return;
+        function set(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
+        set('ajuste-val', fmt2(a));
+        set('ajuste-mais-150', fmt(Math.round(a*1.015)));
+        set('ajuste-mais-075', fmt(Math.round(a*1.0075)));
+        set('ajuste-menos-075', fmt(Math.round(a*0.9925)));
+        set('ajuste-menos-150', fmt(Math.round(a*0.985)));
+        set('leitura-ajuste', fmt(Math.round(a)));
+        var st=document.getElementById('ajuste-status');
+        if(st && d.data) st.textContent='Settlement de '+d.data.split('-').reverse().join('/')+' ('+(d.fonte||'CME')+'), conferido agora — a página busca ajuste novo a cada minuto.';
+      })
+      .catch(function(){ /* mantém o último ajuste exibido */ });
+  }
+  atualizarAjuste();
+  setInterval(atualizarAjuste, 60000);
 
   /* ===== Feed ao vivo: notícias RSS + termômetros ===== */
   function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
