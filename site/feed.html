@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suco do Mercado — só o caldo, sem bagaço</title>
+<style>
+:root{--bg:#07111f;--card:#0e1d33;--txt:#f2f6fb;--mut:#93a7bd;--grn:#39e75f;--org:#ff8a00;--red:#ff4d5e;--line:#1d3552}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;background:rgba(7,17,31,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 16px;z-index:5}
+.hwrap{max-width:680px;margin:auto;display:flex;gap:12px;align-items:center}
+.logo{font-size:30px}.htitle{font-weight:900;font-size:21px;letter-spacing:.2px}.htitle b{color:var(--org)}
+.hsub{color:var(--grn);font-size:13px;font-weight:700}
+main{max-width:680px;margin:auto;padding:16px 12px 40px;display:flex;flex-direction:column;gap:14px}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:2px}
+.filters button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.filters button.on{background:var(--grn);color:#04140a;border-color:var(--grn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.kicker{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--grn)}
+.kicker.org{color:var(--org)}.kicker.red{color:var(--red)}
+.card h2{margin:6px 0 8px;font-size:20px;line-height:1.25}
+.card p{margin:0;color:#cfdce9;line-height:1.5;font-size:15px}
+.meta{margin-top:12px;color:var(--mut);font-size:12px;display:flex;gap:10px;flex-wrap:wrap}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.num{background:#081627;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.num small{display:block;color:var(--mut);font-weight:700}.num strong{font-size:18px}
+.up{color:var(--grn)}.dn{color:var(--red)}
+a{color:inherit;text-decoration:none}.news a:hover{text-decoration:underline}
+footer{max-width:680px;margin:auto;padding:0 16px 36px;color:var(--mut);font-size:12px;line-height:1.6}
+</style></head><body>
+<header><div class="hwrap"><div class="logo">🧃</div><div>
+<div class="htitle">SUCO <b>DO MERCADO</b></div><div class="hsub">só o caldo, sem bagaço</div>
+</div></div></header>
+<main>
+<div class="filters" id="filters">
+<button class="on" data-f="all">Tudo</button><button data-f="noticia">Notícias</button>
+<button data-f="gama">Mapa de gama</button><button data-f="ajuste">Ajuste</button>
+<button data-f="cripto">Cripto</button><button data-f="mesa">Mesas</button>
+</div>
+<div id="feed"></div>
+</main>
+<footer>Fontes e delay: gama CBOE delayed ~15 min · ajuste CME · termômetros/cripto Yahoo com delay da fonte · notícias RSS público, manchete + link para a fonte original. Protótipo do feed — não é recomendação de investimento.</footer>
+<script>
+var feed=document.getElementById('feed');
+function card(cat,kicker,cls,title,body,meta,extra){
+  var d=document.createElement('article');d.className='card';d.dataset.cat=cat;
+  d.innerHTML='<div class="kicker '+(cls||'')+'">'+kicker+'</div><h2>'+title+'</h2><p>'+body+'</p>'+(extra||'')+'<div class="meta">'+meta+'</div>';
+  feed.appendChild(d);return d;
+}
+function fmt(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:0});}
+function pct(v){return (v>=0?'+':'')+Number(v).toFixed(2).replace('.',',')+'%';}
+/* Cards fixos de abertura (protótipo) */
+card('noticia','🧃 Suco do dia','org','Chegou o Suco do Mercado',
+ 'Notícia de mercado espremida todo dia: mapa de gama, ajuste, termômetros, cripto e mesa proprietária — sem enrolação.','<span>Estreia</span><span>Suco do Mercado</span>');
+var gamaCard=card('gama','⚔️ Mapa de gama','', 'Paredes do Nasdaq (MNQ)','Carregando níveis…','<span>CBOE delayed ~15 min</span>');
+var ajusteCard=card('ajuste','🎯 Ajuste CME','org','Ajuste do MNQ','Carregando ajuste…','<span>CME · vale das 20h de Brasília</span>');
+var criptoCard=card('cripto','₿ Cripto','org','BTC e ETH no termômetro','Carregando cotações…','<span>Yahoo · delay da fonte</span>');
+card('mesa','🏦 Mesas proprietárias','', 'Promoção de mesa não é presente',
+ 'Antes de pagar desafio, olha a letra miúda: drawdown, payout mínimo, regra de consistência e se é futuro de verdade ou CFD. Aqui a gente espreme a oferta e mostra o caldo.','<span>Suco do Mercado</span>');
+/* Gama ao vivo */
+fetch('../gama_auto.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
+  var m={};t.split(/\n/).forEach(l=>{var p=l.split('=');if(p.length==2)m[p[0].trim()]=p[1].trim();});
+  gamaCard.querySelector('p').textContent='Call Wall, Put Wall e Gamma Flip atualizados. Preço acima do flip = regime comprador de quedas; abaixo, cuidado redobrado.';
+  gamaCard.insertAdjacentHTML('beforeend','<div class="nums">'
+   +'<div class="num"><small>CALL WALL</small><strong class="up">'+fmt(m.call_wall)+'</strong></div>'
+   +'<div class="num"><small>GAMMA FLIP</small><strong>'+fmt(m.gamma_flip)+'</strong></div>'
+   +'<div class="num"><small>PUT WALL</small><strong class="dn">'+fmt(m.put_wall)+'</strong></div></div>');
+}).catch(()=>{gamaCard.querySelector('p').textContent='Níveis de exemplo: Call 27.880 · Flip 27.348 · Put 27.280 (22/12).';});
+/* Ajuste ao vivo */
+fetch('../ajuste_auto.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
+  var m={};t.split(/\n/).forEach(l=>{var p=l.split('=');if(p.length==2)m[p[0].trim()]=p[1].trim();});
+  var aj=parseFloat(m.ajuste_mnq||m.ajuste||0);
+  if(aj>0){ajusteCard.querySelector('p').textContent='O institucional usa o ajuste como base, não a abertura. Faixas de decisão a partir dele:';
+   ajusteCard.insertAdjacentHTML('beforeend','<div class="nums">'
+    +'<div class="num"><small>+0,75%</small><strong class="up">'+fmt(aj*1.0075)+'</strong></div>'
+    +'<div class="num"><small>AJUSTE</small><strong>'+fmt(aj)+'</strong></div>'
+    +'<div class="num"><small>-0,75%</small><strong class="dn">'+fmt(aj*0.9925)+'</strong></div></div>');}
+}).catch(()=>{ajusteCard.querySelector('p').textContent='Ajuste de exemplo: 28.177,50 (21/12), faixas ±0,75% em 28.389 / 27.966.';});
+/* Cripto/termômetros */
+fetch('../cotacoes.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  var b=j.quotes['t-btc'],e=j.quotes['t-eth'];
+  criptoCard.querySelector('p').textContent='Cripto entrou no termômetro do Suco, junto de dólar, VIX e Treasuries.';
+  criptoCard.insertAdjacentHTML('beforeend','<div class="nums">'
+   +'<div class="num"><small>BITCOIN</small><strong>US$ '+fmt(b.preco)+'</strong><br><span class="'+(b.chg_pct>=0?'up':'dn')+'">'+pct(b.chg_pct)+'</span></div>'
+   +'<div class="num"><small>ETHEREUM</small><strong>US$ '+fmt(e.preco)+'</strong><br><span class="'+(e.chg_pct>=0?'up':'dn')+'">'+pct(e.chg_pct)+'</span></div>'
+   +'<div class="num"><small>LEITURA</small><strong>'+new Date(j.gerado_em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</strong></div></div>');
+}).catch(()=>{criptoCard.querySelector('p').textContent='BTC e ETH entram aqui com preço e variação do dia.';});
+/* Notícias RSS */
+function parseRSS(xml,fonte){var doc=new DOMParser().parseFromString(xml,'text/xml'),out=[];
+ doc.querySelectorAll('item').forEach(function(it,i){if(i>=6)return;
+  out.push({t:(it.querySelector('title')||{}).textContent||'',l:(it.querySelector('link')||{}).textContent||'#',
+   d:new Date((it.querySelector('pubDate')||{}).textContent||Date.now()),f:fonte});});return out;}
+fetch('https://www.financialjuice.com/feed.ashx?xy=rss',{cache:'no-store'}).then(r=>r.text())
+ .then(x=>parseRSS(x,'FinancialJuice')).then(items=>{
+  items.forEach(it=>{var c=card('noticia','📰 Notícia espremida','',
+   '<a href="'+it.l+'" target="_blank" rel="noopener">'+it.t.replace(/^FinancialJuice:\s*/,'')+'</a>','',
+   '<span>'+it.d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</span><span>'+it.f+'</span>');
+   c.classList.add('news');});
+ }).catch(()=>{});
+/* Filtros */
+document.getElementById('filters').addEventListener('click',function(ev){
+ if(ev.target.tagName!=='BUTTON')return;
+ document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('on'));
+ ev.target.classList.add('on');var f=ev.target.dataset.f;
+ document.querySelectorAll('.card').forEach(c=>{c.style.display=(f=='all'||c.dataset.cat==f)?'':'none';});
+});
+</script></body></html>
