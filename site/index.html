@@ -185,6 +185,16 @@
       <div class="chg down" id="t-brl-chg">-0,23% no dia</div>
     </div>
     <div class="tcard">
+      <div class="name">Bitcoin <span class="badge delay" id="t-btc-badge" title="Hora da última atualização">—</span></div>
+      <div class="val" id="t-btc-val">—</div>
+      <div class="chg" id="t-btc-chg">aguardando leitura</div>
+    </div>
+    <div class="tcard">
+      <div class="name">Ethereum <span class="badge delay" id="t-eth-badge" title="Hora da última atualização">—</span></div>
+      <div class="val" id="t-eth-val">—</div>
+      <div class="chg" id="t-eth-chg">aguardando leitura</div>
+    </div>
+    <div class="tcard">
       <div class="name">Ibov futuro <span class="badge delay" id="t-ibov-badge" title="Hora da última atualização">11:15</span></div>
       <div class="val" id="t-ibov-val">168.990</div>
       <div class="chg up" id="t-ibov-chg">+0,59% no dia</div>
@@ -315,7 +325,7 @@
   <footer>
     <b>Fontes e delay</b> — o selo de cada card mostra só a hora da última atualização (BRT); o detalhe fica aqui, sem esconder nada:
     <ul style="margin:6px 0 6px 16px">
-      <li><b>Termômetros (10Y, DXY, VIX, WTI, Ibov):</b> Yahoo Finance, delay da fonte; leitura publicada em cotacoes.json e atualizada pela rotina a cada 15 min no pregão. Se a fonte bloquear, fica a última leitura com a hora no selo.</li>
+      <li><b>Termômetros (10Y, DXY, VIX, WTI, BTC, ETH, Ibov):</b> Yahoo Finance, delay da fonte; leitura publicada em cotacoes.json e atualizada pela rotina a cada 15 min no pregão. Se a fonte bloquear, fica a última leitura com a hora no selo.</li>
       <li><b>USD/BRL:</b> AwesomeAPI, ~tempo real, atualizado a cada 2 min.</li>
       <li><b>Títulos (Treasuries 5Y/10Y/30Y):</b> índices CBOE via Yahoo, delay da fonte, mesma leitura dos termômetros; 2Y é leitura manual das 11:15 (sem símbolo gratuito confiável).</li>
       <li><b>Notícias:</b> RSS público ao vivo (FinancialJuice direto; InfoMoney/CNBC via rss2json), manchete + link para a fonte original, recarrega a cada 5 min; impacto ● classificado por palavras-chave. Se o feed falhar, as manchetes de exemplo ficam rotuladas no card.</li>
@@ -509,7 +519,7 @@
        entao o navegador nao le a fonte direto; mesma origem resolve) */
     var quando=new Date(j.gerado_em), idadeMin=(Date.now()-quando.getTime())/60000;
     var selo=horaBRT(quando);
-    var mapa=[['t-10y',3,'%'],['t-dxy',2,''],['t-vix',2,''],['t-wti',2,''],['t-ibov',0,'']];
+    var mapa=[['t-10y',3,'%'],['t-dxy',2,''],['t-vix',2,''],['t-wti',2,''],['t-btc',0,''],['t-eth',0,''],['t-ibov',0,'']];
     mapa.forEach(function(m){var q=j.quotes[m[0]];if(q)setQuote(m[0],q.preco,q.chg_pct,m[1],m[2],selo);});
     ['tre-5y','tre-10y','tre-30y'].forEach(function(id){
       var q=j.quotes[id];if(!q)return;
@@ -524,7 +534,7 @@
     return true;
   }
   function carregarTermometros(){
-    var mapa=[['t-10y','^TNX',3,'%'],['t-dxy','DX-Y.NYB',2,''],['t-vix','^VIX',2,''],['t-wti','CL=F',2,''],['t-ibov','^BVSP',0,'']];
+    var mapa=[['t-10y','^TNX',3,'%'],['t-dxy','DX-Y.NYB',2,''],['t-vix','^VIX',2,''],['t-wti','CL=F',2,''],['t-btc','BTC-USD',0,''],['t-eth','ETH-USD',0,''],['t-ibov','^BVSP',0,'']];
     fetch('../cotacoes.json',{cache:'no-store'})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
       .then(aplicarCotacoes)
