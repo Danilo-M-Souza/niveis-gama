@@ -1,53 +1,53 @@
 {
-  "gerado_em": "2026-12-22T14:00:56-03:00",
+  "gerado_em": "2026-12-22T14:04:17-03:00",
   "fonte": "Yahoo Finance (indices CBOE p/ Treasuries/VIX), delay da fonte",
   "quotes": {
     "t-10y": {
       "preco": 5.018,
-      "chg_pct": 0.1596244,
-      "ts": 1797957944,
+      "chg_pct": 0.1596881,
+      "ts": 1797958144,
       "simbolo": "^TNX"
     },
     "t-dxy": {
-      "preco": 106.15,
-      "chg_pct": -0.006,
-      "ts": 1797958245,
+      "preco": 106.141,
+      "chg_pct": -0.014,
+      "ts": 1797958447,
       "simbolo": "DX-Y.NYB"
     },
     "t-vix": {
-      "preco": 17.62,
-      "chg_pct": 3.647,
-      "ts": 1797957946,
+      "preco": 17.58,
+      "chg_pct": 3.41,
+      "ts": 1797958141,
       "simbolo": "^VIX"
     },
     "t-wti": {
-      "preco": 84.23,
-      "chg_pct": 3.135,
-      "ts": 1797958253,
+      "preco": 84.04,
+      "chg_pct": 2.902,
+      "ts": 1797958451,
       "simbolo": "CL=F"
     },
     "t-ibov": {
-      "preco": 164591.9,
-      "chg_pct": -1.67,
-      "ts": 1797957931,
+      "preco": 164678.62,
+      "chg_pct": -1.619,
+      "ts": 1797958141,
       "simbolo": "^BVSP"
     },
     "tre-5y": {
       "preco": 4.856,
       "chg_pct": 0.041,
-      "ts": 1797957954,
+      "ts": 1797958154,
       "simbolo": "^FVX"
     },
     "tre-10y": {
       "preco": 5.018,
       "chg_pct": 0.1596881,
-      "ts": 1797957954,
+      "ts": 1797958154,
       "simbolo": "^TNX"
     },
     "tre-30y": {
       "preco": 5.413,
       "chg_pct": 0.259,
-      "ts": 1797957954,
+      "ts": 1797958154,
       "simbolo": "^TYX"
     }
   }
