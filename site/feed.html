@@ -33,8 +33,7 @@ footer{max-width:680px;margin:auto;padding:0 16px 36px;color:var(--mut);font-siz
 <main>
 <div class="filters" id="filters">
 <button class="on" data-f="all">Tudo</button><button data-f="noticia">Notícias</button>
-<button data-f="gama">Mapa de gama</button><button data-f="ajuste">Ajuste</button>
-<button data-f="cripto">Cripto</button><button data-f="mesa">Mesas</button>
+<button data-f="gama">Mapa de gama</button><button data-f="cripto">Cripto</button><button data-f="mesa">Mesas</button>
 </div>
 <div id="feed"></div>
 </main>
@@ -52,7 +51,6 @@ function pct(v){return (v>=0?'+':'')+Number(v).toFixed(2).replace('.',',')+'%';}
 card('noticia','🧃 Suco do dia','org','Chegou o Suco do Mercado',
  'Notícia de mercado espremida todo dia: mapa de gama, ajuste, termômetros, cripto e mesa proprietária — sem enrolação.','<span>Estreia</span><span>Suco do Mercado</span>');
 var gamaCard=card('gama','⚔️ Mapa de gama','', 'Paredes do Nasdaq (MNQ)','Carregando níveis…','<span>CBOE delayed ~15 min</span>','<canvas class="chart" id="gamaChart" width="640" height="340"></canvas>');
-var ajusteCard=card('ajuste','🎯 Ajuste CME','org','Ajuste do MNQ','Carregando ajuste…','<span>CME · vale das 20h de Brasília</span>');
 var criptoCard=card('cripto','₿ Cripto','org','BTC e ETH no termômetro','Carregando cotações…','<span>Yahoo · delay da fonte</span>');
 card('mesa','🏦 Mesas proprietárias','', 'Promoção de mesa não é presente',
  'Antes de pagar desafio, olha a letra miúda: drawdown, payout mínimo, regra de consistência e se é futuro de verdade ou CFD. Aqui a gente espreme a oferta e mostra o caldo.','<span>Suco do Mercado</span>');
@@ -97,16 +95,6 @@ fetch('../gama_auto.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).the
    +'<div class="num"><small>GAMMA FLIP</small><strong>'+fmt(m.gamma_flip)+'</strong></div>'
    +'<div class="num"><small>PUT WALL</small><strong class="dn">'+fmt(m.put_wall)+'</strong></div></div>');
 }).catch(()=>{drawGama({call_wall:27880,put_wall:27280,gamma_flip:27348,gamma_flip_dia:27550});gamaCard.querySelector('p').textContent='Call Wall, Put Wall e Gamma Flip plotados no gráfico.';});
-/* Ajuste ao vivo */
-fetch('../ajuste_auto.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
-  var m={};t.split(/\n/).forEach(l=>{var p=l.split('=');if(p.length==2)m[p[0].trim()]=p[1].trim();});
-  var aj=parseFloat(m.ajuste_mnq||m.ajuste||0);
-  if(aj>0){ajusteCard.querySelector('p').textContent='O institucional usa o ajuste como base, não a abertura. Faixas de decisão a partir dele:';
-   ajusteCard.insertAdjacentHTML('beforeend','<div class="nums">'
-    +'<div class="num"><small>+0,75%</small><strong class="up">'+fmt(aj*1.0075)+'</strong></div>'
-    +'<div class="num"><small>AJUSTE</small><strong>'+fmt(aj)+'</strong></div>'
-    +'<div class="num"><small>-0,75%</small><strong class="dn">'+fmt(aj*0.9925)+'</strong></div></div>');}
-}).catch(()=>{ajusteCard.querySelector('p').textContent='Ajuste de exemplo: 28.177,50 (21/12), faixas ±0,75% em 28.389 / 27.966.';});
 /* Cripto/termômetros */
 fetch('../cotacoes.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
   var b=j.quotes['t-btc'],e=j.quotes['t-eth'];
