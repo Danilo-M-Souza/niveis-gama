@@ -1,9 +1,9 @@
 call_wall=27880
 put_wall=27280
-gamma_flip=27388
-call_wall_dia=27780
+gamma_flip=27372
+call_wall_dia=27705
 put_wall_dia=27680
-gamma_flip_dia=28240
+gamma_flip_dia=28281
 deslocamento=-285
 data=2026-12-22
 fonte=CBOE
