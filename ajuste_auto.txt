@@ -1,5 +1,5 @@
-ajuste=28118.25
-ajuste_anterior=27668.00
+ajuste=28177.50
+ajuste_anterior=28118.25
 deslocamento=-285
-data=2026-12-18
-fonte=CME Daily Bulletin 18/12/2026 (preliminar), MNQ MAR27
+data=2026-12-21
+fonte=CME Daily Bulletin preliminar 21/12/2026, MNQ MAR27
