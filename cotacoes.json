@@ -1,65 +1,65 @@
 {
-  "gerado_em": "2026-12-23T16:31:43-03:00",
+  "gerado_em": "2026-12-23T16:55:00-03:00",
   "fonte": "Yahoo Finance (indices CBOE p/ Treasuries/VIX), delay da fonte",
   "quotes": {
     "t-10y": {
       "preco": 5.028,
       "chg_pct": 0.339,
-      "ts": 1798053396,
+      "ts": 1798054786,
       "simbolo": "^TNX"
     },
     "t-dxy": {
-      "preco": 106.345,
-      "chg_pct": 0.222,
-      "ts": 1798053699,
+      "preco": 106.372,
+      "chg_pct": 0.248,
+      "ts": 1798055094,
       "simbolo": "DX-Y.NYB"
     },
     "t-vix": {
-      "preco": 15.85,
-      "chg_pct": -8.641,
-      "ts": 1798053391,
+      "preco": 15.86,
+      "chg_pct": -8.593,
+      "ts": 1798054786,
       "simbolo": "^VIX"
     },
     "t-wti": {
-      "preco": 80.83,
-      "chg_pct": -4.162,
-      "ts": 1798053697,
+      "preco": 81.34,
+      "chg_pct": -3.557,
+      "ts": 1798055086,
       "simbolo": "CL=F"
     },
     "t-ibov": {
-      "preco": 166554.23,
-      "chg_pct": 0.367,
-      "ts": 1798053391,
+      "preco": 166479.81,
+      "chg_pct": 0.322,
+      "ts": 1798054771,
       "simbolo": "^BVSP"
     },
     "t-btc": {
-      "preco": 47094.61,
-      "chg_pct": 3.759,
-      "ts": 1798054300,
+      "preco": 47079.48,
+      "chg_pct": 3.726,
+      "ts": 1798055691,
       "simbolo": "BTC-USD"
     },
     "t-eth": {
-      "preco": 1514.93,
-      "chg_pct": 2.3035,
-      "ts": 1798054295,
+      "preco": 1513.19,
+      "chg_pct": 2.186,
+      "ts": 1798055693,
       "simbolo": "ETH-USD"
     },
     "tre-5y": {
-      "preco": 4.8650002,
-      "chg_pct": 0.2472813,
-      "ts": 1798053396,
+      "preco": 4.869,
+      "chg_pct": 0.3296986,
+      "ts": 1798054796,
       "simbolo": "^FVX"
     },
     "tre-10y": {
       "preco": 5.028,
       "chg_pct": 0.339,
-      "ts": 1798053396,
+      "ts": 1798054796,
       "simbolo": "^TNX"
     },
     "tre-30y": {
-      "preco": 5.426,
-      "chg_pct": 0.296,
-      "ts": 1798053396,
+      "preco": 5.428,
+      "chg_pct": 0.333,
+      "ts": 1798054796,
       "simbolo": "^TYX"
     }
   }
