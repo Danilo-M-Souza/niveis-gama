@@ -302,12 +302,13 @@
 
     </div>
 
-    <!-- CENTRO LARGO: GRÁFICO TRADINGVIEW + CALENDÁRIO + RANGES -->
+    <!-- CENTRO LARGO: GRÁFICO NOSSO (GAMA AUTOMÁTICO) + CALENDÁRIO + RANGES -->
     <div class="col" data-zone="col-centro" data-accept="card">
       <section class="card" data-drag-id="card-grafico-tv" data-drag-group="card">
-        <h2><span class="title">Gráfico — Nasdaq (TradingView)</span></h2>
-        <div id="tv-chart" style="height:420px;border-radius:10px;overflow:hidden"></div>
-        <p class="note">Gráfico do TradingView (widget gratuito, símbolo CAPITALCOM:US100, CFD do Nasdaq — mesmo conceito do US100 do MT5, sem o delay do futuro). As linhas de gama e ajuste ficam nos cards ao lado — não desenham por cima deste gráfico.</p>
+        <h2><span class="title">Gráfico — MNQ com gama automático</span></h2>
+        <div id="suco-chart" style="height:420px;border-radius:10px;overflow:hidden"></div>
+        <p class="note" id="suco-chart-status">Carregando candles do MNQ…</p>
+        <p class="note">Candles do futuro MNQ (Yahoo, delay ~10 min — bate com o atraso do gama) com Call/Put Wall, Gamma Flip, níveis 0DTE e ajuste CME plotados por cima, trocando sozinhos quando o mapa muda. Escala do futuro, sem deslocamento.</p>
       </section>
 
       <section class="card" data-drag-id="card-calendario" data-drag-group="card">
@@ -396,7 +397,7 @@
       <li><b>Ajuste CME — MNQ:</b> settlement oficial publicado em ajuste_auto.txt e buscado pela página a cada minuto, com faixas de ±0,75% e ±1,50% calculadas sobre ele; ajuste novo vale das 20h de Brasília (reabertura da CME).</li>
       <li><b>Ranges B3 — WING27:</b> estudo próprio sobre 75 pregões de dados oficiais da B3, a partir do ajuste anterior.</li>
       <li><b>Juros futuros — DI:</b> leitura da manhã (11:06), ainda sem feed automático.</li>
-      <li><b>Gráfico — Nasdaq:</b> widget gratuito do TradingView (CAPITALCOM:US100, CFD do Nasdaq, sem delay de bolsa; escala CFD, defasada do MNQ pelo deslocamento); as linhas de gama/ajuste não desenham por cima dele.</li>
+      <li><b>Gráfico — MNQ com gama:</b> candles de 5 min do futuro MNQ via Yahoo Finance (MNQ=F), delay ~10 min da fonte, publicados em candles.json pela rotina a cada 15 min no pregão e buscados pela página a cada minuto; biblioteca Lightweight Charts (TradingView, código aberto Apache-2.0). Linhas de gama (CBOE, atraso ~15 min) e ajuste CME plotadas na escala do futuro, atualizadas a cada minuto a partir de gama_auto.txt/ajuste_auto.txt.</li>
       <li><b>Leitura do dia:</b> síntese própria a partir dos cards acima.</li>
     </ul>
     Layout: arraste cada quadro pela alça ⠿ no cabeçalho para reorganizar; a preferência fica salva neste navegador e o botão “Restaurar layout” volta ao original.<br>Conteúdo educacional, não é recomendação de investimento.
@@ -799,25 +800,136 @@
 
 })();
 </script>
-<script src="https://s3.tradingview.com/tv.js"></script>
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
-  /* Gráfico TradingView (widget gratuito oficial, sem login/conta) */
-  (function(){
-    if(typeof TradingView==='undefined') return;
-    new TradingView.widget({
-      container_id:'tv-chart',
-      autosize:true,
-      symbol:'CAPITALCOM:US100',
-      interval:'5',
-      timezone:'America/Sao_Paulo',
-      theme:document.documentElement.getAttribute('data-theme')==='light'?'light':'dark',
-      style:'1',
-      locale:'br',
-      allow_symbol_change:true,
-      hide_side_toolbar:false,
-      studies:[]
+/* ===== Gráfico nosso com gama automático (Lightweight Charts, código aberto) =====
+   Candles MNQ 5 min de ../candles.json (Yahoo MNQ=F, delay ~10 min, publicado
+   pela rotina); linhas de gama/ajuste de ../gama_auto.txt e ../ajuste_auto.txt,
+   buscados a cada minuto — trocam sozinhas quando o mapa muda, igual ao MT5.
+   Escala do futuro: nível entra direto, sem deslocamento. Horários em BRT
+   (timestamp deslocado -3h só para o rótulo do eixo). */
+(function(){
+  var el=document.getElementById('suco-chart');
+  var status=document.getElementById('suco-chart-status');
+  if(!el) return;
+  if(typeof LightweightCharts==='undefined'){
+    if(status) status.textContent='Gráfico não carregou (biblioteca). Os níveis seguem nos cards.';
+    return;
+  }
+  function tema(){ return document.documentElement.getAttribute('data-theme')==='light'?'light':'dark'; }
+  function cores(){
+    var light=tema()==='light';
+    return {
+      layout:{background:{color:'transparent'},textColor:light?'#54657c':'#8b94a7',fontFamily:'inherit'},
+      grid:{vertLines:{color:light?'rgba(15,23,42,.06)':'rgba(139,148,167,.08)'},
+            horzLines:{color:light?'rgba(15,23,42,.06)':'rgba(139,148,167,.08)'}},
+      rightPriceScale:{borderColor:light?'#d7e0ec':'#232a3a'},
+      timeScale:{borderColor:light?'#d7e0ec':'#232a3a',timeVisible:true,secondsVisible:false}
+    };
+  }
+  var chart=LightweightCharts.createChart(el,Object.assign({
+    width:el.clientWidth||600,height:420,autoSize:true,
+    localization:{locale:'pt-BR',priceFormatter:function(p){
+      return Number(p).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});}}
+  },cores()));
+  var serie=chart.addCandlestickSeries({
+    upColor:'#22c55e',downColor:'#ef4444',borderUpColor:'#22c55e',borderDownColor:'#ef4444',
+    wickUpColor:'#22c55e',wickDownColor:'#ef4444',priceFormat:{type:'price',precision:0,minMove:1}
+  });
+  /* Série invisível só para a escala incluir os níveis próximos do preço */
+  var bounds=chart.addLineSeries({color:'rgba(0,0,0,0)',lineVisible:false,
+    priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
+  new MutationObserver(function(){chart.applyOptions(cores());})
+    .observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+  var linhas={}, ultimoClose=null, primeiroTempo=null, ultimoTempo=null, carregou=false;
+  function fmt(v){return Number(v).toLocaleString('pt-BR',{maximumFractionDigits:0});}
+  function horaBRT(ts){return new Date(ts*1000).toLocaleTimeString('pt-BR',
+    {hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});}
+  function setLinha(chave,preco,cor,largura,estilo,titulo){
+    if(!preco||isNaN(preco)||preco<=0){
+      if(linhas[chave]){serie.removePriceLine(linhas[chave].line);delete linhas[chave];}
+      return;
+    }
+    var sig=preco+'|'+titulo;
+    if(linhas[chave]&&linhas[chave].sig===sig) return;
+    if(linhas[chave]) serie.removePriceLine(linhas[chave].line);
+    linhas[chave]={sig:sig,preco:preco,line:serie.createPriceLine({
+      price:preco,color:cor,lineWidth:largura,lineStyle:estilo,
+      axisLabelVisible:true,title:titulo})};
+  }
+  function ajustarEscala(){
+    if(!ultimoClose||!primeiroTempo||!ultimoTempo) return;
+    var vals=[ultimoClose];
+    Object.keys(linhas).forEach(function(k){
+      var p=linhas[k].preco;
+      if(Math.abs(p/ultimoClose-1)<=0.016) vals.push(p);
     });
-  })();
+    bounds.setData([
+      {time:primeiroTempo,value:Math.min.apply(null,vals)},
+      {time:ultimoTempo,value:Math.max.apply(null,vals)}]);
+  }
+  function parseKV(txt){
+    var d={};txt.split(/\r?\n/).forEach(function(l){
+      var i=l.indexOf('=');if(i>0)d[l.slice(0,i).trim()]=l.slice(i+1).trim();});
+    return d;
+  }
+  function atualizarLinhas(){
+    var pG=fetch('../gama_auto.txt?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw 0;return r.text();}).then(parseKV).catch(function(){return null;});
+    var pA=fetch('../ajuste_auto.txt?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw 0;return r.text();}).then(parseKV).catch(function(){return null;});
+    Promise.all([pG,pA]).then(function(rs){
+      var g=rs[0],a=rs[1],SOLID=0,DASHED=2;
+      if(g){
+        var call=+g.call_wall,put=+g.put_wall,flip=+g.gamma_flip;
+        var callDia=+g.call_wall_dia,putDia=+g.put_wall_dia,flipDia=+g.gamma_flip_dia;
+        setLinha('call',call,'#84cc16',2,SOLID,'Call Wall '+fmt(call));
+        setLinha('put',put,'#ef4444',2,SOLID,'Put Wall '+fmt(put));
+        setLinha('flip',flip,'#f5b301',2,SOLID,'Gamma Flip '+fmt(flip));
+        setLinha('callDia',callDia&&callDia!==call?callDia:0,'#a3e635',1,DASHED,'Call 0DTE '+fmt(callDia));
+        setLinha('putDia',putDia&&putDia!==put?putDia:0,'#f87171',1,DASHED,'Put 0DTE '+fmt(putDia));
+        setLinha('flipDia',flipDia&&flipDia!==flip?flipDia:0,'#eab308',1,DASHED,'Flip 0DTE '+fmt(flipDia));
+      }
+      if(a&&+a.ajuste>0){
+        var aj=+a.ajuste;
+        setLinha('ajuste',aj,'#3b82f6',2,SOLID,'Ajuste CME '+fmt(aj));
+        setLinha('ajP150',aj*1.015,'#f97316',1,DASHED,'+1,50% '+fmt(aj*1.015));
+        setLinha('ajP075',aj*1.0075,'#22c55e',1,DASHED,'+0,75% '+fmt(aj*1.0075));
+        setLinha('ajM075',aj*0.9925,'#ef4444',1,DASHED,'-0,75% '+fmt(aj*0.9925));
+        setLinha('ajM150',aj*0.985,'#f97316',1,DASHED,'-1,50% '+fmt(aj*0.985));
+      }
+      ajustarEscala();
+    });
+  }
+  function atualizarCandles(){
+    fetch('../candles.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(j){
+        var cs=(j.candles||[]).map(function(c){
+          return {time:c.time-3*3600,open:c.open,high:c.high,low:c.low,close:c.close};});
+        if(!cs.length) throw 0;
+        if(!carregou){
+          serie.setData(cs);carregou=true;
+          var n=cs.length;
+          chart.timeScale().setVisibleLogicalRange({from:Math.max(0,n-240),to:n+4});
+        }else{
+          cs.forEach(function(c){ if(c.time>=ultimoTempo) serie.update(c); });
+        }
+        primeiroTempo=cs[0].time;ultimoTempo=cs[cs.length-1].time;
+        ultimoClose=cs[cs.length-1].close;
+        ajustarEscala();
+        if(status) status.textContent='MNQ 5 min · Yahoo (delay ~10 min) · último candle '
+          +horaBRT(cs[cs.length-1].time+3*3600)+' BRT · linhas de gama/ajuste automáticas, conferidas a cada minuto.';
+      })
+      .catch(function(){
+        if(status&&!carregou) status.textContent='Candles indisponíveis agora; os níveis seguem nos cards.';
+      });
+  }
+  atualizarCandles();atualizarLinhas();
+  setInterval(atualizarLinhas,60000);
+  setInterval(atualizarCandles,60000);
+})();
 </script>
 </body>
 </html>
