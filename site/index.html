@@ -302,8 +302,14 @@
 
     </div>
 
-    <!-- CENTRO LARGO: CALENDÁRIO + RANGES -->
+    <!-- CENTRO LARGO: GRÁFICO TRADINGVIEW + CALENDÁRIO + RANGES -->
     <div class="col" data-zone="col-centro" data-accept="card">
+      <section class="card" data-drag-id="card-grafico-tv" data-drag-group="card">
+        <h2><span class="title">Gráfico — Nasdaq (TradingView)</span></h2>
+        <div id="tv-chart" style="height:420px;border-radius:10px;overflow:hidden"></div>
+        <p class="note">Gráfico do TradingView (widget gratuito, símbolo CME_MINI:NQ1!, futuro do Nasdaq, delay da fonte). As linhas de gama e ajuste ficam nos cards ao lado — não desenham por cima deste gráfico.</p>
+      </section>
+
       <section class="card" data-drag-id="card-calendario" data-drag-group="card">
         <h2><span class="title">Calendário econômico</span> <span class="badge delay" title="Última atualização manual do calendário">23/12</span></h2>
         <div class="filter" data-filter-for="cal-table">
@@ -390,6 +396,7 @@
       <li><b>Ajuste CME — MNQ:</b> settlement oficial publicado em ajuste_auto.txt e buscado pela página a cada minuto, com faixas de ±0,75% e ±1,50% calculadas sobre ele; ajuste novo vale das 20h de Brasília (reabertura da CME).</li>
       <li><b>Ranges B3 — WING27:</b> estudo próprio sobre 75 pregões de dados oficiais da B3, a partir do ajuste anterior.</li>
       <li><b>Juros futuros — DI:</b> leitura da manhã (11:06), ainda sem feed automático.</li>
+      <li><b>Gráfico — Nasdaq:</b> widget gratuito do TradingView (CME_MINI:NQ1!, futuro do Nasdaq), delay da fonte; as linhas de gama/ajuste não desenham por cima dele.</li>
       <li><b>Leitura do dia:</b> síntese própria a partir dos cards acima.</li>
     </ul>
     Layout: arraste cada quadro pela alça ⠿ no cabeçalho para reorganizar; a preferência fica salva neste navegador e o botão “Restaurar layout” volta ao original.<br>Conteúdo educacional, não é recomendação de investimento.
@@ -791,6 +798,26 @@
   })();
 
 })();
+</script>
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+  /* Gráfico TradingView (widget gratuito oficial, sem login/conta) */
+  (function(){
+    if(typeof TradingView==='undefined') return;
+    new TradingView.widget({
+      container_id:'tv-chart',
+      autosize:true,
+      symbol:'CME_MINI:NQ1!',
+      interval:'5',
+      timezone:'America/Sao_Paulo',
+      theme:document.documentElement.getAttribute('data-theme')==='light'?'light':'dark',
+      style:'1',
+      locale:'br',
+      allow_symbol_change:true,
+      hide_side_toolbar:false,
+      studies:[]
+    });
+  })();
 </script>
 </body>
 </html>
