@@ -1,65 +1,65 @@
 {
-  "gerado_em": "2026-12-23T15:31:50-03:00",
+  "gerado_em": "2026-12-23T15:49:48-03:00",
   "fonte": "Yahoo Finance (indices CBOE p/ Treasuries/VIX), delay da fonte",
   "quotes": {
     "t-10y": {
       "preco": 5.032,
       "chg_pct": 0.419,
-      "ts": 1798049796,
+      "ts": 1798050876,
       "simbolo": "^TNX"
     },
     "t-dxy": {
-      "preco": 106.334,
-      "chg_pct": 0.212,
-      "ts": 1798050104,
+      "preco": 106.345,
+      "chg_pct": 0.222,
+      "ts": 1798051184,
       "simbolo": "DX-Y.NYB"
     },
     "t-vix": {
-      "preco": 16.09,
-      "chg_pct": -7.271,
-      "ts": 1798049791,
+      "preco": 16.0,
+      "chg_pct": -7.781,
+      "ts": 1798050871,
       "simbolo": "^VIX"
     },
     "t-wti": {
-      "preco": 81.31,
-      "chg_pct": -3.593,
-      "ts": 1798050101,
+      "preco": 81.15,
+      "chg_pct": -3.782,
+      "ts": 1798051183,
       "simbolo": "CL=F"
     },
     "t-ibov": {
-      "preco": 166672.05,
-      "chg_pct": 0.438,
-      "ts": 1798049791,
+      "preco": 166684.92,
+      "chg_pct": 0.446,
+      "ts": 1798050871,
       "simbolo": "^BVSP"
     },
     "t-btc": {
-      "preco": 46941.83,
-      "chg_pct": 3.728,
-      "ts": 1798050696,
+      "preco": 46895.14,
+      "chg_pct": 3.625,
+      "ts": 1798051781,
       "simbolo": "BTC-USD"
     },
     "t-eth": {
-      "preco": 1512.31,
-      "chg_pct": 2.5677,
-      "ts": 1798050706,
+      "preco": 1509.98,
+      "chg_pct": 2.4097,
+      "ts": 1798051781,
       "simbolo": "ETH-USD"
     },
     "tre-5y": {
       "preco": 4.869,
       "chg_pct": 0.3296986,
-      "ts": 1798049806,
+      "ts": 1798050886,
       "simbolo": "^FVX"
     },
     "tre-10y": {
       "preco": 5.032,
       "chg_pct": 0.419,
-      "ts": 1798049806,
+      "ts": 1798050886,
       "simbolo": "^TNX"
     },
     "tre-30y": {
-      "preco": 5.431,
-      "chg_pct": 0.388,
-      "ts": 1798049806,
+      "preco": 5.429,
+      "chg_pct": 0.351,
+      "ts": 1798050886,
       "simbolo": "^TYX"
     }
   }
