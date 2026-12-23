@@ -109,15 +109,24 @@
   .news a{color:var(--text);text-decoration:none}
   .news a:hover{text-decoration:underline}
   /* calendário */
-  .cal td:first-child{color:var(--text);white-space:nowrap}
-  .cal td,.cal th{padding:7px 4px}
-  .cal .ev{text-align:left}
-  .cal .num{text-align:right;white-space:nowrap}
+  .cal{width:100%;table-layout:fixed;border-collapse:collapse}
+  .cal th,.cal td{padding:7px 4px;vertical-align:top}
+  .cal th{font-size:10px}
+  .cal .c-hora{width:52px}
+  .cal .c-num{width:58px}
+  .cal .c-imp{width:34px}
+  .cal td.hora{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cal td.hora b{display:block;color:var(--text);font-weight:600}
+  .cal .ev{text-align:left;line-height:1.35;overflow-wrap:break-word}
+  .cal .ev .sub{display:block;color:var(--muted);font-size:11px}
+  .cal .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   .cal .atual{font-weight:700}
-  .cal .ex{color:var(--muted);font-size:10px;vertical-align:super}
+  .cal .hot{color:var(--red)}
+  .cal .cool{color:var(--green,#22c55e)}
+  .cal td.imp{text-align:center;white-space:nowrap}
   @media(max-width:680px){
-    .cal td,.cal th{padding:6px 3px;font-size:12px}
-    .cal .impact{display:none}
+    .cal th,.cal td{padding:6px 3px;font-size:12px}
+    .cal .c-num{width:50px}
   }
   .impact{font-size:10px;padding:1px 6px;border-radius:999px;border:1px solid var(--border)}
   .impact.high{color:var(--red);border-color:#7f1d1d}
@@ -225,23 +234,26 @@
       </section>
 
       <section class="card">
-        <h2><span class="title">Calendário econômico</span></h2>
+        <h2><span class="title">Calendário econômico</span> <span class="badge delay" title="Última atualização manual do calendário">23/12</span></h2>
         <div class="filter" data-filter-for="cal-table">
           <button type="button" data-min="3" class="active">Só alto impacto ●●●</button>
           <button type="button" data-min="2">Médio+ ●●○</button>
           <button type="button" data-min="1">Tudo</button>
         </div>
         <table class="cal" id="cal-table">
-          <tr><th>Hora</th><th class="ev">Evento</th><th>Atual</th><th>Projeção</th><th>Anterior</th><th>Impacto</th></tr>
-          <tr data-impact="2"><td>08:25</td><td class="ev">Boletim Focus</td><td class="num atual">—</td><td class="num">13,75%<span class="ex">ex.</span></td><td class="num">13,75%<span class="ex">ex.</span></td><td><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span> <span class="impact med">médio</span></td></tr>
-          <tr data-impact="1"><td>10:30</td><td class="ev">Índice Fed Chicago</td><td class="num atual">-0,15</td><td class="num">0,00</td><td class="num">—</td><td><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span> <span class="impact low">baixo</span></td></tr>
-          <tr data-impact="2"><td>13:30</td><td class="ev">Leilão T-Bill 3 meses</td><td class="num atual">—</td><td class="num">4,211%</td><td class="num">4,280%</td><td><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span> <span class="impact med">médio</span></td></tr>
-          <tr data-impact="2"><td>13:30</td><td class="ev">Leilão T-Bill 6 meses</td><td class="num atual">—</td><td class="num">—</td><td class="num">4,435%</td><td><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span> <span class="impact med">médio</span></td></tr>
-          <tr data-impact="3"><td>qua 10:30</td><td class="ev">PCE + PIB (EUA)</td><td class="num atual">—</td><td class="num">0,2%<span class="ex">ex.</span></td><td class="num">0,3%<span class="ex">ex.</span></td><td><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span> <span class="impact high">alto</span></td></tr>
+          <colgroup><col class="c-hora"><col><col class="c-num"><col class="c-num"><col class="c-num"><col class="c-imp"></colgroup>
+          <tr><th>Hora</th><th class="ev">Evento</th><th class="num">Atual</th><th class="num">Projeção</th><th class="num">Anterior</th><th></th></tr>
+          <tr data-impact="3"><td class="hora"><b>qua</b>09:00</td><td class="ev">IPCA-15 (dez)<span class="sub">prévia da inflação · Brasil</span></td><td class="num atual hot">0,67%</td><td class="num">—</td><td class="num">0,25%</td><td class="imp"><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span></td></tr>
+          <tr data-impact="3"><td class="hora"><b>qua</b>10:30</td><td class="ev">PCE núcleo (nov, a/a)<span class="sub">inflação do Fed · EUA</span></td><td class="num atual hot">3,4%</td><td class="num">3,3–3,4%</td><td class="num">3,3%</td><td class="imp"><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span></td></tr>
+          <tr data-impact="3"><td class="hora"><b>qua</b>10:30</td><td class="ev">PCE cheio (nov, a/a)<span class="sub">EUA</span></td><td class="num atual hot">3,8%</td><td class="num">3,7%</td><td class="num">3,8%</td><td class="imp"><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span></td></tr>
+          <tr data-impact="3"><td class="hora"><b>qua</b>10:30</td><td class="ev">PIB 3º tri (final)<span class="sub">anualizado · EUA</span></td><td class="num atual">4,3%</td><td class="num">4,3%</td><td class="num">4,3%</td><td class="imp"><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span></td></tr>
+          <tr data-impact="2"><td class="hora"><b>qua</b>10:30</td><td class="ev">Bens duráveis (nov)<span class="sub">pedidos · EUA</span></td><td class="num atual cool">-1,6%</td><td class="num">-0,6%</td><td class="num">+0,1%</td><td class="imp"><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span></td></tr>
+          <tr data-impact="2"><td class="hora"><b>qua</b>10:30</td><td class="ev">Auxílio-desemprego<span class="sub">pedidos semanais · EUA</span></td><td class="num atual">181 mil</td><td class="num">190 mil</td><td class="num">181 mil</td><td class="imp"><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span></td></tr>
+          <tr data-impact="1"><td class="hora"><b>qui</b>24/12</td><td class="ev">Véspera de Natal<span class="sub">CME fecha cedo · B3 fechada</span></td><td class="num atual">—</td><td class="num">—</td><td class="num">—</td><td class="imp"><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span></td></tr>
+          <tr data-impact="1"><td class="hora"><b>sex</b>25/12</td><td class="ev">Natal<span class="sub">mercado fechado · reabre dom 27/12 às 20h</span></td><td class="num atual">—</td><td class="num">—</td><td class="num">—</td><td class="imp"><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span></td></tr>
         </table>
-        <p class="note">Ordem do Investing: Atual · Projeção · Anterior. “—” = dado ainda não saiu. Valores com <span class="ex">ex.</span> são de exemplo, até a fonte do calendário entrar.</p>
         <p class="empty" id="cal-empty">Nenhum evento neste nível agora. Selecione “Médio+” ou “Tudo” para ver mais.</p>
-        <p class="note">Quinta 24/12: CME fecha cedo. Sexta 25/12: Natal, mercado fechado. Reabre domingo 27/12 às 20h.</p>
+        <p class="note">Horários de Brasília · Atual · Projeção · Anterior. Atualizado em 23/12 com os dados oficiais divulgados (BEA, Census, Labor, IBGE); ainda sem feed automático de calendário — “—” é dado que não se aplica ou não saiu.</p>
       </section>
     </div>
 
@@ -342,7 +354,7 @@
       <li><b>USD/BRL:</b> AwesomeAPI, ~tempo real, atualizado a cada 2 min.</li>
       <li><b>Títulos (Treasuries 5Y/10Y/30Y):</b> índices CBOE via Yahoo, delay da fonte, mesma leitura dos termômetros; 2Y é leitura manual das 11:15 (sem símbolo gratuito confiável).</li>
       <li><b>Notícias:</b> RSS público ao vivo (FinancialJuice direto; InfoMoney/CNBC via rss2json), manchete + link para a fonte original, recarrega a cada 5 min; impacto ● classificado por palavras-chave. Se o feed falhar, as manchetes de exemplo ficam rotuladas no card.</li>
-      <li><b>Calendário econômico:</b> horários em BRT, ordem Atual · Projeção · Anterior; valores marcados “ex.” são de exemplo até a fonte do calendário entrar.</li>
+      <li><b>Calendário econômico:</b> horários em BRT, ordem Atual · Projeção · Anterior; eventos e valores reais da semana, atualizados manualmente em 23/12/2026 (BEA/Census/Labor/IBGE) — ainda sem feed automático; “—” é dado que não se aplica ou não saiu.</li>
       <li><b>Mapa de gama — MNQ:</b> cálculo próprio sobre a cadeia de opções da CBOE (atraso ~15 min), recalculado a cada 15 min no pregão americano e buscado pela página a cada minuto; registro de prova com critérios travados antes do pregão. Cards Gamma (GEX) e Delta (DEX) leem o sinal publicado no mesmo arquivo (gex_sinal/dex_sinal); sem campo publicado, o card mostra “—”.</li>
       <li><b>Ajuste CME — MNQ:</b> settlement oficial publicado em ajuste_auto.txt e buscado pela página a cada minuto, com faixas de ±0,75% e ±1,50% calculadas sobre ele; ajuste novo vale das 20h de Brasília (reabertura da CME).</li>
       <li><b>Ranges B3 — WING27:</b> estudo próprio sobre 75 pregões de dados oficiais da B3, a partir do ajuste anterior.</li>
