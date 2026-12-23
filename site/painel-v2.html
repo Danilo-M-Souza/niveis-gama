@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suco do Mercado — Gama, Ajuste e Termômetros</title>
+<meta name="theme-color" id="theme-color" content="#0b0e13">
+<script>
+  /* Tema salvo aplicado antes da pintura (dark é o padrão) */
+  (function(){try{
+    var t=localStorage.getItem('painel-tema');
+    if(t==='light'||t==='dark') document.documentElement.setAttribute('data-theme',t);
+  }catch(e){}})();
+</script>
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#12161f; --panel2:#171c28; --border:#232a3a;
+    --text:#e6eaf2; --muted:#8b94a7; --green:#22c55e; --red:#ef4444;
+    --gold:#f5b301; --blue:#3b82f6; --lime:#84cc16; --orange:#f97316;
+  }
+  html[data-theme="light"]{
+    --bg:#eef2f7; --panel:#ffffff; --panel2:#f4f7fb; --border:#d7e0ec;
+    --text:#0f172a; --muted:#54657c; --green:#15803d; --red:#dc2626;
+    --gold:#b45309; --blue:#2563eb; --lime:#4d7c0f; --orange:#ea580c;
+  }
+  html[data-theme="light"] .badge.live{border-color:#86efac}
+  html[data-theme="light"] .badge.delay{border-color:#fcd34d}
+  html[data-theme="light"] .badge.calc{border-color:#93c5fd}
+  html[data-theme="light"] .level.flipdia{border-left-color:#a16207}
+  html[data-theme="light"] .level.flipdia .lval{color:#a16207}
+  html[data-theme="light"] .impact.high{border-color:#fca5a5}
+  html[data-theme="light"] .impact.med{border-color:#fcd34d}
+  html[data-theme="light"] .bulls .off{color:#c3cedd}
+  html[data-theme="light"] .filter button.active{background:#f5b301;border-color:#f5b301;color:#111}
+  html[data-theme="light"] .card,html[data-theme="light"] .tcard,html[data-theme="light"] footer{box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;padding:14px}
+  @media(prefers-reduced-motion:no-preference){
+    body,.card,.tcard,footer,.level,.range,.filter button,.badge{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+  }
+  .wrap{max-width:1440px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  header h1{font-size:20px;letter-spacing:.5px}
+  header h1 span{color:var(--gold)}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+  header .meta{color:var(--muted);font-size:12px}
+  .header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .theme-toggle{position:relative;width:58px;height:30px;flex:none;border-radius:999px;border:1px solid var(--border);background:var(--panel2);cursor:pointer;padding:0;font-family:inherit}
+  .theme-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .theme-toggle svg{position:absolute;z-index:1;top:50%;width:15px;height:15px;transform:translateY(-50%);fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .theme-toggle .icon-sun{left:7px}
+  .theme-toggle .icon-moon{right:7px}
+  .theme-toggle .knob{position:absolute;top:3px;left:31px;width:22px;height:22px;border-radius:50%;background:var(--gold);transition:left .25s ease}
+  html[data-theme="light"] .theme-toggle .knob{left:3px}
+  html[data-theme="light"] .theme-toggle .icon-sun{stroke:#111}
+  html:not([data-theme="light"]) .theme-toggle .icon-moon{stroke:#111}
+  .badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+  .badge.live{color:var(--green);border-color:#14532d}
+  .badge.delay{color:var(--gold);border-color:#713f12}
+  .badge.calc{color:var(--blue);border-color:#1e3a8a}
+  /* termômetros */
+  .thermo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+  .tcard{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+  .tcard .name{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .tcard .val{font-size:22px;font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .tcard .chg{font-size:12px;font-variant-numeric:tabular-nums}
+  .up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
+  /* juros: Treasuries + DI lado a lado abaixo dos termômetros */
+  .juros{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;align-items:start}
+  /* grade principal */
+  .grid{display:grid;grid-template-columns:300px 1fr 300px;gap:12px;align-items:start}
+  .col{display:flex;flex-direction:column;gap:12px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px}
+  .card h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+  .card h2 .title{color:var(--text)}
+  /* níveis */
+  .level{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;background:var(--panel2);margin-bottom:6px;border-left:3px solid var(--border)}
+  .level .lname{font-size:12px;color:var(--muted)}
+  .level .lval{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+  .level.call{border-left-color:var(--lime)} .level.call .lval{color:var(--lime)}
+  .level.put{border-left-color:var(--red)} .level.put .lval{color:var(--red)}
+  .level.flip{border-left-color:var(--gold)} .level.flip .lval{color:var(--gold)}
+  .level.flipdia{border-left-color:#eab308} .level.flipdia .lval{color:#eab308}
+  .level.ajuste{border-left-color:var(--blue)} .level.ajuste .lval{color:var(--blue)}
+  .sinal-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .tcard.sinal{border-left:3px solid var(--border)}
+  .tcard.sinal.pos{border-left-color:var(--green)} .tcard.sinal.pos .val{color:var(--green)}
+  .tcard.sinal.neg{border-left-color:var(--red)} .tcard.sinal.neg .val{color:var(--red)}
+  .note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+  /* ranges B3 */
+  .ranges{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .range{display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px;background:var(--panel2);font-variant-numeric:tabular-nums}
+  .range .pct{font-size:12px;color:var(--muted)}
+  .range .pts{font-weight:700}
+  .range.r1 .pts{color:var(--lime)} .range.r2 .pts{color:var(--orange)}
+  .range.neg.r1 .pts{color:var(--red)} .range.neg.r2 .pts{color:var(--orange)}
+  .center{text-align:center;padding:8px;font-size:13px;color:var(--muted)}
+  .center b{color:var(--blue);font-size:16px}
+  /* tabelas */
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  td,th{padding:7px 6px;font-size:13px;border-bottom:1px solid var(--border);text-align:right}
+  td:first-child,th:first-child{text-align:left;color:var(--muted)}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  .hl td{color:var(--gold);font-weight:700}
+  /* notícias */
+  .news{list-style:none}
+  .news li{padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.45}
+  .news li:last-child{border-bottom:none}
+  .news .time{color:var(--muted);font-size:11px;margin-right:6px;font-variant-numeric:tabular-nums}
+  .news .src{color:var(--gold);font-size:11px;float:right}
+  .news a{color:var(--text);text-decoration:none}
+  .news a:hover{text-decoration:underline}
+  /* calendário */
+  .cal{width:100%;table-layout:fixed;border-collapse:collapse}
+  .cal th,.cal td{padding:9px 8px;vertical-align:top;font-size:14px}
+  .cal th{font-size:11px}
+  .cal .c-hora{width:84px}
+  .cal .c-num{width:104px}
+  .cal .c-imp{width:56px}
+  .cal td.hora{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cal td.hora b{display:block;color:var(--text);font-weight:600}
+  .cal .ev{text-align:left;line-height:1.35;overflow-wrap:break-word}
+  .cal .ev .sub{display:block;color:var(--muted);font-size:11px}
+  .cal .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cal .atual{font-weight:700}
+  .cal .hot{color:var(--red)}
+  .cal .cool{color:var(--green,#22c55e)}
+  .cal td.imp{text-align:center;white-space:nowrap}
+  @media(max-width:680px){
+    .cal th,.cal td{padding:6px 3px;font-size:12px}
+    .cal .c-num{width:50px}
+  }
+  .impact{font-size:10px;padding:1px 6px;border-radius:999px;border:1px solid var(--border)}
+  .impact.high{color:var(--red);border-color:#7f1d1d}
+  .impact.med{color:var(--gold);border-color:#713f12}
+  .impact.low{color:var(--muted)}
+  .bulls{letter-spacing:2px;font-size:11px}
+  .bulls .on{color:var(--red)} .bulls .off{color:#3a4358}
+  .news .bulls{margin-right:6px}
+  .filter{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+  .filter button{background:var(--panel2);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:4px 11px;font-size:11px;cursor:pointer;font-family:inherit}
+  .filter button:hover{color:var(--text)}
+  .filter button.active{background:var(--gold);border-color:var(--gold);color:#111;font-weight:700}
+  .empty{font-size:12px;color:var(--muted);padding:8px 0;display:none}
+  footer{margin-top:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;font-size:11px;color:var(--muted);line-height:1.7}
+  footer b{color:var(--text)}
+  @media(max-width:1100px){
+    .grid{grid-template-columns:300px 1fr}
+    .grid>.col:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+    .thermo{grid-template-columns:repeat(4,1fr)}
+  }
+  @media(max-width:680px){
+    .grid{grid-template-columns:1fr}
+    .grid>.col:last-child{grid-template-columns:1fr}
+    .juros{grid-template-columns:1fr}
+    .thermo{grid-template-columns:repeat(2,1fr)}
+  }
+
+  /* layout arrastável (preferência do usuário, salva no navegador) */
+  .layout-reset{background:var(--panel2);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:11px;cursor:pointer;font-family:inherit}
+  .layout-reset:hover{color:var(--text)}
+  .layout-reset:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .drag-handle{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:2px;border-radius:6px;color:var(--muted);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-size:13px;line-height:1;flex:none}
+  .drag-handle:hover{color:var(--gold);background:var(--panel2)}
+  .drag-handle:active{cursor:grabbing}
+  .card h2 .drag-handle{margin-right:6px}
+  body.arrastando{user-select:none;-webkit-user-select:none}
+  body.arrastando [data-zone]{outline:1px dashed var(--border);outline-offset:3px;border-radius:10px}
+  [data-drag-id].arrastando-item{opacity:.35}
+  .drag-ghost{position:fixed;z-index:999;pointer-events:none;opacity:.92;box-shadow:0 12px 32px rgba(0,0,0,.45);margin:0}
+  .sinal-grid:empty{display:none}
+
+  /* fluxo cambial semanal (BC) */
+  .fx-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .fx-num{background:var(--panel2);border-radius:8px;padding:10px 12px;min-width:0}
+  .fx-num .rot{font-size:12px;color:var(--muted)}
+  .fx-num .tot{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0}
+  .fx-num .det{font-size:12px;color:var(--muted);line-height:1.5;font-variant-numeric:tabular-nums}
+  .fx-sub{font-size:12px;color:var(--muted);margin-bottom:4px}
+  .fx-bars{display:flex;height:150px;margin-bottom:10px}
+  .fx-col{flex:1;position:relative;min-width:0}
+  .fx-col .zero{position:absolute;left:0;right:0;height:1px;background:var(--muted)}
+  .fx-col .bar{position:absolute;left:22%;right:22%;background:var(--muted);opacity:.55}
+  .fx-col .v{position:absolute;left:0;right:0;text-align:center;font-size:11px;line-height:14px;font-variant-numeric:tabular-nums}
+  .fx-col .d{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:10px;line-height:12px;color:var(--muted)}
+  .fx-col.ult .bar{background:var(--gold);opacity:1}
+  .fx-col.ult .v{font-weight:700;font-size:13px}
+  .fx-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+  .fx-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--gold);color:#111;font-size:14px;font-weight:700;text-decoration:none}
+  html[data-theme="light"] .fx-btn{background:#f5b301}
+  .fx-btn:hover{filter:brightness(1.08)}
+  .fx-btn:focus-visible,.fx-ant summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .fx-btn[hidden]{display:none}
+  .fx-ant{font-size:13px;margin-top:10px}
+  .fx-ant summary{cursor:pointer;color:var(--muted);padding:6px 0}
+  .fx-ant a{color:var(--text);display:inline-block;padding:6px 0}
+  .fx-ant ul{list-style:none}
+  @media(max-width:480px){
+    .fx-nums{grid-template-columns:1fr}
+    .fx-col .d{font-size:9px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand"><img src="suco-do-mercado-logo.svg" alt="Logo Suco do Mercado" width="44" height="44"><h1>Suco do <span>Mercado</span></h1></div>
+    <div class="header-right">
+      <div class="meta" id="cabecalho-data">Pregão B3 + CME</div>
+      <button type="button" class="layout-reset" id="layout-reset" title="Voltar os quadros para a posição original">Restaurar layout</button>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro" aria-pressed="false" title="Tema claro/escuro">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <span class="knob" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- TERMÔMETROS -->
+  <section class="thermo" data-zone="termometros" data-accept="tcard">
+    <div class="tcard" data-drag-id="card-t-10y" data-drag-group="tcard">
+      <div class="name">US 10Y <span class="badge delay" id="t-10y-badge" title="Hora da última atualização">11:15</span></div>
+      <div class="val" id="t-10y-val">5,021%</div>
+      <div class="chg up" id="t-10y-chg">+0,90% no dia</div>
+    </div>
+    <div class="tcard" data-drag-id="card-t-dxy" data-drag-group="tcard">
+      <div class="name">DXY <span class="badge delay" id="t-dxy-badge" title="Hora da última atualização">11:15</span></div>
+      <div class="val" id="t-dxy-val">105,80</div>
+      <div class="chg down" id="t-dxy-chg">-0,17% no dia</div>
+    </div>
+    <div class="tcard" data-drag-id="card-t-vix" data-drag-group="tcard">
+      <div class="name">VIX <span class="badge delay" id="t-vix-badge" title="Hora da última atualização">11:15</span></div>
+      <div class="val" id="t-vix-val">19,20</div>
+      <div class="chg down" id="t-vix-chg">-2,06% no dia</div>
+    </div>
+    <div class="tcard" data-drag-id="card-t-wti" data-drag-group="tcard">
+      <div class="name">WTI <span class="badge delay" id="t-wti-badge" title="Hora da última atualização">11:15</span></div>
+      <div class="val" id="t-wti-val">81,87</div>
+      <div class="chg up" id="t-wti-chg">+1,46% no dia</div>
+    </div>
+    <div class="tcard" data-drag-id="card-t-brl" data-drag-group="tcard">
+      <div class="name">USD/BRL <span class="badge delay" id="t-brl-badge" title="Hora da última atualização">11:15</span></div>
+      <div class="val" id="t-brl-val">5,6650</div>
+      <div class="chg down" id="t-brl-chg">-0,23% no dia</div>
+    </div>
+    <div class="tcard" data-drag-id="card-t-btc" data-drag-group="tcard">
+      <div class="name">Bitcoin <span class="badge delay" id="t-btc-badge" title="Hora da última atualização">—</span></div>
+      <div class="val" id="t-btc-val">—</div>
+      <div class="chg" id="t-btc-chg">aguardando leitura</div>
+    </div>
+    <div class="tcard" data-drag-id="card-t-eth" data-drag-group="tcard">
+      <div class="name">Ethereum <span class="badge delay" id="t-eth-badge" title="Hora da última atualização">—</span></div>
+      <div class="val" id="t-eth-val">—</div>
+      <div class="chg" id="t-eth-chg">aguardando leitura</div>
+    </div>
+    <div class="tcard" data-drag-id="card-t-ibov" data-drag-group="tcard">
+      <div class="name">Ibov futuro <span class="badge delay" id="t-ibov-badge" title="Hora da última atualização">11:15</span></div>
+      <div class="val" id="t-ibov-val">168.990</div>
+      <div class="chg up" id="t-ibov-chg">+0,59% no dia</div>
+    </div>
+  </section>
+
+  <!-- JUROS: TREASURIES + DI LADO A LADO, ABAIXO DOS TERMÔMETROS -->
+  <section class="juros" data-zone="juros" data-accept="card">
+    <section class="card" data-drag-id="card-treasuries" data-drag-group="card">
+      <h2><span class="title">Títulos — Treasuries</span> <span class="badge delay" id="tre-badge" title="Hora da última atualização">11:15</span></h2>
+      <table>
+        <tr><th>Prazo</th><th>Yield</th><th>Var. dia</th></tr>
+        <tr><td>US 2Y</td><td>4,84%</td><td class="up">+0,58%</td></tr>
+        <tr><td>US 5Y</td><td><span id="tre-5y-val">4,85%</span></td><td class="up"><span id="tre-5y-chg">+0,75%</span></td></tr>
+        <tr class="hl"><td>US 10Y</td><td><span id="tre-10y-val">5,021%</span></td><td class="up"><span id="tre-10y-chg">+0,90%</span></td></tr>
+        <tr><td>US 30Y</td><td><span id="tre-30y-val">5,40%</span></td><td class="up"><span id="tre-30y-chg">+0,58%</span></td></tr>
+      </table>
+      <p class="note">O 10Y é o termômetro principal: precifica crédito, hipoteca e valuation. <span id="tre-note">Leitura das 11:15 BRT.</span></p>
+    </section>
+
+    <section class="card" data-drag-id="card-di" data-drag-group="card">
+      <h2><span class="title">Juros futuros — DI</span> <span class="badge delay" title="Hora da última atualização">11:06</span></h2>
+      <table>
+        <tr><th>Vencimento</th><th>Taxa</th><th>vs sexta</th></tr>
+        <tr><td>jan/28</td><td>13,55%</td><td class="down">-4 pb</td></tr>
+        <tr><td>jan/29</td><td>13,46%</td><td class="down">-5,5 pb</td></tr>
+        <tr><td>jan/31</td><td>13,66%</td><td class="down">-7,5 pb</td></tr>
+        <tr><td>jan/33</td><td>13,83%</td><td class="flat">—</td></tr>
+        <tr><td>jan/35</td><td>13,88%</td><td class="flat">—</td></tr>
+        <tr><td>jan/36</td><td>13,88%</td><td class="flat">—</td></tr>
+      </table>
+      <p class="note">Curva caindo hoje, ponta longa caindo mais — vento a favor pro índice. Selic em 13,75%.</p>
+    </section>
+  </section>
+
+  <div class="grid">
+
+    <!-- LATERAL ESQUERDA ESTREITA: MAPA DE GAMA + GAMMA/DELTA EMPILHADOS + AJUSTE -->
+    <div class="col" data-zone="col-esquerda" data-accept="card">
+      <section class="card" data-drag-id="card-mapa-gama" data-drag-group="card">
+        <h2><span class="title">Mapa de gama — MNQ</span></h2>
+        <div class="level call"><span class="lname">Call Wall</span><span class="lval" id="gama-call">28.162</span></div>
+        <div class="level flipdia"><span class="lname">Gamma Flip do dia (0DTE)</span><span class="lval" id="gama-flip-dia">27.732</span></div>
+        <div class="level flip"><span class="lname">Gamma Flip</span><span class="lval" id="gama-flip">27.347</span></div>
+        <div class="level put"><span class="lname">Put Wall</span><span class="lval" id="gama-put">27.287</span></div>
+        <p class="note">Níveis calculados da cadeia de opções (fonte CBOE, atraso ~15 min). <span id="gama-status">Atualiza sozinho a cada minuto a partir do arquivo publicado pela rotina.</span> Registro de prova com critérios travados antes do pregão.</p>
+      </section>
+
+
+      <div class="sinal-grid" data-zone="sinais" data-accept="tcard" data-drag-id="bloco-sinais">
+        <div class="tcard sinal pos" id="card-gamma" data-drag-id="card-gamma" data-drag-group="tcard">
+          <div class="name"><span>Gamma (GEX)</span></div>
+          <div class="val" id="gamma-sinal">Positivo</div>
+          <div class="chg flat" id="gamma-detalhe">dealer amortece movimento</div>
+        </div>
+        <div class="tcard sinal pos" id="card-delta" data-drag-id="card-delta" data-drag-group="tcard">
+          <div class="name"><span>Delta (DEX)</span></div>
+          <div class="val" id="delta-sinal">Positivo</div>
+          <div class="chg flat" id="delta-detalhe">fluxo comprador do dealer</div>
+        </div>
+      </div>
+
+
+      <section class="card" data-drag-id="card-ajuste-cme" data-drag-group="card">
+        <h2><span class="title">Ajuste CME — MNQ</span></h2>
+        <div class="level"><span class="lname">+1,50%</span><span class="lval" id="ajuste-mais-150" style="color:var(--orange)">28.540</span></div>
+        <div class="level"><span class="lname">+0,75%</span><span class="lval" id="ajuste-mais-075" style="color:var(--lime)">28.329</span></div>
+        <div class="level ajuste"><span class="lname">Ajuste (settlement)</span><span class="lval" id="ajuste-val">28.118,25</span></div>
+        <div class="level"><span class="lname">-0,75%</span><span class="lval" id="ajuste-menos-075" style="color:var(--red)">27.907</span></div>
+        <div class="level"><span class="lname">-1,50%</span><span class="lval" id="ajuste-menos-150" style="color:var(--orange)">27.696</span></div>
+        <p class="note">Ajuste novo vale das 20h de Brasília (reabertura da CME). Institucional usa o ajuste como base, não a abertura. <span id="ajuste-status"></span></p>
+      </section>
+
+    </div>
+
+    <!-- CENTRO LARGO: GRÁFICO NOSSO (GAMA AUTOMÁTICO) + CALENDÁRIO + RANGES -->
+    <div class="col" data-zone="col-centro" data-accept="card">
+      <section class="card" data-drag-id="card-grafico-tv" data-drag-group="card">
+        <h2><span class="title">Gráfico — MNQ com gama automático</span></h2>
+        <div id="suco-chart" style="height:420px;border-radius:10px;overflow:hidden"></div>
+        <p class="note" id="suco-chart-status">Carregando candles do MNQ…</p>
+        <p class="note">Candles do futuro MNQ (Yahoo, delay ~10 min — bate com o atraso do gama) com Call/Put Wall, Gamma Flip, níveis 0DTE e ajuste CME plotados por cima, trocando sozinhos quando o mapa muda. Escala do futuro, sem deslocamento.</p>
+      </section>
+
+      <section class="card" data-drag-id="card-calendario" data-drag-group="card">
+        <h2><span class="title">Calendário econômico</span> <span class="badge delay" title="Última atualização manual do calendário">23/12</span></h2>
+        <div class="filter" data-filter-for="cal-table">
+          <button type="button" data-min="3" class="active">Só alto impacto ●●●</button>
+          <button type="button" data-min="2">Médio+ ●●○</button>
+          <button type="button" data-min="1">Tudo</button>
+        </div>
+        <table class="cal" id="cal-table">
+          <colgroup><col class="c-hora"><col><col class="c-num"><col class="c-num"><col class="c-num"><col class="c-imp"></colgroup>
+          <tr><th>Hora</th><th class="ev">Evento</th><th class="num">Atual</th><th class="num">Projeção</th><th class="num">Anterior</th><th></th></tr>
+          <tr data-impact="3"><td class="hora"><b>qua</b>09:00</td><td class="ev">IPCA-15 (dez)<span class="sub">prévia da inflação · Brasil</span></td><td class="num atual hot">0,67%</td><td class="num">—</td><td class="num">0,25%</td><td class="imp"><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span></td></tr>
+          <tr data-impact="3"><td class="hora"><b>qua</b>10:30</td><td class="ev">PCE núcleo (nov, a/a)<span class="sub">inflação do Fed · EUA</span></td><td class="num atual hot">3,4%</td><td class="num">3,3–3,4%</td><td class="num">3,3%</td><td class="imp"><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span></td></tr>
+          <tr data-impact="3"><td class="hora"><b>qua</b>10:30</td><td class="ev">PCE cheio (nov, a/a)<span class="sub">EUA</span></td><td class="num atual hot">3,8%</td><td class="num">3,7%</td><td class="num">3,8%</td><td class="imp"><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span></td></tr>
+          <tr data-impact="3"><td class="hora"><b>qua</b>10:30</td><td class="ev">PIB 3º tri (final)<span class="sub">anualizado · EUA</span></td><td class="num atual">4,3%</td><td class="num">4,3%</td><td class="num">4,3%</td><td class="imp"><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span></td></tr>
+          <tr data-impact="2"><td class="hora"><b>qua</b>10:30</td><td class="ev">Bens duráveis (nov)<span class="sub">pedidos · EUA</span></td><td class="num atual cool">-1,6%</td><td class="num">-0,6%</td><td class="num">+0,1%</td><td class="imp"><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span></td></tr>
+          <tr data-impact="2"><td class="hora"><b>qua</b>10:30</td><td class="ev">Auxílio-desemprego<span class="sub">pedidos semanais · EUA</span></td><td class="num atual">181 mil</td><td class="num">190 mil</td><td class="num">181 mil</td><td class="imp"><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span></td></tr>
+          <tr data-impact="1"><td class="hora"><b>qui</b>24/12</td><td class="ev">Véspera de Natal<span class="sub">CME fecha cedo · B3 fechada</span></td><td class="num atual">—</td><td class="num">—</td><td class="num">—</td><td class="imp"><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span></td></tr>
+          <tr data-impact="1"><td class="hora"><b>sex</b>25/12</td><td class="ev">Natal<span class="sub">mercado fechado · reabre dom 27/12 às 20h</span></td><td class="num atual">—</td><td class="num">—</td><td class="num">—</td><td class="imp"><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span></td></tr>
+        </table>
+        <p class="empty" id="cal-empty">Nenhum evento neste nível agora. Selecione “Médio+” ou “Tudo” para ver mais.</p>
+        <p class="note">Horários de Brasília · Atual · Projeção · Anterior. Atualizado em 23/12 com os dados oficiais divulgados (BEA, Census, Labor, IBGE); ainda sem feed automático de calendário — “—” é dado que não se aplica ou não saiu.</p>
+      </section>
+
+      <section class="card" data-drag-id="card-fluxo-cambial" data-drag-group="card">
+        <h2><span class="title">Fluxo cambial semanal</span> <span class="badge delay" id="fx-badge" title="Data final dos dados do Banco Central">até 18/12</span></h2>
+        <div class="fx-nums" id="fx-nums"></div>
+        <p class="fx-sub">Saldo total por semana, em US$ bilhões</p>
+        <div class="fx-bars" id="fx-bars" role="img" aria-label="Saldo total do fluxo cambial por semana"></div>
+        <p style="font-size:13px;line-height:1.6" id="fx-leitura"></p>
+        <div class="fx-acoes">
+          <a class="fx-btn" id="fx-pdf" href="#" download hidden>Baixar relatório (PDF)</a>
+          <span class="fx-sub" id="fx-pdf-info" style="margin:0"></span>
+        </div>
+        <details class="fx-ant" id="fx-ant" hidden><summary>Edições anteriores</summary><ul id="fx-lista"></ul></details>
+        <p class="note">Comercial é o dólar das mercadorias; financeiro, o dos investimentos, lucros e dívidas. Sai na quarta com dados até a sexta anterior: é contexto, não gatilho. <span id="fx-proxima"></span></p>
+      </section>
+
+      <section class="card" data-drag-id="card-ranges-b3" data-drag-group="card">
+        <h2><span class="title" id="ranges-titulo">Ranges B3 — WING27</span></h2>
+        <div class="ranges">
+          <div class="range r2"><span class="pct">+1,50%</span><span class="pts" id="range-mais-150">170.409</span></div>
+          <div class="range neg r2"><span class="pct">-1,50%</span><span class="pts" id="range-menos-150">165.373</span></div>
+          <div class="range r2"><span class="pct">+1,25%</span><span class="pts" id="range-mais-125">169.990</span></div>
+          <div class="range neg r2"><span class="pct">-1,25%</span><span class="pts" id="range-menos-125">165.792</span></div>
+          <div class="range r2"><span class="pct">+1,00%</span><span class="pts" id="range-mais-100">169.570</span></div>
+          <div class="range neg r2"><span class="pct">-1,00%</span><span class="pts" id="range-menos-100">166.212</span></div>
+          <div class="range r1"><span class="pct">+0,75%</span><span class="pts" id="range-mais-075">169.150</span></div>
+          <div class="range neg r1"><span class="pct">-0,75%</span><span class="pts" id="range-menos-075">166.632</span></div>
+          <div class="range r1"><span class="pct">+0,625%</span><span class="pts" id="range-mais-0625">168.940</span></div>
+          <div class="range neg r1"><span class="pct">-0,625%</span><span class="pts" id="range-menos-0625">166.842</span></div>
+          <div class="range r1"><span class="pct">+0,50%</span><span class="pts" id="range-mais-050">168.730</span></div>
+          <div class="range neg r1"><span class="pct">-0,50%</span><span class="pts" id="range-menos-050">167.052</span></div>
+        </div>
+        <div class="center"><span id="ranges-ajuste-rotulo">Ajuste B3 de sexta</span>: <b id="ranges-ajuste">167.891</b></div>
+        <p class="note">±0,50% é a primeira zona de decisão (~67-71% dos dias), ±0,75% a fronteira do dia normal, aceitação além de ±1,00% marca dia de tendência. Mediana da máxima +0,78%, da mínima -0,96%.</p>
+      </section>
+
+    </div>
+
+    <!-- LATERAL DIREITA: NOTÍCIAS + LEITURA DO DIA -->
+    <div class="col" data-zone="col-direita" data-accept="card">
+      <section class="card" data-drag-id="card-noticias" data-drag-group="card">
+        <h2><span class="title">Notícias</span> <span class="badge delay" id="news-badge" title="Hora da última atualização">—</span></h2>
+        <div class="filter" data-filter-for="news-list">
+          <button type="button" data-min="3" class="active">Só alto impacto ●●●</button>
+          <button type="button" data-min="2">Médio+ ●●○</button>
+          <button type="button" data-min="1">Tudo</button>
+        </div>
+        <ul class="news" id="news-list">
+          <li data-impact="2"><span class="time">11:09</span><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span><span class="src">FinancialJuice</span><a href="#">Vice-primeiro-ministro russo: exportações de gás podem subir a 155 bcm em 2026</a></li>
+          <li data-impact="3"><span class="time">11:06</span><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span><span class="src">CNBC</span><a href="#">Yields dos Treasuries sobem no início da semana curta de Natal</a></li>
+          <li data-impact="2"><span class="time">11:00</span><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span><span class="src">FinancialJuice</span><a href="#">Fed Funds efetiva em 4,14% em 18/dez, igual a 17/dez</a></li>
+          <li data-impact="1"><span class="time">10:55</span><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span><span class="src">InfoMoney</span><a href="#">BCE recomenda dinheiro em espécie na zona do euro</a></li>
+          <li data-impact="1"><span class="time">10:50</span><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span><span class="src">FinancialJuice</span><a href="#">OpenAI estreia GPT-Ada via Voyager, mirando clientes de cibersegurança</a></li>
+        </ul>
+        <p class="empty" id="news-empty">Nenhuma notícia neste nível agora. Selecione “Médio+” ou “Tudo” para ver mais.</p>
+        <p class="note" id="news-note">Manchetes de exemplo enquanto o feed ao vivo carrega. Se o feed falhar, o exemplo fica rotulado assim.</p>
+      </section>
+
+      <section class="card" data-drag-id="card-leitura-dia" data-drag-group="card">
+        <h2><span class="title">Leitura do dia</span></h2>
+        <p style="font-size:13px;line-height:1.6">MNQ acima do gamma flip, regime de amortecimento, call wall <span id="leitura-call">28.162</span> como teto e ajuste <span id="leitura-ajuste">28.118</span> como base institucional. Na B3, DIs em queda sustentam o índice; ranges do ajuste marcam as zonas de decisão. 10Y subindo é o contrapeso a vigiar.</p>
+      </section>
+
+
+    </div>
+  </div>
+
+  <footer>
+    <b>Fontes e delay</b> — o selo de cada card mostra só a hora da última atualização (BRT); o detalhe fica aqui, sem esconder nada:
+    <ul style="margin:6px 0 6px 16px">
+      <li><b>Termômetros (10Y, DXY, VIX, WTI, BTC, ETH, Ibov):</b> Yahoo Finance, delay da fonte; leitura publicada em cotacoes.json e atualizada pela rotina a cada 15 min no pregão. Se a fonte bloquear, fica a última leitura com a hora no selo.</li>
+      <li><b>USD/BRL:</b> AwesomeAPI, ~tempo real, atualizado a cada 2 min.</li>
+      <li><b>Títulos (Treasuries 5Y/10Y/30Y):</b> índices CBOE via Yahoo, delay da fonte, mesma leitura dos termômetros; 2Y é leitura manual das 11:15 (sem símbolo gratuito confiável).</li>
+      <li><b>Notícias:</b> RSS público ao vivo (FinancialJuice direto; InfoMoney/CNBC via rss2json), manchete + link para a fonte original, recarrega a cada 5 min; impacto ● classificado por palavras-chave. Se o feed falhar, as manchetes de exemplo ficam rotuladas no card.</li>
+      <li><b>Calendário econômico:</b> horários em BRT, ordem Atual · Projeção · Anterior; eventos e valores reais da semana, atualizados manualmente em 23/12/2026 (BEA/Census/Labor/IBGE) — ainda sem feed automático; “—” é dado que não se aplica ou não saiu. Não usamos o widget do Investing.com: a licença gratuita dele é só para uso pessoal/não-comercial e uso comercial exige consentimento escrito prévio.</li>
+      <li><b>Mapa de gama — MNQ:</b> cálculo próprio sobre a cadeia de opções da CBOE (atraso ~15 min), recalculado a cada 15 min no pregão americano e buscado pela página a cada minuto; registro de prova com critérios travados antes do pregão. Cards Gamma (GEX) e Delta (DEX) leem o sinal publicado no mesmo arquivo (gex_sinal/dex_sinal); sem campo publicado, o card mostra “—”.</li>
+      <li><b>Ajuste CME — MNQ:</b> settlement oficial publicado em ajuste_auto.txt e buscado pela página a cada minuto, com faixas de ±0,75% e ±1,50% calculadas sobre ele; ajuste novo vale das 20h de Brasília (reabertura da CME).</li>
+      <li><b>Ranges B3:</b> percentuais do estudo próprio sobre 75 pregões de dados oficiais da B3, aplicados ao ajuste oficial do pregão anterior (arquivo BVBG.086.01 PriceReport da B3, contrato WIN mais líquido do dia), publicado em ranges_b3.json pela rotina das 9h em dias úteis e buscado pela página a cada minuto; o selo do card mostra a data do ajuste.</li>
+      <li><b>Juros futuros — DI:</b> leitura da manhã (11:06), ainda sem feed automático.</li>
+      <li><b>Gráfico — MNQ com gama:</b> candles de 5 min do futuro MNQ via Yahoo Finance (MNQ=F), delay ~10 min da fonte, publicados em candles.json pela rotina a cada 15 min no pregão e buscados pela página a cada minuto; biblioteca Lightweight Charts (TradingView, código aberto Apache-2.0). Linhas de gama (CBOE, atraso ~15 min) e ajuste CME plotadas na escala do futuro, atualizadas a cada minuto a partir de gama_auto.txt/ajuste_auto.txt.</li>
+      <li><b>Fluxo cambial semanal:</b> Banco Central, Indicadores Econômicos Selecionados, tabela 13 (câmbio contratado); dados preliminares, sujeitos a revisão, publicados às quartas-feiras. A página lê fluxo_cambial.json e oferece o relatório em PDF.</li>
+      <li><b>Leitura do dia:</b> síntese própria a partir dos cards acima.</li>
+    </ul>
+    Layout: arraste cada quadro pela alça ⠿ no cabeçalho para reorganizar; a preferência fica salva neste navegador e o botão “Restaurar layout” volta ao original.<br>Conteúdo educacional, não é recomendação de investimento.
+  </footer>
+
+</div>
+<script>
+(function(){
+  /* ===== Tema Dark/Light (dark padrão, preferência salva) ===== */
+  var themeBtn=document.getElementById('theme-toggle');
+  function temaAtual(){return document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';}
+  function aplicarTema(t){
+    document.documentElement.setAttribute('data-theme',t);
+    if(themeBtn) themeBtn.setAttribute('aria-pressed', t==='light'?'true':'false');
+    var tc=document.getElementById('theme-color');
+    if(tc) tc.setAttribute('content', t==='light'?'#eef2f7':'#0b0e13');
+    try{localStorage.setItem('painel-tema',t);}catch(e){}
+  }
+  aplicarTema(temaAtual());
+  if(themeBtn) themeBtn.addEventListener('click',function(){
+    aplicarTema(temaAtual()==='light'?'dark':'light');
+  });
+
+  function applyFilter(listId, min){
+    var list=document.getElementById(listId);
+    if(!list) return;
+    var items=list.querySelectorAll('[data-impact]');
+    var visible=0;
+    items.forEach(function(el){
+      var show=parseInt(el.getAttribute('data-impact'),10)>=min;
+      el.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    var empty=document.getElementById(listId==='news-list'?'news-empty':'cal-empty');
+    if(empty) empty.style.display=visible?'none':'block';
+  }
+  document.querySelectorAll('.filter').forEach(function(group){
+    var listId=group.getAttribute('data-filter-for');
+    group.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        group.querySelectorAll('button').forEach(function(b){b.classList.remove('active')});
+        btn.classList.add('active');
+        applyFilter(listId, parseInt(btn.getAttribute('data-min'),10));
+      });
+    });
+    applyFilter(listId, 3); /* padrão: só alto impacto */
+  });
+
+  /* Gama automático: lê o mesmo gama_auto.txt que a rotina publica no repo
+     (site/ fica um nível abaixo da raiz) e troca os níveis sem recarregar. */
+  function fmt(v){ return Number(v).toLocaleString('pt-BR'); }
+  function setGama(id, v){
+    var el=document.getElementById(id);
+    if(el && v && !isNaN(Number(v))) el.textContent=fmt(v);
+  }
+
+  /* Cards Gamma/Delta: sinal publicado no gama_auto.txt (gex_sinal/dex_sinal,
+     valores opcionais gex_valor_usd_bi/dex_valor_usd_bi). Sem campo, mostra
+     "—" em vez de inventar sinal. */
+  function sinalDe(v){
+    if(!v) return 0;
+    v=String(v).trim().toLowerCase();
+    if(v==='positivo'||v==='pos'||v==='+'||v==='+1'||v==='1') return 1;
+    if(v==='negativo'||v==='neg'||v==='-'||v==='-1') return -1;
+    var n=Number(v.replace(',','.'));
+    return isNaN(n)?0:(n>0?1:(n<0?-1:0));
+  }
+  function setSinal(cardId, valId, detId, sinal, valor, detPos, detNeg){
+    var card=document.getElementById(cardId), val=document.getElementById(valId), det=document.getElementById(detId);
+    if(!card||!val||!det) return;
+    card.classList.remove('pos','neg');
+    if(sinal>0){ card.classList.add('pos'); val.textContent='Positivo'; }
+    else if(sinal<0){ card.classList.add('neg'); val.textContent='Negativo'; }
+    else { val.textContent='—'; det.textContent='sem leitura publicada'; return; }
+    var txt=(sinal>0?detPos:detNeg);
+    if(valor && !isNaN(Number(String(valor).replace(',','.')))){
+      var v=Number(String(valor).replace(',','.'));
+      txt=(v>0?'+':'')+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' US$ bi · '+txt;
+    }
+    det.textContent=txt;
+  }
+  function atualizarSinais(d){
+    var g=sinalDe(d.gex_sinal), x=sinalDe(d.dex_sinal);
+    setSinal('card-gamma','gamma-sinal','gamma-detalhe',g,d.gex_valor_usd_bi,
+      'dealer amortece movimento','dealer amplifica movimento');
+    setSinal('card-delta','delta-sinal','delta-detalhe',x,d.dex_valor_usd_bi,
+      'fluxo comprador do dealer','fluxo vendedor do dealer');
+  }
+  function atualizarGama(){
+    fetch('../gama_auto.txt?t='+Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function(txt){
+        var d={};
+        txt.split(/\r?\n/).forEach(function(linha){
+          var i=linha.indexOf('=');
+          if(i>0) d[linha.slice(0,i).trim()]=linha.slice(i+1).trim();
+        });
+        setGama('gama-call', d.call_wall);
+        setGama('gama-flip-dia', d.gamma_flip_dia);
+        setGama('gama-flip', d.gamma_flip);
+        setGama('gama-put', d.put_wall);
+        setGama('leitura-call', d.call_wall);
+        atualizarSinais(d);
+        var st=document.getElementById('gama-status');
+        if(st && d.data) st.textContent='Níveis de '+d.data.split('-').reverse().join('/')+' ('+(d.fonte||'CBOE')+'), conferidos agora — a página busca nível novo a cada minuto.';
+      })
+      .catch(function(){ /* mantém os últimos níveis exibidos */ });
+  }
+  atualizarGama();
+  setInterval(atualizarGama, 60000);
+
+  /* Ajuste automático: lê o ajuste_auto.txt que a rotina das 20h05 publica
+     no repo e recalcula as faixas, igual ao gama. */
+  function fmt2(v){ return Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function atualizarAjuste(){
+    fetch('../ajuste_auto.txt?t='+Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function(txt){
+        var d={};
+        txt.split(/\r?\n/).forEach(function(linha){
+          var i=linha.indexOf('=');
+          if(i>0) d[linha.slice(0,i).trim()]=linha.slice(i+1).trim();
+        });
+        var a=Number(d.ajuste);
+        if(!a || isNaN(a)) return;
+        function set(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
+        set('ajuste-val', fmt2(a));
+        set('ajuste-mais-150', fmt(Math.round(a*1.015)));
+        set('ajuste-mais-075', fmt(Math.round(a*1.0075)));
+        set('ajuste-menos-075', fmt(Math.round(a*0.9925)));
+        set('ajuste-menos-150', fmt(Math.round(a*0.985)));
+        set('leitura-ajuste', fmt(Math.round(a)));
+        var st=document.getElementById('ajuste-status');
+        if(st && d.data) st.textContent='Settlement de '+d.data.split('-').reverse().join('/')+' ('+(d.fonte||'CME')+'), conferido agora — a página busca ajuste novo a cada minuto.';
+      })
+      .catch(function(){ /* mantém o último ajuste exibido */ });
+  }
+  atualizarAjuste();
+  setInterval(atualizarAjuste, 60000);
+
+  /* Ranges B3 automático: lê o ranges_b3.json que a rotina das 9h publica
+     no repo (ajuste oficial B3 do pregão anterior, contrato WIN mais
+     líquido) e recalcula os ranges, igual ao gama/ajuste. Se o arquivo
+     não carregar, ficam os valores de fallback do HTML. */
+  function atualizarRangesB3(){
+    fetch('../ranges_b3.json?t='+Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){
+        var a=Number(j.ajuste);
+        if(!a || isNaN(a)) return;
+        function set(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
+        [[150,1.5],[125,1.25],[100,1.0],[75,0.75],[625,0.625],[50,0.5]].forEach(function(par){
+          var suf=(par[0]<100||par[0]===625)?('0'+par[0]):String(par[0]);
+          set('range-mais-'+suf, fmt(Math.round(a*(1+par[1]/100))));
+          set('range-menos-'+suf, fmt(Math.round(a*(1-par[1]/100))));
+        });
+        set('ranges-ajuste', fmt(Math.round(a)));
+        if(j.data_ajuste) set('ranges-ajuste-rotulo',
+          'Ajuste B3 de '+j.data_ajuste.split('-').reverse().slice(0,2).join('/'));
+        if(j.contrato) set('ranges-titulo', 'Ranges B3 — '+j.contrato);
+      })
+      .catch(function(){ /* mantém os ranges de fallback exibidos */ });
+  }
+  atualizarRangesB3();
+  setInterval(atualizarRangesB3, 60000);
+
+  /* ===== Feed ao vivo: notícias RSS + termômetros ===== */
+  function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
+  function bulls(n){var on='●'.repeat(n),off='●'.repeat(3-n);
+    return '<span class="bulls" title="Impacto '+(n===3?'alto':n===2?'médio':'baixo')+'"><span class="on">'+on+'</span>'+(off?'<span class="off">'+off+'</span>':'')+'</span>';}
+  var ALTO=/fed\b|federal reserve|powell|infla|pce|cpi|payroll|emprego|juros|selic|copom|treasur|yield|guerra|war|tarifa|tariff|trump|recess|pib|gdp|banco central|central bank/i;
+  var MEDIO=/mercado|bolsa|ibovespa|dólar|dolar|petróleo|oil|banco|lucro|resultado|ações|acoes|stock|earnings|china|europa|brasil/i;
+  function impacto(t){return ALTO.test(t)?3:(MEDIO.test(t)?2:1);}
+  /* Cabeçalho: data de hoje (Brasília), nunca fixa no código. */
+  (function(){
+    var el=document.getElementById('cabecalho-data');
+    if(!el) return;
+    var hoje=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric',timeZone:'America/Sao_Paulo'});
+    el.textContent=hoje.charAt(0).toUpperCase()+hoje.slice(1)+' · Pregão B3 + CME';
+  })();
+
+  function horaBRT(d){try{return d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});}catch(e){return '';}}
+  function parseRSS(xml, fonte){
+    var doc=new DOMParser().parseFromString(xml,'text/xml'), out=[];
+    doc.querySelectorAll('item').forEach(function(it){
+      var t=(it.querySelector('title')||{}).textContent||'';
+      var l=(it.querySelector('link')||{}).textContent||'#';
+      var p=(it.querySelector('pubDate')||{}).textContent||'';
+      t=t.replace(/^FinancialJuice:\s*/,'').trim();
+      if(t) out.push({titulo:t,link:l.trim(),fonte:fonte,data:p?new Date(p):new Date(0)});
+    }); return out;
+  }
+  function fetchTexto(url){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});}
+  function viaRss2json(url,fonte){
+    return fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(j){if(j.status!=='ok')throw new Error('rss2json');
+        return j.items.map(function(it){return {titulo:(it.title||'').trim(),link:it.link,fonte:fonte,data:new Date(it.pubDate.replace(' ','T')+'Z')};});});
+  }
+  function carregarNoticias(){
+    var fontes=[
+      fetchTexto('https://www.financialjuice.com/feed.ashx?xy=rss').then(function(x){return parseRSS(x,'FinancialJuice');}),
+      viaRss2json('https://www.infomoney.com.br/feed/','InfoMoney'),
+      viaRss2json('https://www.cnbc.com/id/100003114/device/rss/rss.html','CNBC')
+    ];
+    Promise.allSettled(fontes).then(function(rs){
+      var itens=[], ok=0;
+      rs.forEach(function(r){if(r.status==='fulfilled'&&r.value.length){ok++;itens=itens.concat(r.value.slice(0,12));}});
+      if(!itens.length) return; /* fallback: exemplo rotulado permanece */
+      itens.sort(function(a,b){return b.data-a.data;});
+      itens=itens.slice(0,18);
+      var ul=document.getElementById('news-list');
+      ul.innerHTML=itens.map(function(it){
+        var imp=impacto(it.titulo);
+        return '<li data-impact="'+imp+'"><span class="time">'+horaBRT(it.data)+'</span>'+bulls(imp)+
+          '<span class="src">'+esc(it.fonte)+'</span><a href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.titulo)+'</a></li>';
+      }).join('');
+      var badge=document.getElementById('news-badge');
+      badge.textContent=horaBRT(new Date());
+      badge.className='badge live';
+      document.getElementById('news-note').textContent='Manchete + link para a fonte original ('+ok+' de 3 fontes responderam). Impacto ● classificado por palavras-chave — confira na fonte.';
+      var ativo=document.querySelector('.filter[data-filter-for="news-list"] button.active');
+      applyFilter('news-list', ativo?parseInt(ativo.getAttribute('data-min'),10):3);
+    }).catch(function(){});
+  }
+  carregarNoticias(); setInterval(carregarNoticias, 300000);
+
+  function fmtBR(v,dec){return Number(v).toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+  function setQuote(id,val,chg,dec,sufixo,badgeTxt){
+    var v=document.getElementById(id+'-val'),c=document.getElementById(id+'-chg'),b=document.getElementById(id+'-badge');
+    if(!v||val==null||isNaN(val))return;
+    v.textContent=fmtBR(val,dec)+(sufixo||'');
+    if(c&&chg!=null&&!isNaN(chg)){c.textContent=(chg>=0?'+':'')+fmtBR(chg,2)+'% no dia';c.className='chg '+(chg>0?'up':chg<0?'down':'flat');}
+    if(b&&badgeTxt){b.textContent=badgeTxt;b.className='badge live';}
+  }
+  function yahoo(sym){
+    var url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(sym)+'?range=1d&interval=5m';
+    var tentativas=[url,
+      'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
+      'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)];
+    function tenta(i){
+      if(i>=tentativas.length) return Promise.reject(new Error('yahoo'));
+      return fetch(tentativas[i],{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+        .then(function(j){var m=j.chart.result[0].meta;return {preco:m.regularMarketPrice,chg:m.regularMarketChangePercent,ts:m.regularMarketTime};})
+        .catch(function(){return tenta(i+1);});
+    }
+    return tenta(0);
+  }
+  function aplicarCotacoes(j){
+    /* cotacoes.json publicado junto do gama_auto.txt (Yahoo nao manda CORS,
+       entao o navegador nao le a fonte direto; mesma origem resolve) */
+    var quando=new Date(j.gerado_em), idadeMin=(Date.now()-quando.getTime())/60000;
+    var diaLeitura=quando.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'});
+    var diaHoje=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'});
+    var selo=(diaLeitura===diaHoje?'':diaLeitura+' ')+horaBRT(quando);
+    var mapa=[['t-10y',3,'%'],['t-dxy',2,''],['t-vix',2,''],['t-wti',2,''],['t-btc',0,''],['t-eth',0,''],['t-ibov',0,'']];
+    mapa.forEach(function(m){var q=j.quotes[m[0]];if(q)setQuote(m[0],q.preco,q.chg_pct,m[1],m[2],selo);});
+    ['tre-5y','tre-10y','tre-30y'].forEach(function(id){
+      var q=j.quotes[id];if(!q)return;
+      var v=document.getElementById(id+'-val'),c=document.getElementById(id+'-chg');
+      if(v)v.textContent=fmtBR(q.preco,3)+'%';
+      if(c&&q.chg_pct!=null){c.textContent=(q.chg_pct>=0?'+':'')+fmtBR(q.chg_pct,2)+'%';c.parentElement.className=q.chg_pct>0?'up':q.chg_pct<0?'down':'flat';}
+    });
+    var b=document.getElementById('tre-badge');
+    if(b){b.textContent=selo;b.className='badge '+(idadeMin<=45?'live':'delay');}
+    var nota=document.getElementById('tre-note');
+    if(nota)nota.textContent='5Y/10Y/30Y via Yahoo (indices CBOE, delay da fonte), leitura de '+selo+' BRT; 2Y segue leitura das 11:15.';
+    return true;
+  }
+  function carregarTermometros(){
+    var mapa=[['t-10y','^TNX',3,'%'],['t-dxy','DX-Y.NYB',2,''],['t-vix','^VIX',2,''],['t-wti','CL=F',2,''],['t-btc','BTC-USD',0,''],['t-eth','ETH-USD',0,''],['t-ibov','^BVSP',0,'']];
+    fetch('../cotacoes.json',{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(aplicarCotacoes)
+      .catch(function(){
+        /* sem cotacoes.json publicado: tenta Yahoo direto/proxy, fallback rotulado */
+        mapa.forEach(function(m){
+          yahoo(m[1]).then(function(q){setQuote(m[0],q.preco,q.chg,m[2],m[3],horaBRT(new Date()));}).catch(function(){});
+        });
+        [['tre-5y','^FVX'],['tre-10y','^TNX'],['tre-30y','^TYX']].forEach(function(m){
+          yahoo(m[1]).then(function(q){
+            var v=document.getElementById(m[0]+'-val'),c=document.getElementById(m[0]+'-chg');
+            if(v)v.textContent=fmtBR(q.preco,3)+'%';
+            if(c&&q.chg!=null){c.textContent=(q.chg>=0?'+':'')+fmtBR(q.chg,2)+'%';c.parentElement.className=q.chg>0?'up':q.chg<0?'down':'flat';}
+            var b=document.getElementById('tre-badge');b.textContent=horaBRT(new Date());b.className='badge live';
+            document.getElementById('tre-note').textContent='5Y/10Y/30Y via Yahoo (indices CBOE, delay da fonte); 2Y segue leitura das 11:15.';
+          }).catch(function(){});
+        });
+      });
+    /* USD/BRL: AwesomeAPI tem CORS aberto */
+    fetch('https://economia.awesomeapi.com.br/last/USD-BRL',{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(j){var d=j.USDBRL;setQuote('t-brl',parseFloat(d.bid),parseFloat(d.pctChange),4,'',horaBRT(new Date()));})
+      .catch(function(){return yahoo('BRL=X').then(function(q){setQuote('t-brl',q.preco,q.chg,4,'',horaBRT(new Date()));});})
+      .catch(function(){});
+  }
+  carregarTermometros(); setInterval(carregarTermometros, 120000);
+
+  /* ===== Fluxo cambial semanal (BC) =====
+     Lê ../fluxo_cambial.json (mesma pasta do gama_auto.txt). Se não carregar,
+     fica a última edição gravada aqui. O botão só aparece se o PDF existir. */
+  var FX_PADRAO={"dados_ate": "2026-12-18", "divulgado_em": "2026-12-23", "proxima": "2026-12-30", "semana": {"rotulo": "14 a 18/12", "comercial": -0.615, "financeiro": -2.227, "total": -2.842}, "mes": {"rotulo": "Dezembro, até 18", "comercial": 1.727, "financeiro": -4.361, "total": -2.634}, "ano": {"rotulo": "2026, até 18/12", "comercial": 61.128, "financeiro": -38.691, "total": 22.437}, "semanas": [["19 a 23/10", 3.505], ["26 a 30/10", 9.497], ["3 a 6/11", -2.059], ["9 a 13/11", 1.294], ["16 a 19/11", -1.536], ["23 a 27/11", -1.445], ["30/11 a 4/12", 1.771], ["7 a 11/12", -1.514], ["14 a 18/12", -2.842]], "leitura": "Os dois canais ficaram negativos na semana. O ano segue com entrada líquida de dólares.", "edicoes": [{"data": "2026-12-18", "pdf": "relatorios/fluxo-cambial-2026-12-18.pdf"}]};
+  function fxNum(v,d){v=Number(v);return (v>0?'+':v<0?'-':'')+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function fxData(iso,ano){var p=String(iso).split('-');return p[2]+'/'+p[1]+(ano?'/'+p[0]:'');}
+  function fxEl(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function fxCaminho(p){return /^relatorios\/[\w.\-]+\.pdf$/i.test(p||'')?'../'+p:null;}
+  function mostrarFluxo(j){
+    var nums=document.getElementById('fx-nums'),bars=document.getElementById('fx-bars');
+    if(!nums||!bars) return;
+    var novo=document.createDocumentFragment();
+    [j.semana,j.mes,j.ano].forEach(function(x){
+      var c=fxEl('div','fx-num');
+      c.appendChild(fxEl('div','rot',x.rotulo));
+      c.appendChild(fxEl('div','tot '+(x.total>0?'up':x.total<0?'down':'flat'),fxNum(x.total,1)+' bi'));
+      c.appendChild(fxEl('div','det','Comercial '+fxNum(x.comercial,1)));
+      c.appendChild(fxEl('div','det','Financeiro '+fxNum(x.financeiro,1)));
+      novo.appendChild(c);
+    });
+    var vs=j.semanas.map(function(s){return Number(s[1]);});
+    var mx=Math.max.apply(null,vs.concat(0)),mn=Math.min.apply(null,vs.concat(0));
+    var util=150-28-34,k=util/((mx-mn)||1),zero=17+mx*k,cols=document.createDocumentFragment();
+    j.semanas.forEach(function(s,i){
+      var v=Number(s[1]),h=Math.abs(v)*k,c=fxEl('div','fx-col'+(i===vs.length-1?' ult':''));
+      var z=fxEl('div','zero');z.style.top=zero+'px';
+      var b=fxEl('div','bar');b.style.top=(v>=0?zero-h:zero)+'px';b.style.height=h+'px';b.style.borderRadius=v>=0?'3px 3px 0 0':'0 0 3px 3px';
+      var t=fxEl('div','v',fxNum(v,1));t.style.top=(v>=0?zero-h-16:zero+h+2)+'px';
+      c.appendChild(b);c.appendChild(z);c.appendChild(t);c.appendChild(fxEl('div','d',s[0]));cols.appendChild(c);
+    });
+    nums.replaceChildren(novo);bars.replaceChildren(cols);
+    bars.setAttribute('aria-label','Saldo total por semana, em US$ bilhões: '+j.semanas.map(function(s){return s[0]+', '+fxNum(s[1],1);}).join('; '));
+    document.getElementById('fx-badge').textContent='até '+fxData(j.dados_ate);
+    document.getElementById('fx-leitura').textContent=j.leitura||'';
+    document.getElementById('fx-proxima').textContent=j.proxima?'Próxima divulgação: '+fxData(j.proxima)+'.':'';
+    var ed=(j.edicoes||[]).slice().sort(function(a,b){return a.data<b.data?1:-1;});
+    var btn=document.getElementById('fx-pdf'),info=document.getElementById('fx-pdf-info');
+    var url=ed[0]&&fxCaminho(ed[0].pdf);
+    function semPdf(){btn.hidden=true;info.textContent='PDF desta edição em breve.';}
+    if(!url) semPdf();
+    else fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      btn.href=url;btn.hidden=false;info.textContent='Edição de '+fxData(ed[0].data,true);
+    }).catch(semPdf);
+    var ant=ed.slice(1).filter(function(e){return fxCaminho(e.pdf);}),lista=document.createDocumentFragment();
+    ant.forEach(function(e){var li=fxEl('li'),a=fxEl('a','','Dados até '+fxData(e.data,true)+' (PDF)');a.href=fxCaminho(e.pdf);a.setAttribute('download','');li.appendChild(a);lista.appendChild(li);});
+    document.getElementById('fx-lista').replaceChildren(lista);
+    document.getElementById('fx-ant').hidden=!ant.length;
+  }
+  function carregarFluxo(){
+    fetch('../fluxo_cambial.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(mostrarFluxo)
+      .catch(function(){ /* mantém a última edição exibida */ });
+  }
+  try{mostrarFluxo(FX_PADRAO);}catch(e){}
+  carregarFluxo(); setInterval(carregarFluxo, 1800000);
+
+  /* ===== Layout arrastável: cada quadro pelo cabeçalho, preferência salva =====
+     Pointer Events (mouse + toque), sem biblioteca. Cards mantêm o tamanho
+     padrão da grade/coluna onde são soltos. Atualizações ao vivo não são
+     afetadas: mover o nó no DOM preserva ids e listeners. */
+  (function(){
+    var CHAVE='painel-layout-v1';
+    var zonas=Array.prototype.slice.call(document.querySelectorAll('[data-zone]'));
+    if(!zonas.length) return;
+    function filhos(z){return Array.prototype.filter.call(z.children,function(el){return el.hasAttribute('data-drag-id');});}
+    function mapaAtual(){var m={};zonas.forEach(function(z){m[z.getAttribute('data-zone')]=filhos(z).map(function(el){return el.getAttribute('data-drag-id');});});return m;}
+    var padrao=mapaAtual();
+    function aplicar(mapa){
+      if(!mapa) return;
+      var porId={};
+      document.querySelectorAll('[data-drag-id]').forEach(function(el){porId[el.getAttribute('data-drag-id')]=el;});
+      var usados={};
+      zonas.forEach(function(z){
+        (mapa[z.getAttribute('data-zone')]||[]).forEach(function(id){
+          if(porId[id]&&!usados[id]){z.appendChild(porId[id]);usados[id]=1;}
+        });
+      });
+      /* sobras (layout salvo antigo/corrompido): voltam para a zona padrão */
+      zonas.forEach(function(z){
+        (padrao[z.getAttribute('data-zone')]||[]).forEach(function(id){
+          if(porId[id]&&!usados[id]){z.appendChild(porId[id]);usados[id]=1;}
+        });
+      });
+    }
+    try{aplicar(JSON.parse(localStorage.getItem(CHAVE)||'null'));}catch(e){}
+    function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(mapaAtual()));}catch(e){}}
+    var btn=document.getElementById('layout-reset');
+    if(btn) btn.addEventListener('click',function(){
+      aplicar(padrao);
+      try{localStorage.removeItem(CHAVE);}catch(e){}
+    });
+
+    /* alças nos cabeçalhos */
+    document.querySelectorAll('[data-drag-group]').forEach(function(item){
+      var cab=item.querySelector(':scope > h2, :scope > .name');
+      if(!cab) return;
+      var h=document.createElement('span');
+      h.className='drag-handle'; h.textContent='⠿';
+      h.title='Arraste para reorganizar este quadro';
+      h.setAttribute('aria-hidden','true');
+      cab.insertBefore(h,cab.firstChild);
+      h.addEventListener('pointerdown',function(ev){iniciar(ev,item,h);});
+    });
+
+    var arrasto=null;
+    function iniciar(ev,item,handle){
+      if(ev.button!==undefined&&ev.button!==0) return;
+      arrasto={item:item,handle:handle,id:ev.pointerId,x0:ev.clientX,y0:ev.clientY,ativo:false,ghost:null,dx:0,dy:0};
+      try{handle.setPointerCapture(ev.pointerId);}catch(e){}
+      handle.addEventListener('pointermove',mover);
+      handle.addEventListener('pointerup',soltar);
+      handle.addEventListener('pointercancel',soltar);
+    }
+    function ativar(ev){
+      var r=arrasto.item.getBoundingClientRect();
+      arrasto.dx=ev.clientX-r.left; arrasto.dy=ev.clientY-r.top;
+      var g=arrasto.item.cloneNode(true);
+      g.classList.add('drag-ghost'); g.removeAttribute('id');
+      g.querySelectorAll('[id]').forEach(function(el){el.removeAttribute('id');});
+      g.style.width=r.width+'px'; g.style.left=r.left+'px'; g.style.top=r.top+'px';
+      document.body.appendChild(g);
+      arrasto.ghost=g; arrasto.ativo=true;
+      arrasto.item.classList.add('arrastando-item');
+      document.body.classList.add('arrastando');
+    }
+    function zonaAceita(z,grupo){return z&&z.getAttribute('data-accept')===grupo;}
+    function mover(ev){
+      if(!arrasto||ev.pointerId!==arrasto.id) return;
+      if(!arrasto.ativo){
+        if(Math.hypot(ev.clientX-arrasto.x0,ev.clientY-arrasto.y0)<6) return;
+        ativar(ev);
+      }
+      ev.preventDefault();
+      arrasto.ghost.style.left=(ev.clientX-arrasto.dx)+'px';
+      arrasto.ghost.style.top=(ev.clientY-arrasto.dy)+'px';
+      if(ev.clientY<60) window.scrollBy(0,-14);
+      else if(ev.clientY>window.innerHeight-60) window.scrollBy(0,14);
+      var item=arrasto.item, grupo=item.getAttribute('data-drag-group');
+      var els=document.elementsFromPoint(ev.clientX,ev.clientY);
+      for(var i=0;i<els.length;i++){
+        var el=els[i];
+        if(el===arrasto.ghost||item.contains(el)) continue;
+        var alvo=el.closest?el.closest('[data-drag-id]'):null;
+        if(alvo&&alvo!==item&&!item.contains(alvo)){
+          if(alvo.getAttribute('data-drag-id')==='bloco-sinais'&&grupo==='tcard'){
+            alvo.appendChild(item); return;
+          }
+          var pai=alvo.parentElement;
+          if(pai&&pai.hasAttribute('data-zone')&&zonaAceita(pai,grupo)){
+            var r=alvo.getBoundingClientRect(), antes;
+            if(pai.getAttribute('data-zone')==='termometros'&&Math.abs(ev.clientY-(r.top+r.height/2))<r.height/2)
+              antes=ev.clientX<r.left+r.width/2;
+            else antes=ev.clientY<r.top+r.height/2;
+            pai.insertBefore(item,antes?alvo:alvo.nextSibling);
+            return;
+          }
+          if(alvo.hasAttribute('data-drag-group')) return; /* sobre card incompatível: não mexe */
+        }
+        var zona=el.closest?el.closest('[data-zone]'):null;
+        if(zona){
+          if(zonaAceita(zona,grupo)){zona.appendChild(item);return;}
+          if(grupo==='tcard'){
+            var sinais=zona.querySelector(':scope > .sinal-grid');
+            if(sinais){sinais.appendChild(item);return;}
+          }
+          return;
+        }
+      }
+    }
+    function soltar(ev){
+      if(!arrasto||ev.pointerId!==arrasto.id) return;
+      arrasto.handle.removeEventListener('pointermove',mover);
+      arrasto.handle.removeEventListener('pointerup',soltar);
+      arrasto.handle.removeEventListener('pointercancel',soltar);
+      if(arrasto.ativo){
+        arrasto.ghost.remove();
+        arrasto.item.classList.remove('arrastando-item');
+        document.body.classList.remove('arrastando');
+        salvar();
+      }
+      arrasto=null;
+    }
+  })();
+
+})();
+</script>
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+/* ===== Gráfico nosso com gama automático (Lightweight Charts, código aberto) =====
+   Candles MNQ 5 min de ../candles.json (Yahoo MNQ=F, delay ~10 min, publicado
+   pela rotina); linhas de gama/ajuste de ../gama_auto.txt e ../ajuste_auto.txt,
+   buscados a cada minuto — trocam sozinhas quando o mapa muda, igual ao MT5.
+   Escala do futuro: nível entra direto, sem deslocamento. Horários em BRT
+   (timestamp deslocado -3h só para o rótulo do eixo). */
+(function(){
+  var el=document.getElementById('suco-chart');
+  var status=document.getElementById('suco-chart-status');
+  if(!el) return;
+  if(typeof LightweightCharts==='undefined'){
+    if(status) status.textContent='Gráfico não carregou (biblioteca). Os níveis seguem nos cards.';
+    return;
+  }
+  function tema(){ return document.documentElement.getAttribute('data-theme')==='light'?'light':'dark'; }
+  function cores(){
+    var light=tema()==='light';
+    return {
+      layout:{background:{color:'transparent'},textColor:light?'#54657c':'#8b94a7',fontFamily:'inherit'},
+      grid:{vertLines:{color:light?'rgba(15,23,42,.06)':'rgba(139,148,167,.08)'},
+            horzLines:{color:light?'rgba(15,23,42,.06)':'rgba(139,148,167,.08)'}},
+      rightPriceScale:{borderColor:light?'#d7e0ec':'#232a3a'},
+      timeScale:{borderColor:light?'#d7e0ec':'#232a3a',timeVisible:true,secondsVisible:false}
+    };
+  }
+  var chart=LightweightCharts.createChart(el,Object.assign({
+    width:el.clientWidth||600,height:420,autoSize:true,
+    localization:{locale:'pt-BR',priceFormatter:function(p){
+      return Number(p).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});}}
+  },cores()));
+  var serie=chart.addCandlestickSeries({
+    upColor:'#22c55e',downColor:'#ef4444',borderUpColor:'#22c55e',borderDownColor:'#ef4444',
+    wickUpColor:'#22c55e',wickDownColor:'#ef4444',priceFormat:{type:'price',precision:0,minMove:1}
+  });
+  /* Série invisível só para a escala incluir os níveis próximos do preço */
+  var bounds=chart.addLineSeries({color:'rgba(0,0,0,0)',lineVisible:false,
+    priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
+  new MutationObserver(function(){chart.applyOptions(cores());})
+    .observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+  var linhas={}, ultimoClose=null, primeiroTempo=null, ultimoTempo=null, carregou=false;
+  function fmt(v){return Number(v).toLocaleString('pt-BR',{maximumFractionDigits:0});}
+  function horaBRT(ts){return new Date(ts*1000).toLocaleTimeString('pt-BR',
+    {hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});}
+  function setLinha(chave,preco,cor,largura,estilo,titulo){
+    if(!preco||isNaN(preco)||preco<=0){
+      if(linhas[chave]){serie.removePriceLine(linhas[chave].line);delete linhas[chave];}
+      return;
+    }
+    var sig=preco+'|'+titulo;
+    if(linhas[chave]&&linhas[chave].sig===sig) return;
+    if(linhas[chave]) serie.removePriceLine(linhas[chave].line);
+    linhas[chave]={sig:sig,preco:preco,line:serie.createPriceLine({
+      price:preco,color:cor,lineWidth:largura,lineStyle:estilo,
+      axisLabelVisible:true,title:titulo})};
+  }
+  function ajustarEscala(){
+    if(!ultimoClose||!primeiroTempo||!ultimoTempo) return;
+    var vals=[ultimoClose];
+    Object.keys(linhas).forEach(function(k){
+      var p=linhas[k].preco;
+      if(Math.abs(p/ultimoClose-1)<=0.016) vals.push(p);
+    });
+    bounds.setData([
+      {time:primeiroTempo,value:Math.min.apply(null,vals)},
+      {time:ultimoTempo,value:Math.max.apply(null,vals)}]);
+  }
+  function parseKV(txt){
+    var d={};txt.split(/\r?\n/).forEach(function(l){
+      var i=l.indexOf('=');if(i>0)d[l.slice(0,i).trim()]=l.slice(i+1).trim();});
+    return d;
+  }
+  function atualizarLinhas(){
+    var pG=fetch('../gama_auto.txt?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw 0;return r.text();}).then(parseKV).catch(function(){return null;});
+    var pA=fetch('../ajuste_auto.txt?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw 0;return r.text();}).then(parseKV).catch(function(){return null;});
+    Promise.all([pG,pA]).then(function(rs){
+      var g=rs[0],a=rs[1],SOLID=0,DASHED=2;
+      if(g){
+        var call=+g.call_wall,put=+g.put_wall,flip=+g.gamma_flip;
+        var callDia=+g.call_wall_dia,putDia=+g.put_wall_dia,flipDia=+g.gamma_flip_dia;
+        setLinha('call',call,'#84cc16',2,SOLID,'Call Wall '+fmt(call));
+        setLinha('put',put,'#ef4444',2,SOLID,'Put Wall '+fmt(put));
+        setLinha('flip',flip,'#f5b301',2,SOLID,'Gamma Flip '+fmt(flip));
+        setLinha('callDia',callDia&&callDia!==call?callDia:0,'#a3e635',1,DASHED,'Call 0DTE '+fmt(callDia));
+        setLinha('putDia',putDia&&putDia!==put?putDia:0,'#f87171',1,DASHED,'Put 0DTE '+fmt(putDia));
+        setLinha('flipDia',flipDia&&flipDia!==flip?flipDia:0,'#eab308',1,DASHED,'Flip 0DTE '+fmt(flipDia));
+      }
+      if(a&&+a.ajuste>0){
+        var aj=+a.ajuste;
+        setLinha('ajuste',aj,'#3b82f6',2,SOLID,'Ajuste CME '+fmt(aj));
+        setLinha('ajP150',aj*1.015,'#f97316',1,DASHED,'+1,50% '+fmt(aj*1.015));
+        setLinha('ajP075',aj*1.0075,'#22c55e',1,DASHED,'+0,75% '+fmt(aj*1.0075));
+        setLinha('ajM075',aj*0.9925,'#ef4444',1,DASHED,'-0,75% '+fmt(aj*0.9925));
+        setLinha('ajM150',aj*0.985,'#f97316',1,DASHED,'-1,50% '+fmt(aj*0.985));
+      }
+      ajustarEscala();
+    });
+  }
+  function atualizarCandles(){
+    fetch('../candles.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(j){
+        var cs=(j.candles||[]).map(function(c){
+          return {time:c.time-3*3600,open:c.open,high:c.high,low:c.low,close:c.close};});
+        if(!cs.length) throw 0;
+        if(!carregou){
+          serie.setData(cs);carregou=true;
+          var n=cs.length;
+          chart.timeScale().setVisibleLogicalRange({from:Math.max(0,n-240),to:n+4});
+        }else{
+          cs.forEach(function(c){ if(c.time>=ultimoTempo) serie.update(c); });
+        }
+        primeiroTempo=cs[0].time;ultimoTempo=cs[cs.length-1].time;
+        ultimoClose=cs[cs.length-1].close;
+        ajustarEscala();
+        if(status) status.textContent='MNQ 5 min · Yahoo (delay ~10 min) · último candle '
+          +horaBRT(cs[cs.length-1].time+3*3600)+' BRT · linhas de gama/ajuste automáticas, conferidas a cada minuto.';
+      })
+      .catch(function(){
+        if(status&&!carregou) status.textContent='Candles indisponíveis agora; os níveis seguem nos cards.';
+      });
+  }
+  atualizarCandles();atualizarLinhas();
+  setInterval(atualizarLinhas,60000);
+  setInterval(atualizarCandles,60000);
+})();
+</script>
+</body>
+</html>
