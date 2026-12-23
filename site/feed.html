@@ -37,7 +37,7 @@ footer{max-width:680px;margin:auto;padding:0 16px 36px;color:var(--mut);font-siz
 </div>
 <div id="feed"></div>
 </main>
-<footer>Fontes e delay: gama CBOE delayed ~15 min · ajuste CME · termômetros/cripto Yahoo com delay da fonte · notícias RSS público, manchete + link para a fonte original. Protótipo do feed — não é recomendação de investimento.</footer>
+<footer>Fontes e delay: gama CBOE delayed ~15 min · gráfico TradingView (NQ1!, delay da fonte, sem as linhas de gama por cima) · ajuste CME · termômetros/cripto Yahoo com delay da fonte · notícias RSS público, manchete + link para a fonte original. Protótipo do feed — não é recomendação de investimento.</footer>
 <script>
 var feed=document.getElementById('feed');
 function card(cat,kicker,cls,title,body,meta,extra){
@@ -50,51 +50,20 @@ function pct(v){return (v>=0?'+':'')+Number(v).toFixed(2).replace('.',',')+'%';}
 /* Cards fixos de abertura (protótipo) */
 card('noticia','🧃 Suco do dia','org','Chegou o Suco do Mercado',
  'Notícia de mercado espremida todo dia: mapa de gama, ajuste, termômetros, cripto e mesa proprietária — sem enrolação.','<span>Estreia</span><span>Suco do Mercado</span>');
-var gamaCard=card('gama','⚔️ Mapa de gama','', 'Paredes do Nasdaq (MNQ)','Carregando níveis…','<span>CBOE delayed ~15 min</span>','<canvas class="chart" id="gamaChart" width="640" height="340"></canvas>');
+var gamaCard=card('gama','⚔️ Mapa de gama','', 'Paredes do Nasdaq (MNQ)','Carregando níveis…','<span>CBOE delayed ~15 min</span>','<div id="tvChart" style="height:380px;margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden"></div>');
 var criptoCard=card('cripto','₿ Cripto','org','BTC e ETH no termômetro','Carregando cotações…','<span>Yahoo · delay da fonte</span>');
 card('mesa','🏦 Mesas proprietárias','', 'Promoção de mesa não é presente',
  'Antes de pagar desafio, olha a letra miúda: drawdown, payout mínimo, regra de consistência e se é futuro de verdade ou CFD. Aqui a gente espreme a oferta e mostra o caldo.','<span>Suco do Mercado</span>');
-
-function drawGama(m){
- var cv=document.getElementById('gamaChart');if(!cv)return;
- var dpr=window.devicePixelRatio||1,W=cv.clientWidth||640,H=340;
- cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext('2d');x.scale(dpr,dpr);
- var call=+m.call_wall,put=+m.put_wall,flip=+m.gamma_flip,fd=+m.gamma_flip_dia||0;
- var hi=Math.max(call,fd||0),lo=Math.min(put,flip),pad=(hi-lo)*0.18;hi+=pad;lo-=pad;
- var L=8,R=W-78,T=14,B=H-24;
- function Y(v){return T+(hi-v)/(hi-lo)*(B-T);}
- x.fillStyle='#050d18';x.fillRect(0,0,W,H);
- x.strokeStyle='#12263f';x.lineWidth=1;x.fillStyle='#5f7891';x.font='11px system-ui';
- for(var i=0;i<=6;i++){var v=lo+(hi-lo)*i/6,y=Y(v);x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();
-  x.fillText(fmt(v),R+6,y+4);}
- /* candles decorativos determinísticos entre put e call */
- var seed=42;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
- var price=flip+(call-flip)*0.35,n=26,cw=(R-L)/n;
- for(var i=0;i<n;i++){var o=price,c=o+(rnd()-0.44)*(call-put)*0.07;
-  c=Math.max(put+20,Math.min(call-20,c));var h=Math.max(o,c)+rnd()*18,l=Math.min(o,c)-rnd()*18;
-  var cx=L+i*cw+cw/2,up=c>=o;x.strokeStyle=up?'#2ee66b':'#ff4d5e';x.fillStyle=x.strokeStyle;
-  x.beginPath();x.moveTo(cx,Y(h));x.lineTo(cx,Y(l));x.stroke();
-  x.fillRect(cx-cw*0.28,Y(Math.max(o,c)),cw*0.56,Math.max(2,Math.abs(Y(o)-Y(c))));price=c;}
- function line(v,color,label,dash){if(!v)return;var y=Y(v);x.strokeStyle=color;x.lineWidth=2;
-  x.setLineDash(dash||[]);x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();x.setLineDash([]);
-  x.fillStyle=color;x.font='bold 12px system-ui';x.fillText(label+' '+fmt(v),L+6,y-6);}
- line(call,'#39e75f','CALL WALL');line(put,'#ff4d5e','PUT WALL');
- line(flip,'#ffd23f','GAMMA FLIP');if(fd)line(fd,'#ffe873','FLIP DIA',[6,5]);
- /* preço atual aprox = último candle */
- var y=Y(price);x.fillStyle='#fff';x.beginPath();x.arc(R-4,y,4,0,7);x.fill();
- x.font='bold 12px system-ui';x.fillText('MNQ ~'+fmt(price),R-92,y-10);
- x.fillStyle='#5f7891';x.font='11px system-ui';x.fillText('MNQ · níveis CBOE delayed · gráfico ilustrativo dos níveis',L,H-6);
-}
 
 /* Gama ao vivo */
 fetch('../gama_auto.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
   var m={};t.split(/\n/).forEach(l=>{var p=l.split('=');if(p.length==2)m[p[0].trim()]=p[1].trim();});
   gamaCard.querySelector('p').textContent='Call Wall, Put Wall e Gamma Flip atualizados. Preço acima do flip = regime comprador de quedas; abaixo, cuidado redobrado.';
-  drawGama(m);gamaCard.insertAdjacentHTML('beforeend','<div class="nums">'
+gamaCard.insertAdjacentHTML('beforeend','<div class="nums">'
    +'<div class="num"><small>CALL WALL</small><strong class="up">'+fmt(m.call_wall)+'</strong></div>'
    +'<div class="num"><small>GAMMA FLIP</small><strong>'+fmt(m.gamma_flip)+'</strong></div>'
    +'<div class="num"><small>PUT WALL</small><strong class="dn">'+fmt(m.put_wall)+'</strong></div></div>');
-}).catch(()=>{drawGama({call_wall:27880,put_wall:27280,gamma_flip:27348,gamma_flip_dia:27550});gamaCard.querySelector('p').textContent='Call Wall, Put Wall e Gamma Flip plotados no gráfico.';});
+}).catch(()=>{gamaCard.querySelector('p').textContent='Call Wall, Put Wall e Gamma Flip nos números abaixo; gráfico do TradingView logo acima.';});
 /* Cripto/termômetros */
 fetch('../cotacoes.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
   var b=j.quotes['t-btc'],e=j.quotes['t-eth'];
@@ -123,4 +92,15 @@ document.getElementById('filters').addEventListener('click',function(ev){
  ev.target.classList.add('on');var f=ev.target.dataset.f;
  document.querySelectorAll('.card').forEach(c=>{c.style.display=(f=='all'||c.dataset.cat==f)?'':'none';});
 });
-</script></body></html>
+</script><script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+/* Gráfico TradingView (widget gratuito oficial, sem login/conta) */
+if(typeof TradingView!=='undefined'){
+  new TradingView.widget({
+    container_id:'tvChart',autosize:true,symbol:'CME_MINI:NQ1!',interval:'5',
+    timezone:'America/Sao_Paulo',theme:'dark',style:'1',locale:'br',
+    allow_symbol_change:true,hide_side_toolbar:true,studies:[]
+  });
+}
+</script>
+</body></html>
