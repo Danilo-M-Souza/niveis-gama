@@ -7,3 +7,6 @@ gamma_flip_dia=27661
 deslocamento=-285
 data=2026-12-23
 fonte=FaculdadeTrader
+gex_sinal=positivo
+dex_sinal=positivo
+gex_valor_usd_bi=2.72
