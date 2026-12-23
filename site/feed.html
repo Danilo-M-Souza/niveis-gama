@@ -26,6 +26,8 @@ main{max-width:680px;margin:auto;padding:16px 12px 40px;display:flex;flex-direct
 a{color:inherit;text-decoration:none}.news a:hover{text-decoration:underline}
 .chart{width:100%;height:340px;display:block;margin-top:12px;background:#050d18;border:1px solid var(--line);border-radius:14px}
 footer{max-width:680px;margin:auto;padding:0 16px 36px;color:var(--mut);font-size:12px;line-height:1.6}
+.fxbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-top:14px;border-radius:12px;background:var(--org);color:#1a0d00;font-weight:800;font-size:15px}
+.fxbtn[hidden]{display:none}.num .par{display:block;color:var(--mut);font-size:12px;line-height:1.5;margin-top:2px}
 </style></head><body>
 <header><div class="hwrap"><div class="logo">🧃</div><div>
 <div class="htitle">SUCO <b>DO MERCADO</b></div><div class="hsub">só o caldo, sem bagaço</div>
@@ -33,11 +35,11 @@ footer{max-width:680px;margin:auto;padding:0 16px 36px;color:var(--mut);font-siz
 <main>
 <div class="filters" id="filters">
 <button class="on" data-f="all">Tudo</button><button data-f="noticia">Notícias</button>
-<button data-f="gama">Mapa de gama</button><button data-f="cripto">Cripto</button><button data-f="mesa">Mesas</button>
+<button data-f="gama">Mapa de gama</button><button data-f="fluxo">Fluxo cambial</button><button data-f="cripto">Cripto</button><button data-f="mesa">Mesas</button>
 </div>
 <div id="feed"></div>
 </main>
-<footer>Fontes e delay: gama CBOE delayed ~15 min · gráfico nosso MNQ 5 min Yahoo delay ~10 min com linhas de gama/ajuste automáticas (Lightweight Charts, código aberto) · ajuste CME · termômetros/cripto Yahoo com delay da fonte · notícias RSS público, manchete + link para a fonte original. Protótipo do feed — não é recomendação de investimento.</footer>
+<footer>Fontes e delay: gama CBOE delayed ~15 min · gráfico nosso MNQ 5 min Yahoo delay ~10 min com linhas de gama/ajuste automáticas (Lightweight Charts, código aberto) · ajuste CME · termômetros/cripto Yahoo com delay da fonte · fluxo cambial Banco Central (tabela 13, dados preliminares) · notícias RSS público, manchete + link para a fonte original. Protótipo do feed — não é recomendação de investimento.</footer>
 <script>
 var feed=document.getElementById('feed');
 function card(cat,kicker,cls,title,body,meta,extra){
@@ -51,6 +53,7 @@ function pct(v){return (v>=0?'+':'')+Number(v).toFixed(2).replace('.',',')+'%';}
 card('noticia','🧃 Suco do dia','org','Chegou o Suco do Mercado',
  'Notícia de mercado espremida todo dia: mapa de gama, ajuste, termômetros, cripto e mesa proprietária — sem enrolação.','<span>Estreia</span><span>Suco do Mercado</span>');
 var gamaCard=card('gama','⚔️ Mapa de gama','', 'Paredes do Nasdaq (MNQ)','Carregando níveis…','<span>CBOE delayed ~15 min</span>','<div id="sucoChart" style="height:380px;margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden"></div><p id="sucoChartStatus" style="margin-top:8px;color:var(--mut);font-size:12px">Carregando candles do MNQ…</p>');
+var fluxoCard=card('fluxo','💵 Fluxo cambial','org','Dólar que entra, dólar que sai','','<span class="fxfonte">Banco Central</span>','<div class="nums fxnums"></div><a class="fxbtn" href="#" download hidden>Baixar relatório (PDF)</a>');
 var criptoCard=card('cripto','₿ Cripto','org','BTC e ETH no termômetro','Carregando cotações…','<span>Yahoo · delay da fonte</span>');
 card('mesa','🏦 Mesas proprietárias','', 'Promoção de mesa não é presente',
  'Antes de pagar desafio, olha a letra miúda: drawdown, payout mínimo, regra de consistência e se é futuro de verdade ou CFD. Aqui a gente espreme a oferta e mostra o caldo.','<span>Suco do Mercado</span>');
@@ -64,6 +67,30 @@ gamaCard.insertAdjacentHTML('beforeend','<div class="nums">'
    +'<div class="num"><small>GAMMA FLIP</small><strong>'+fmt(m.gamma_flip)+'</strong></div>'
    +'<div class="num"><small>PUT WALL</small><strong class="dn">'+fmt(m.put_wall)+'</strong></div></div>');
 }).catch(()=>{gamaCard.querySelector('p').textContent='Call Wall, Put Wall e Gamma Flip nos números abaixo e nas linhas do gráfico.';});
+/* Fluxo cambial semanal: mesmo ../fluxo_cambial.json do painel. Sem o arquivo,
+   fica a última edição gravada aqui. O botão só aparece se o PDF existir. */
+var FX_PADRAO={"dados_ate": "2026-12-18", "divulgado_em": "2026-12-23", "proxima": "2026-12-30", "semana": {"rotulo": "14 a 18/12", "comercial": -0.615, "financeiro": -2.227, "total": -2.842}, "mes": {"rotulo": "Dezembro, até 18", "comercial": 1.727, "financeiro": -4.361, "total": -2.634}, "ano": {"rotulo": "2026, até 18/12", "comercial": 61.128, "financeiro": -38.691, "total": 22.437}, "leitura": "Os dois canais ficaram negativos na semana. O ano segue com entrada líquida de dólares.", "edicoes": [{"data": "2026-12-18", "pdf": "relatorios/fluxo-cambial-2026-12-18.pdf"}]};
+function fx1(v){v=Number(v);return (v>0?'+':v<0?'-':'')+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});}
+function fxDia(iso){var p=String(iso).split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+function mostrarFluxo(j){
+  var t=j.semana.total,box=document.createDocumentFragment();
+  function novo(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;return e;}
+  [j.semana,j.mes,j.ano].forEach(function(x){
+    var n=novo('div','num','');n.appendChild(novo('small','',x.rotulo));
+    n.appendChild(novo('strong',x.total>=0?'up':'dn',fx1(x.total)+' bi'));
+    n.appendChild(novo('span','par','Com. '+fx1(x.comercial)));n.appendChild(novo('span','par','Fin. '+fx1(x.financeiro)));box.appendChild(n);
+  });
+  fluxoCard.querySelector('.fxnums').replaceChildren(box);
+  fluxoCard.querySelector('h2').textContent=(t<0?'Saíram':'Entraram')+' US$ '+fx1(Math.abs(t)).slice(1)+' bi '+(t<0?'do':'no')+' Brasil na semana';
+  fluxoCard.querySelector('p').textContent=j.leitura||'';
+  fluxoCard.querySelector('.fxfonte').textContent='Banco Central · US$ bilhões · dados até '+fxDia(j.dados_ate);
+  var ed=(j.edicoes||[]).slice().sort(function(a,b){return a.data<b.data?1:-1;})[0],btn=fluxoCard.querySelector('.fxbtn');
+  btn.hidden=true;
+  if(ed&&/^relatorios\/[\w.\-]+\.pdf$/i.test(ed.pdf)) fetch('../'+ed.pdf,{method:'HEAD',cache:'no-store'})
+    .then(function(r){if(r.ok){btn.href='../'+ed.pdf;btn.hidden=false;}}).catch(function(){});
+}
+mostrarFluxo(FX_PADRAO);
+fetch('../fluxo_cambial.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(mostrarFluxo).catch(()=>{});
 /* Cripto/termômetros */
 fetch('../cotacoes.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
   var b=j.quotes['t-btc'],e=j.quotes['t-eth'];
@@ -74,6 +101,7 @@ fetch('../cotacoes.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).the
    +'<div class="num"><small>LEITURA</small><strong>'+new Date(j.gerado_em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</strong></div></div>');
 }).catch(()=>{criptoCard.querySelector('p').textContent='BTC e ETH entram aqui com preço e variação do dia.';});
 /* Notícias RSS */
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
 function parseRSS(xml,fonte){var doc=new DOMParser().parseFromString(xml,'text/xml'),out=[];
  doc.querySelectorAll('item').forEach(function(it,i){if(i>=6)return;
   out.push({t:(it.querySelector('title')||{}).textContent||'',l:(it.querySelector('link')||{}).textContent||'#',
@@ -81,9 +109,9 @@ function parseRSS(xml,fonte){var doc=new DOMParser().parseFromString(xml,'text/x
 fetch('https://www.financialjuice.com/feed.ashx?xy=rss',{cache:'no-store'}).then(r=>r.text())
  .then(x=>parseRSS(x,'FinancialJuice')).then(items=>{
   items.forEach(it=>{var c=card('noticia','📰 Notícia espremida','',
-   '<a href="'+it.l+'" target="_blank" rel="noopener">'+it.t.replace(/^FinancialJuice:\s*/,'')+'</a>','',
+   '<a href="'+esc(/^https?:/i.test(it.l.trim())?it.l.trim():'#')+'" target="_blank" rel="noopener">'+esc(it.t.replace(/^FinancialJuice:\s*/,''))+'</a>','',
    '<span>'+it.d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</span><span>'+it.f+'</span>');
-   c.classList.add('news');});
+   c.classList.add('news');var f=document.querySelector('#filters button.on').dataset.f;if(f!='all'&&f!='noticia')c.style.display='none';});
  }).catch(()=>{});
 /* Filtros */
 document.getElementById('filters').addEventListener('click',function(ev){
