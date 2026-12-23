@@ -1,65 +1,65 @@
 {
-  "gerado_em": "2026-12-23T17:01:21-03:00",
+  "gerado_em": "2026-12-23T17:16:22-03:00",
   "fonte": "Yahoo Finance (indices CBOE p/ Treasuries/VIX), delay da fonte",
   "quotes": {
     "t-10y": {
       "preco": 5.028,
       "chg_pct": 0.339,
-      "ts": 1798055176,
+      "ts": 1798055996,
       "simbolo": "^TNX"
     },
     "t-dxy": {
-      "preco": 106.374,
-      "chg_pct": 0.25,
-      "ts": 1798055475,
+      "preco": 106.373,
+      "chg_pct": 0.249,
+      "ts": 1798056378,
       "simbolo": "DX-Y.NYB"
     },
     "t-vix": {
-      "preco": 15.85,
-      "chg_pct": -8.646,
-      "ts": 1798055176,
+      "preco": 15.86,
+      "chg_pct": -8.593,
+      "ts": 1798056076,
       "simbolo": "^VIX"
     },
     "t-wti": {
-      "preco": 81.34,
-      "chg_pct": -3.557,
-      "ts": 1798055477,
+      "preco": 81.42,
+      "chg_pct": -3.462,
+      "ts": 1798056378,
       "simbolo": "CL=F"
     },
     "t-ibov": {
-      "preco": 166561.12,
-      "chg_pct": 0.371,
-      "ts": 1798055161,
+      "preco": 166441.69,
+      "chg_pct": 0.299,
+      "ts": 1798056061,
       "simbolo": "^BVSP"
     },
     "t-btc": {
-      "preco": 47111.93,
-      "chg_pct": 3.798,
-      "ts": 1798056077,
+      "preco": 47037.54,
+      "chg_pct": 0.076,
+      "ts": 1798056976,
       "simbolo": "BTC-USD"
     },
     "t-eth": {
-      "preco": 1516.05,
-      "chg_pct": -0.5034,
-      "ts": 1798056076,
+      "preco": 1515.04,
+      "chg_pct": -0.5697,
+      "ts": 1798056977,
       "simbolo": "ETH-USD"
     },
     "tre-5y": {
       "preco": 4.869,
       "chg_pct": 0.3296986,
-      "ts": 1798055176,
+      "ts": 1798055996,
       "simbolo": "^FVX"
     },
     "tre-10y": {
       "preco": 5.028,
       "chg_pct": 0.339,
-      "ts": 1798055176,
+      "ts": 1798055996,
       "simbolo": "^TNX"
     },
     "tre-30y": {
-      "preco": 5.427,
-      "chg_pct": 0.314,
-      "ts": 1798055176,
+      "preco": 5.426,
+      "chg_pct": 0.296,
+      "ts": 1798055996,
       "simbolo": "^TYX"
     }
   }
