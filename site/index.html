@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Painel de Níveis — Gama, Ajuste e Termômetros</title>
+<title>Suco do Mercado — Gama, Ajuste e Termômetros</title>
 <meta name="theme-color" id="theme-color" content="#0b0e13">
 <script>
   /* Tema salvo aplicado antes da pintura (dark é o padrão) */
@@ -42,6 +42,8 @@
   header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}
   header h1{font-size:20px;letter-spacing:.5px}
   header h1 span{color:var(--gold)}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
   header .meta{color:var(--muted);font-size:12px}
   .header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .theme-toggle{position:relative;width:58px;height:30px;flex:none;border-radius:999px;border:1px solid var(--border);background:var(--panel2);cursor:pointer;padding:0;font-family:inherit}
@@ -175,7 +177,7 @@
 <div class="wrap">
 
   <header>
-    <h1>Painel de <span>Níveis</span></h1>
+    <div class="brand"><img src="suco-do-mercado-logo.svg" alt="Logo Suco do Mercado" width="44" height="44"><h1>Suco do <span>Mercado</span></h1></div>
     <div class="header-right">
       <div class="meta" id="cabecalho-data">Pregão B3 + CME</div>
       <button type="button" class="layout-reset" id="layout-reset" title="Voltar os quadros para a posição original">Restaurar layout</button>
