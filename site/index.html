@@ -64,6 +64,8 @@
   .tcard .val{font-size:22px;font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums}
   .tcard .chg{font-size:12px;font-variant-numeric:tabular-nums}
   .up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
+  /* juros: Treasuries + DI lado a lado abaixo dos termômetros */
+  .juros{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;align-items:start}
   /* grade principal */
   .grid{display:grid;grid-template-columns:300px 1fr 300px;gap:12px;align-items:start}
   .col{display:flex;flex-direction:column;gap:12px}
@@ -144,12 +146,13 @@
   footer b{color:var(--text)}
   @media(max-width:1100px){
     .grid{grid-template-columns:300px 1fr}
-    .grid>.col:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start}
+    .grid>.col:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start}
     .thermo{grid-template-columns:repeat(4,1fr)}
   }
   @media(max-width:680px){
     .grid{grid-template-columns:1fr}
     .grid>.col:last-child{grid-template-columns:1fr}
+    .juros{grid-template-columns:1fr}
     .thermo{grid-template-columns:repeat(2,1fr)}
   }
 </style>
@@ -213,6 +216,35 @@
     </div>
   </section>
 
+  <!-- JUROS: TREASURIES + DI LADO A LADO, ABAIXO DOS TERMÔMETROS -->
+  <section class="juros">
+    <section class="card">
+      <h2><span class="title">Títulos — Treasuries</span> <span class="badge delay" id="tre-badge" title="Hora da última atualização">11:15</span></h2>
+      <table>
+        <tr><th>Prazo</th><th>Yield</th><th>Var. dia</th></tr>
+        <tr><td>US 2Y</td><td>4,84%</td><td class="up">+0,58%</td></tr>
+        <tr><td>US 5Y</td><td><span id="tre-5y-val">4,85%</span></td><td class="up"><span id="tre-5y-chg">+0,75%</span></td></tr>
+        <tr class="hl"><td>US 10Y</td><td><span id="tre-10y-val">5,021%</span></td><td class="up"><span id="tre-10y-chg">+0,90%</span></td></tr>
+        <tr><td>US 30Y</td><td><span id="tre-30y-val">5,40%</span></td><td class="up"><span id="tre-30y-chg">+0,58%</span></td></tr>
+      </table>
+      <p class="note">O 10Y é o termômetro principal: precifica crédito, hipoteca e valuation. <span id="tre-note">Leitura das 11:15 BRT.</span></p>
+    </section>
+
+    <section class="card">
+      <h2><span class="title">Juros futuros — DI</span> <span class="badge delay" title="Hora da última atualização">11:06</span></h2>
+      <table>
+        <tr><th>Vencimento</th><th>Taxa</th><th>vs sexta</th></tr>
+        <tr><td>jan/28</td><td>13,55%</td><td class="down">-4 pb</td></tr>
+        <tr><td>jan/29</td><td>13,46%</td><td class="down">-5,5 pb</td></tr>
+        <tr><td>jan/31</td><td>13,66%</td><td class="down">-7,5 pb</td></tr>
+        <tr><td>jan/33</td><td>13,83%</td><td class="flat">—</td></tr>
+        <tr><td>jan/35</td><td>13,88%</td><td class="flat">—</td></tr>
+        <tr><td>jan/36</td><td>13,88%</td><td class="flat">—</td></tr>
+      </table>
+      <p class="note">Curva caindo hoje, ponta longa caindo mais — vento a favor pro índice. Selic em 13,75%.</p>
+    </section>
+  </section>
+
   <div class="grid">
 
     <!-- LATERAL ESQUERDA ESTREITA: MAPA DE GAMA + GAMMA/DELTA EMPILHADOS + AJUSTE -->
@@ -253,7 +285,7 @@
 
     </div>
 
-    <!-- CENTRO LARGO: CALENDÁRIO + RANGES + LEITURA -->
+    <!-- CENTRO LARGO: CALENDÁRIO + RANGES -->
     <div class="col">
       <section class="card">
         <h2><span class="title">Calendário econômico</span> <span class="badge delay" title="Última atualização manual do calendário">23/12</span></h2>
@@ -298,13 +330,9 @@
         <p class="note">±0,50% é a primeira zona de decisão (~67-71% dos dias), ±0,75% a fronteira do dia normal, aceitação além de ±1,00% marca dia de tendência. Mediana da máxima +0,78%, da mínima -0,96%.</p>
       </section>
 
-      <section class="card">
-        <h2><span class="title">Leitura do dia</span></h2>
-        <p style="font-size:13px;line-height:1.6">MNQ acima do gamma flip, regime de amortecimento, call wall <span id="leitura-call">28.162</span> como teto e ajuste <span id="leitura-ajuste">28.118</span> como base institucional. Na B3, DIs em queda sustentam o índice; ranges do ajuste marcam as zonas de decisão. 10Y subindo é o contrapeso a vigiar.</p>
-      </section>
     </div>
 
-    <!-- LATERAL DIREITA: NOTÍCIAS + TÍTULOS + DIs -->
+    <!-- LATERAL DIREITA: NOTÍCIAS + LEITURA DO DIA -->
     <div class="col">
       <section class="card">
         <h2><span class="title">Notícias</span> <span class="badge delay" id="news-badge" title="Hora da última atualização">—</span></h2>
@@ -325,31 +353,10 @@
       </section>
 
       <section class="card">
-        <h2><span class="title">Títulos — Treasuries</span> <span class="badge delay" id="tre-badge" title="Hora da última atualização">11:15</span></h2>
-        <table>
-          <tr><th>Prazo</th><th>Yield</th><th>Var. dia</th></tr>
-          <tr><td>US 2Y</td><td>4,84%</td><td class="up">+0,58%</td></tr>
-          <tr><td>US 5Y</td><td><span id="tre-5y-val">4,85%</span></td><td class="up"><span id="tre-5y-chg">+0,75%</span></td></tr>
-          <tr class="hl"><td>US 10Y</td><td><span id="tre-10y-val">5,021%</span></td><td class="up"><span id="tre-10y-chg">+0,90%</span></td></tr>
-          <tr><td>US 30Y</td><td><span id="tre-30y-val">5,40%</span></td><td class="up"><span id="tre-30y-chg">+0,58%</span></td></tr>
-        </table>
-        <p class="note">O 10Y é o termômetro principal: precifica crédito, hipoteca e valuation. <span id="tre-note">Leitura das 11:15 BRT.</span></p>
+        <h2><span class="title">Leitura do dia</span></h2>
+        <p style="font-size:13px;line-height:1.6">MNQ acima do gamma flip, regime de amortecimento, call wall <span id="leitura-call">28.162</span> como teto e ajuste <span id="leitura-ajuste">28.118</span> como base institucional. Na B3, DIs em queda sustentam o índice; ranges do ajuste marcam as zonas de decisão. 10Y subindo é o contrapeso a vigiar.</p>
       </section>
 
-
-      <section class="card">
-        <h2><span class="title">Juros futuros — DI</span> <span class="badge delay" title="Hora da última atualização">11:06</span></h2>
-        <table>
-          <tr><th>Vencimento</th><th>Taxa</th><th>vs sexta</th></tr>
-          <tr><td>jan/28</td><td>13,55%</td><td class="down">-4 pb</td></tr>
-          <tr><td>jan/29</td><td>13,46%</td><td class="down">-5,5 pb</td></tr>
-          <tr><td>jan/31</td><td>13,66%</td><td class="down">-7,5 pb</td></tr>
-          <tr><td>jan/33</td><td>13,83%</td><td class="flat">—</td></tr>
-          <tr><td>jan/35</td><td>13,88%</td><td class="flat">—</td></tr>
-          <tr><td>jan/36</td><td>13,88%</td><td class="flat">—</td></tr>
-        </table>
-        <p class="note">Curva caindo hoje, ponta longa caindo mais — vento a favor pro índice. Selic em 13,75%.</p>
-      </section>
 
     </div>
   </div>
