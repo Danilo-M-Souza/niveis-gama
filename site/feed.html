@@ -37,7 +37,7 @@ footer{max-width:680px;margin:auto;padding:0 16px 36px;color:var(--mut);font-siz
 </div>
 <div id="feed"></div>
 </main>
-<footer>Fontes e delay: gama CBOE delayed ~15 min · gráfico TradingView (US100 CFD, sem delay de bolsa, sem as linhas de gama por cima) · ajuste CME · termômetros/cripto Yahoo com delay da fonte · notícias RSS público, manchete + link para a fonte original. Protótipo do feed — não é recomendação de investimento.</footer>
+<footer>Fontes e delay: gama CBOE delayed ~15 min · gráfico nosso MNQ 5 min Yahoo delay ~10 min com linhas de gama/ajuste automáticas (Lightweight Charts, código aberto) · ajuste CME · termômetros/cripto Yahoo com delay da fonte · notícias RSS público, manchete + link para a fonte original. Protótipo do feed — não é recomendação de investimento.</footer>
 <script>
 var feed=document.getElementById('feed');
 function card(cat,kicker,cls,title,body,meta,extra){
@@ -50,7 +50,7 @@ function pct(v){return (v>=0?'+':'')+Number(v).toFixed(2).replace('.',',')+'%';}
 /* Cards fixos de abertura (protótipo) */
 card('noticia','🧃 Suco do dia','org','Chegou o Suco do Mercado',
  'Notícia de mercado espremida todo dia: mapa de gama, ajuste, termômetros, cripto e mesa proprietária — sem enrolação.','<span>Estreia</span><span>Suco do Mercado</span>');
-var gamaCard=card('gama','⚔️ Mapa de gama','', 'Paredes do Nasdaq (MNQ)','Carregando níveis…','<span>CBOE delayed ~15 min</span>','<div id="tvChart" style="height:380px;margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden"></div>');
+var gamaCard=card('gama','⚔️ Mapa de gama','', 'Paredes do Nasdaq (MNQ)','Carregando níveis…','<span>CBOE delayed ~15 min</span>','<div id="sucoChart" style="height:380px;margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden"></div><p id="sucoChartStatus" style="margin-top:8px;color:var(--mut);font-size:12px">Carregando candles do MNQ…</p>');
 var criptoCard=card('cripto','₿ Cripto','org','BTC e ETH no termômetro','Carregando cotações…','<span>Yahoo · delay da fonte</span>');
 card('mesa','🏦 Mesas proprietárias','', 'Promoção de mesa não é presente',
  'Antes de pagar desafio, olha a letra miúda: drawdown, payout mínimo, regra de consistência e se é futuro de verdade ou CFD. Aqui a gente espreme a oferta e mostra o caldo.','<span>Suco do Mercado</span>');
@@ -63,7 +63,7 @@ gamaCard.insertAdjacentHTML('beforeend','<div class="nums">'
    +'<div class="num"><small>CALL WALL</small><strong class="up">'+fmt(m.call_wall)+'</strong></div>'
    +'<div class="num"><small>GAMMA FLIP</small><strong>'+fmt(m.gamma_flip)+'</strong></div>'
    +'<div class="num"><small>PUT WALL</small><strong class="dn">'+fmt(m.put_wall)+'</strong></div></div>');
-}).catch(()=>{gamaCard.querySelector('p').textContent='Call Wall, Put Wall e Gamma Flip nos números abaixo; gráfico do TradingView logo acima.';});
+}).catch(()=>{gamaCard.querySelector('p').textContent='Call Wall, Put Wall e Gamma Flip nos números abaixo e nas linhas do gráfico.';});
 /* Cripto/termômetros */
 fetch('../cotacoes.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
   var b=j.quotes['t-btc'],e=j.quotes['t-eth'];
@@ -92,15 +92,136 @@ document.getElementById('filters').addEventListener('click',function(ev){
  ev.target.classList.add('on');var f=ev.target.dataset.f;
  document.querySelectorAll('.card').forEach(c=>{c.style.display=(f=='all'||c.dataset.cat==f)?'':'none';});
 });
-</script><script src="https://s3.tradingview.com/tv.js"></script>
+</script>
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
-/* Gráfico TradingView (widget gratuito oficial, sem login/conta) */
-if(typeof TradingView!=='undefined'){
-  new TradingView.widget({
-    container_id:'tvChart',autosize:true,symbol:'CAPITALCOM:US100',interval:'5',
-    timezone:'America/Sao_Paulo',theme:'dark',style:'1',locale:'br',
-    allow_symbol_change:true,hide_side_toolbar:true,studies:[]
+/* ===== Gráfico nosso com gama automático (Lightweight Charts, código aberto) =====
+   Candles MNQ 5 min de ../candles.json (Yahoo MNQ=F, delay ~10 min, publicado
+   pela rotina); linhas de gama/ajuste de ../gama_auto.txt e ../ajuste_auto.txt,
+   buscados a cada minuto — trocam sozinhas quando o mapa muda, igual ao MT5.
+   Escala do futuro: nível entra direto, sem deslocamento. Horários em BRT
+   (timestamp deslocado -3h só para o rótulo do eixo). */
+(function(){
+  var el=document.getElementById('sucoChart');
+  var status=document.getElementById('sucoChartStatus');
+  if(!el) return;
+  if(typeof LightweightCharts==='undefined'){
+    if(status) status.textContent='Gráfico não carregou (biblioteca). Os níveis seguem nos cards.';
+    return;
+  }
+  function tema(){ return 'dark'; }
+  function cores(){
+    var light=tema()==='light';
+    return {
+      layout:{background:{color:'transparent'},textColor:light?'#54657c':'#8b94a7',fontFamily:'inherit'},
+      grid:{vertLines:{color:light?'rgba(15,23,42,.06)':'rgba(139,148,167,.08)'},
+            horzLines:{color:light?'rgba(15,23,42,.06)':'rgba(139,148,167,.08)'}},
+      rightPriceScale:{borderColor:light?'#d7e0ec':'#232a3a'},
+      timeScale:{borderColor:light?'#d7e0ec':'#232a3a',timeVisible:true,secondsVisible:false}
+    };
+  }
+  var chart=LightweightCharts.createChart(el,Object.assign({
+    width:el.clientWidth||600,height:380,autoSize:true,
+    localization:{locale:'pt-BR',priceFormatter:function(p){
+      return Number(p).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});}}
+  },cores()));
+  var serie=chart.addCandlestickSeries({
+    upColor:'#22c55e',downColor:'#ef4444',borderUpColor:'#22c55e',borderDownColor:'#ef4444',
+    wickUpColor:'#22c55e',wickDownColor:'#ef4444',priceFormat:{type:'price',precision:0,minMove:1}
   });
-}
+  /* Série invisível só para a escala incluir os níveis próximos do preço */
+  var bounds=chart.addLineSeries({color:'rgba(0,0,0,0)',lineVisible:false,
+    priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
+  new MutationObserver(function(){chart.applyOptions(cores());})
+    .observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+  var linhas={}, ultimoClose=null, primeiroTempo=null, ultimoTempo=null, carregou=false;
+  function fmt(v){return Number(v).toLocaleString('pt-BR',{maximumFractionDigits:0});}
+  function horaBRT(ts){return new Date(ts*1000).toLocaleTimeString('pt-BR',
+    {hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});}
+  function setLinha(chave,preco,cor,largura,estilo,titulo){
+    if(!preco||isNaN(preco)||preco<=0){
+      if(linhas[chave]){serie.removePriceLine(linhas[chave].line);delete linhas[chave];}
+      return;
+    }
+    var sig=preco+'|'+titulo;
+    if(linhas[chave]&&linhas[chave].sig===sig) return;
+    if(linhas[chave]) serie.removePriceLine(linhas[chave].line);
+    linhas[chave]={sig:sig,preco:preco,line:serie.createPriceLine({
+      price:preco,color:cor,lineWidth:largura,lineStyle:estilo,
+      axisLabelVisible:true,title:titulo})};
+  }
+  function ajustarEscala(){
+    if(!ultimoClose||!primeiroTempo||!ultimoTempo) return;
+    var vals=[ultimoClose];
+    Object.keys(linhas).forEach(function(k){
+      var p=linhas[k].preco;
+      if(Math.abs(p/ultimoClose-1)<=0.016) vals.push(p);
+    });
+    bounds.setData([
+      {time:primeiroTempo,value:Math.min.apply(null,vals)},
+      {time:ultimoTempo,value:Math.max.apply(null,vals)}]);
+  }
+  function parseKV(txt){
+    var d={};txt.split(/\r?\n/).forEach(function(l){
+      var i=l.indexOf('=');if(i>0)d[l.slice(0,i).trim()]=l.slice(i+1).trim();});
+    return d;
+  }
+  function atualizarLinhas(){
+    var pG=fetch('../gama_auto.txt?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw 0;return r.text();}).then(parseKV).catch(function(){return null;});
+    var pA=fetch('../ajuste_auto.txt?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw 0;return r.text();}).then(parseKV).catch(function(){return null;});
+    Promise.all([pG,pA]).then(function(rs){
+      var g=rs[0],a=rs[1],SOLID=0,DASHED=2;
+      if(g){
+        var call=+g.call_wall,put=+g.put_wall,flip=+g.gamma_flip;
+        var callDia=+g.call_wall_dia,putDia=+g.put_wall_dia,flipDia=+g.gamma_flip_dia;
+        setLinha('call',call,'#84cc16',2,SOLID,'Call Wall '+fmt(call));
+        setLinha('put',put,'#ef4444',2,SOLID,'Put Wall '+fmt(put));
+        setLinha('flip',flip,'#f5b301',2,SOLID,'Gamma Flip '+fmt(flip));
+        setLinha('callDia',callDia&&callDia!==call?callDia:0,'#a3e635',1,DASHED,'Call 0DTE '+fmt(callDia));
+        setLinha('putDia',putDia&&putDia!==put?putDia:0,'#f87171',1,DASHED,'Put 0DTE '+fmt(putDia));
+        setLinha('flipDia',flipDia&&flipDia!==flip?flipDia:0,'#eab308',1,DASHED,'Flip 0DTE '+fmt(flipDia));
+      }
+      if(a&&+a.ajuste>0){
+        var aj=+a.ajuste;
+        setLinha('ajuste',aj,'#3b82f6',2,SOLID,'Ajuste CME '+fmt(aj));
+        setLinha('ajP150',aj*1.015,'#f97316',1,DASHED,'+1,50% '+fmt(aj*1.015));
+        setLinha('ajP075',aj*1.0075,'#22c55e',1,DASHED,'+0,75% '+fmt(aj*1.0075));
+        setLinha('ajM075',aj*0.9925,'#ef4444',1,DASHED,'-0,75% '+fmt(aj*0.9925));
+        setLinha('ajM150',aj*0.985,'#f97316',1,DASHED,'-1,50% '+fmt(aj*0.985));
+      }
+      ajustarEscala();
+    });
+  }
+  function atualizarCandles(){
+    fetch('../candles.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(j){
+        var cs=(j.candles||[]).map(function(c){
+          return {time:c.time-3*3600,open:c.open,high:c.high,low:c.low,close:c.close};});
+        if(!cs.length) throw 0;
+        if(!carregou){
+          serie.setData(cs);carregou=true;
+          var n=cs.length;
+          chart.timeScale().setVisibleLogicalRange({from:Math.max(0,n-240),to:n+4});
+        }else{
+          cs.forEach(function(c){ if(c.time>=ultimoTempo) serie.update(c); });
+        }
+        primeiroTempo=cs[0].time;ultimoTempo=cs[cs.length-1].time;
+        ultimoClose=cs[cs.length-1].close;
+        ajustarEscala();
+        if(status) status.textContent='MNQ 5 min · Yahoo (delay ~10 min) · último candle '
+          +horaBRT(cs[cs.length-1].time+3*3600)+' BRT · linhas de gama/ajuste automáticas, conferidas a cada minuto.';
+      })
+      .catch(function(){
+        if(status&&!carregou) status.textContent='Candles indisponíveis agora; os níveis seguem nos cards.';
+      });
+  }
+  atualizarCandles();atualizarLinhas();
+  setInterval(atualizarLinhas,60000);
+  setInterval(atualizarCandles,60000);
+})();
 </script>
 </body></html>
