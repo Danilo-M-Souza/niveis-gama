@@ -2,9 +2,9 @@ name: Atualizar dados do site
 on:
   schedule:
     # Horário em UTC: a cada 10 min, seg a sex, das 8h às 20h de Brasília
-    - cron: "3-53/10 11-22 * * 1-5"
+    - cron: "7-57/10 11-22 * * 1-5"
     # E uma vez por hora no resto do tempo (cripto, noite e fim de semana)
-    - cron: "33 * * * *"
+    - cron: "37 * * * *"
   workflow_dispatch:
 permissions:
   contents: write

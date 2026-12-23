@@ -127,8 +127,19 @@ def ajuste():
              if c is not None and abs(c - novo) < 0.13]
     arq = RAIZ / "ajuste_auto.txt"
     d = dict(l.split("=", 1) for l in arq.read_text(encoding="utf-8").splitlines() if "=" in l) if arq.exists() else {}
-    if not datas or abs(float(d.get("ajuste", 0)) - novo) < 0.01:
+    if abs(float(d.get("ajuste", 0)) - novo) < 0.01:
         return
+    if not datas:
+        # À noite o Yahoo troca o fechamento do dia pelo preço ao vivo e a data some
+        # da série. Aí vale o último pregão encerrado: a CME vira às 18h de Nova York.
+        ny = dt.datetime.now(ZoneInfo("America/New_York"))
+        dia = ny.date() if ny.hour >= 18 else ny.date() - dt.timedelta(1)
+        while dia.weekday() > 4:
+            dia -= dt.timedelta(1)
+        preco = r["meta"].get("regularMarketPrice")
+        if not preco or abs(novo / preco - 1) > 0.07 or dia.isoformat() <= d.get("data", ""):
+            return
+        datas = [dia]
     if d.get("ajuste"):
         d["ajuste_anterior"] = d["ajuste"]
     d.update({"ajuste": f"{novo:.2f}", "data": datas[-1].isoformat(),
