@@ -335,22 +335,22 @@
       </section>
 
       <section class="card" data-drag-id="card-ranges-b3" data-drag-group="card">
-        <h2><span class="title">Ranges B3 — WING27</span></h2>
+        <h2><span class="title" id="ranges-titulo">Ranges B3 — WING27</span></h2>
         <div class="ranges">
-          <div class="range r2"><span class="pct">+1,50%</span><span class="pts">170.409</span></div>
-          <div class="range neg r2"><span class="pct">-1,50%</span><span class="pts">165.373</span></div>
-          <div class="range r2"><span class="pct">+1,25%</span><span class="pts">169.990</span></div>
-          <div class="range neg r2"><span class="pct">-1,25%</span><span class="pts">165.792</span></div>
-          <div class="range r2"><span class="pct">+1,00%</span><span class="pts">169.570</span></div>
-          <div class="range neg r2"><span class="pct">-1,00%</span><span class="pts">166.212</span></div>
-          <div class="range r1"><span class="pct">+0,75%</span><span class="pts">169.150</span></div>
-          <div class="range neg r1"><span class="pct">-0,75%</span><span class="pts">166.632</span></div>
-          <div class="range r1"><span class="pct">+0,625%</span><span class="pts">168.940</span></div>
-          <div class="range neg r1"><span class="pct">-0,625%</span><span class="pts">166.842</span></div>
-          <div class="range r1"><span class="pct">+0,50%</span><span class="pts">168.730</span></div>
-          <div class="range neg r1"><span class="pct">-0,50%</span><span class="pts">167.052</span></div>
+          <div class="range r2"><span class="pct">+1,50%</span><span class="pts" id="range-mais-150">170.409</span></div>
+          <div class="range neg r2"><span class="pct">-1,50%</span><span class="pts" id="range-menos-150">165.373</span></div>
+          <div class="range r2"><span class="pct">+1,25%</span><span class="pts" id="range-mais-125">169.990</span></div>
+          <div class="range neg r2"><span class="pct">-1,25%</span><span class="pts" id="range-menos-125">165.792</span></div>
+          <div class="range r2"><span class="pct">+1,00%</span><span class="pts" id="range-mais-100">169.570</span></div>
+          <div class="range neg r2"><span class="pct">-1,00%</span><span class="pts" id="range-menos-100">166.212</span></div>
+          <div class="range r1"><span class="pct">+0,75%</span><span class="pts" id="range-mais-075">169.150</span></div>
+          <div class="range neg r1"><span class="pct">-0,75%</span><span class="pts" id="range-menos-075">166.632</span></div>
+          <div class="range r1"><span class="pct">+0,625%</span><span class="pts" id="range-mais-0625">168.940</span></div>
+          <div class="range neg r1"><span class="pct">-0,625%</span><span class="pts" id="range-menos-0625">166.842</span></div>
+          <div class="range r1"><span class="pct">+0,50%</span><span class="pts" id="range-mais-050">168.730</span></div>
+          <div class="range neg r1"><span class="pct">-0,50%</span><span class="pts" id="range-menos-050">167.052</span></div>
         </div>
-        <div class="center">Ajuste B3 de sexta: <b>167.891</b></div>
+        <div class="center"><span id="ranges-ajuste-rotulo">Ajuste B3 de sexta</span>: <b id="ranges-ajuste">167.891</b></div>
         <p class="note">±0,50% é a primeira zona de decisão (~67-71% dos dias), ±0,75% a fronteira do dia normal, aceitação além de ±1,00% marca dia de tendência. Mediana da máxima +0,78%, da mínima -0,96%.</p>
       </section>
 
@@ -395,7 +395,7 @@
       <li><b>Calendário econômico:</b> horários em BRT, ordem Atual · Projeção · Anterior; eventos e valores reais da semana, atualizados manualmente em 23/12/2026 (BEA/Census/Labor/IBGE) — ainda sem feed automático; “—” é dado que não se aplica ou não saiu. Não usamos o widget do Investing.com: a licença gratuita dele é só para uso pessoal/não-comercial e uso comercial exige consentimento escrito prévio.</li>
       <li><b>Mapa de gama — MNQ:</b> cálculo próprio sobre a cadeia de opções da CBOE (atraso ~15 min), recalculado a cada 15 min no pregão americano e buscado pela página a cada minuto; registro de prova com critérios travados antes do pregão. Cards Gamma (GEX) e Delta (DEX) leem o sinal publicado no mesmo arquivo (gex_sinal/dex_sinal); sem campo publicado, o card mostra “—”.</li>
       <li><b>Ajuste CME — MNQ:</b> settlement oficial publicado em ajuste_auto.txt e buscado pela página a cada minuto, com faixas de ±0,75% e ±1,50% calculadas sobre ele; ajuste novo vale das 20h de Brasília (reabertura da CME).</li>
-      <li><b>Ranges B3 — WING27:</b> estudo próprio sobre 75 pregões de dados oficiais da B3, a partir do ajuste anterior.</li>
+      <li><b>Ranges B3:</b> percentuais do estudo próprio sobre 75 pregões de dados oficiais da B3, aplicados ao ajuste oficial do pregão anterior (arquivo BVBG.086.01 PriceReport da B3, contrato WIN mais líquido do dia), publicado em ranges_b3.json pela rotina das 9h em dias úteis e buscado pela página a cada minuto; o selo do card mostra a data do ajuste.</li>
       <li><b>Juros futuros — DI:</b> leitura da manhã (11:06), ainda sem feed automático.</li>
       <li><b>Gráfico — MNQ com gama:</b> candles de 5 min do futuro MNQ via Yahoo Finance (MNQ=F), delay ~10 min da fonte, publicados em candles.json pela rotina a cada 15 min no pregão e buscados pela página a cada minuto; biblioteca Lightweight Charts (TradingView, código aberto Apache-2.0). Linhas de gama (CBOE, atraso ~15 min) e ajuste CME plotadas na escala do futuro, atualizadas a cada minuto a partir de gama_auto.txt/ajuste_auto.txt.</li>
       <li><b>Leitura do dia:</b> síntese própria a partir dos cards acima.</li>
@@ -537,6 +537,32 @@
   }
   atualizarAjuste();
   setInterval(atualizarAjuste, 60000);
+
+  /* Ranges B3 automático: lê o ranges_b3.json que a rotina das 9h publica
+     no repo (ajuste oficial B3 do pregão anterior, contrato WIN mais
+     líquido) e recalcula os ranges, igual ao gama/ajuste. Se o arquivo
+     não carregar, ficam os valores de fallback do HTML. */
+  function atualizarRangesB3(){
+    fetch('../ranges_b3.json?t='+Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){
+        var a=Number(j.ajuste);
+        if(!a || isNaN(a)) return;
+        function set(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
+        [[150,1.5],[125,1.25],[100,1.0],[75,0.75],[625,0.625],[50,0.5]].forEach(function(par){
+          var suf=par[0]<100?('0'+par[0]):String(par[0]);
+          set('range-mais-'+suf, fmt(Math.round(a*(1+par[1]/100))));
+          set('range-menos-'+suf, fmt(Math.round(a*(1-par[1]/100))));
+        });
+        set('ranges-ajuste', fmt(Math.round(a)));
+        if(j.data_ajuste) set('ranges-ajuste-rotulo',
+          'Ajuste B3 de '+j.data_ajuste.split('-').reverse().slice(0,2).join('/'));
+        if(j.contrato) set('ranges-titulo', 'Ranges B3 — '+j.contrato);
+      })
+      .catch(function(){ /* mantém os ranges de fallback exibidos */ });
+  }
+  atualizarRangesB3();
+  setInterval(atualizarRangesB3, 60000);
 
   /* ===== Feed ao vivo: notícias RSS + termômetros ===== */
   function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
