@@ -37,7 +37,7 @@ footer{max-width:680px;margin:auto;padding:0 16px 36px;color:var(--mut);font-siz
 </div>
 <div id="feed"></div>
 </main>
-<footer>Fontes e delay: gama CBOE delayed ~15 min · gráfico TradingView (NQ1!, delay da fonte, sem as linhas de gama por cima) · ajuste CME · termômetros/cripto Yahoo com delay da fonte · notícias RSS público, manchete + link para a fonte original. Protótipo do feed — não é recomendação de investimento.</footer>
+<footer>Fontes e delay: gama CBOE delayed ~15 min · gráfico TradingView (US100 CFD, sem delay de bolsa, sem as linhas de gama por cima) · ajuste CME · termômetros/cripto Yahoo com delay da fonte · notícias RSS público, manchete + link para a fonte original. Protótipo do feed — não é recomendação de investimento.</footer>
 <script>
 var feed=document.getElementById('feed');
 function card(cat,kicker,cls,title,body,meta,extra){
@@ -97,7 +97,7 @@ document.getElementById('filters').addEventListener('click',function(ev){
 /* Gráfico TradingView (widget gratuito oficial, sem login/conta) */
 if(typeof TradingView!=='undefined'){
   new TradingView.widget({
-    container_id:'tvChart',autosize:true,symbol:'CME_MINI:NQ1!',interval:'5',
+    container_id:'tvChart',autosize:true,symbol:'CAPITALCOM:US100',interval:'5',
     timezone:'America/Sao_Paulo',theme:'dark',style:'1',locale:'br',
     allow_symbol_change:true,hide_side_toolbar:true,studies:[]
   });
