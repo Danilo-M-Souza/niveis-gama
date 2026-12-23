@@ -1,65 +1,65 @@
 {
-  "gerado_em": "2026-12-23T11:04:01-03:00",
+  "gerado_em": "2026-12-23T11:15:40-03:00",
   "fonte": "Yahoo Finance (indices CBOE p/ Treasuries/VIX), delay da fonte",
   "quotes": {
     "t-10y": {
-      "preco": 5.024,
-      "chg_pct": 0.26,
-      "ts": 1798033726,
+      "preco": 5.02,
+      "chg_pct": 0.18,
+      "ts": 1798034426,
       "simbolo": "^TNX"
     },
     "t-dxy": {
-      "preco": 106.409,
-      "chg_pct": 0.283,
-      "ts": 1798034035,
+      "preco": 106.424,
+      "chg_pct": 0.297,
+      "ts": 1798034736,
       "simbolo": "DX-Y.NYB"
     },
     "t-vix": {
-      "preco": 17.24,
-      "chg_pct": -0.634,
-      "ts": 1798033726,
+      "preco": 17.27,
+      "chg_pct": -0.461,
+      "ts": 1798034431,
       "simbolo": "^VIX"
     },
     "t-wti": {
-      "preco": 81.96,
-      "chg_pct": -2.822,
-      "ts": 1798034036,
+      "preco": 81.72,
+      "chg_pct": -3.106,
+      "ts": 1798034732,
       "simbolo": "CL=F"
     },
     "t-ibov": {
-      "preco": 165776.55,
-      "chg_pct": -0.101,
-      "ts": 1798033711,
+      "preco": 165862.1,
+      "chg_pct": -0.05,
+      "ts": 1798034431,
       "simbolo": "^BVSP"
     },
     "t-btc": {
-      "preco": 46829.78,
-      "chg_pct": 3.063,
-      "ts": 1798034633,
+      "preco": 46866.97,
+      "chg_pct": 3.144,
+      "ts": 1798035334,
       "simbolo": "BTC-USD"
     },
     "t-eth": {
-      "preco": 1506.41,
-      "chg_pct": 2.2959,
-      "ts": 1798034635,
+      "preco": 1508.43,
+      "chg_pct": 2.4331,
+      "ts": 1798035335,
       "simbolo": "ETH-USD"
     },
     "tre-5y": {
-      "preco": 4.864,
-      "chg_pct": 0.2266204,
-      "ts": 1798033736,
+      "preco": 4.8650002,
+      "chg_pct": 0.2473323,
+      "ts": 1798034436,
       "simbolo": "^FVX"
     },
     "tre-10y": {
-      "preco": 5.022,
-      "chg_pct": 0.219,
-      "ts": 1798033736,
+      "preco": 5.02,
+      "chg_pct": 0.18,
+      "ts": 1798034436,
       "simbolo": "^TNX"
     },
     "tre-30y": {
-      "preco": 5.415,
-      "chg_pct": 0.092,
-      "ts": 1798033736,
+      "preco": 5.413,
+      "chg_pct": 0.055,
+      "ts": 1798034436,
       "simbolo": "^TYX"
     }
   }
