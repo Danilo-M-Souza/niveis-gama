@@ -28,7 +28,6 @@
   html[data-theme="light"] .badge.calc{border-color:#93c5fd}
   html[data-theme="light"] .level.flipdia{border-left-color:#a16207}
   html[data-theme="light"] .level.flipdia .lval{color:#a16207}
-  html[data-theme="light"] .regime{background:#dcfce7;border-color:#86efac}
   html[data-theme="light"] .impact.high{border-color:#fca5a5}
   html[data-theme="light"] .impact.med{border-color:#fcd34d}
   html[data-theme="light"] .bulls .off{color:#c3cedd}
@@ -80,8 +79,10 @@
   .level.flip{border-left-color:var(--gold)} .level.flip .lval{color:var(--gold)}
   .level.flipdia{border-left-color:#eab308} .level.flipdia .lval{color:#eab308}
   .level.ajuste{border-left-color:var(--blue)} .level.ajuste .lval{color:var(--blue)}
-  .regime{margin-top:10px;padding:10px;border-radius:8px;background:#052e16;border:1px solid #14532d;font-size:13px;line-height:1.5}
-  .regime b{color:var(--green)}
+  .sinal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tcard.sinal{border-left:3px solid var(--border)}
+  .tcard.sinal.pos{border-left-color:var(--green)} .tcard.sinal.pos .val{color:var(--green)}
+  .tcard.sinal.neg{border-left-color:var(--red)} .tcard.sinal.neg .val{color:var(--red)}
   .note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
   /* ranges B3 */
   .ranges{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -252,9 +253,21 @@
         <div class="level flipdia"><span class="lname">Gamma Flip do dia (0DTE)</span><span class="lval" id="gama-flip-dia">27.732</span></div>
         <div class="level flip"><span class="lname">Gamma Flip</span><span class="lval" id="gama-flip">27.347</span></div>
         <div class="level put"><span class="lname">Put Wall</span><span class="lval" id="gama-put">27.287</span></div>
-        <div class="regime">Regime: <b>gama positivo</b> acima do flip — dealer amortece, comprar quedas. Call wall logo acima é o teto do dia.</div>
         <p class="note">Níveis calculados da cadeia de opções (fonte CBOE, atraso ~15 min). <span id="gama-status">Atualiza sozinho a cada minuto a partir do arquivo publicado pela rotina.</span> Registro de prova com critérios travados antes do pregão.</p>
       </section>
+
+      <div class="sinal-grid">
+        <div class="tcard sinal pos" id="card-gamma">
+          <div class="name"><span>Gamma (GEX)</span></div>
+          <div class="val" id="gamma-sinal">Positivo</div>
+          <div class="chg flat" id="gamma-detalhe">dealer amortece movimento</div>
+        </div>
+        <div class="tcard sinal pos" id="card-delta">
+          <div class="name"><span>Delta (DEX)</span></div>
+          <div class="val" id="delta-sinal">Positivo</div>
+          <div class="chg flat" id="delta-detalhe">fluxo comprador do dealer</div>
+        </div>
+      </div>
 
       <section class="card">
         <h2><span class="title">Ajuste CME — MNQ</span></h2>
@@ -330,7 +343,7 @@
       <li><b>Títulos (Treasuries 5Y/10Y/30Y):</b> índices CBOE via Yahoo, delay da fonte, mesma leitura dos termômetros; 2Y é leitura manual das 11:15 (sem símbolo gratuito confiável).</li>
       <li><b>Notícias:</b> RSS público ao vivo (FinancialJuice direto; InfoMoney/CNBC via rss2json), manchete + link para a fonte original, recarrega a cada 5 min; impacto ● classificado por palavras-chave. Se o feed falhar, as manchetes de exemplo ficam rotuladas no card.</li>
       <li><b>Calendário econômico:</b> horários em BRT, ordem Atual · Projeção · Anterior; valores marcados “ex.” são de exemplo até a fonte do calendário entrar.</li>
-      <li><b>Mapa de gama — MNQ:</b> cálculo próprio sobre a cadeia de opções da CBOE (atraso ~15 min), recalculado a cada 15 min no pregão americano e buscado pela página a cada minuto; registro de prova com critérios travados antes do pregão.</li>
+      <li><b>Mapa de gama — MNQ:</b> cálculo próprio sobre a cadeia de opções da CBOE (atraso ~15 min), recalculado a cada 15 min no pregão americano e buscado pela página a cada minuto; registro de prova com critérios travados antes do pregão. Cards Gamma (GEX) e Delta (DEX) leem o sinal publicado no mesmo arquivo (gex_sinal/dex_sinal); sem campo publicado, o card mostra “—”.</li>
       <li><b>Ajuste CME — MNQ:</b> settlement oficial publicado em ajuste_auto.txt e buscado pela página a cada minuto, com faixas de ±0,75% e ±1,50% calculadas sobre ele; ajuste novo vale das 20h de Brasília (reabertura da CME).</li>
       <li><b>Ranges B3 — WING27:</b> estudo próprio sobre 75 pregões de dados oficiais da B3, a partir do ajuste anterior.</li>
       <li><b>Juros futuros — DI:</b> leitura da manhã (11:06), ainda sem feed automático.</li>
@@ -389,6 +402,39 @@
     var el=document.getElementById(id);
     if(el && v && !isNaN(Number(v))) el.textContent=fmt(v);
   }
+
+  /* Cards Gamma/Delta: sinal publicado no gama_auto.txt (gex_sinal/dex_sinal,
+     valores opcionais gex_valor_usd_bi/dex_valor_usd_bi). Sem campo, mostra
+     "—" em vez de inventar sinal. */
+  function sinalDe(v){
+    if(!v) return 0;
+    v=String(v).trim().toLowerCase();
+    if(v==='positivo'||v==='pos'||v==='+'||v==='+1'||v==='1') return 1;
+    if(v==='negativo'||v==='neg'||v==='-'||v==='-1') return -1;
+    var n=Number(v.replace(',','.'));
+    return isNaN(n)?0:(n>0?1:(n<0?-1:0));
+  }
+  function setSinal(cardId, valId, detId, sinal, valor, detPos, detNeg){
+    var card=document.getElementById(cardId), val=document.getElementById(valId), det=document.getElementById(detId);
+    if(!card||!val||!det) return;
+    card.classList.remove('pos','neg');
+    if(sinal>0){ card.classList.add('pos'); val.textContent='Positivo'; }
+    else if(sinal<0){ card.classList.add('neg'); val.textContent='Negativo'; }
+    else { val.textContent='—'; det.textContent='sem leitura publicada'; return; }
+    var txt=(sinal>0?detPos:detNeg);
+    if(valor && !isNaN(Number(String(valor).replace(',','.')))){
+      var v=Number(String(valor).replace(',','.'));
+      txt=(v>0?'+':'')+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' US$ bi · '+txt;
+    }
+    det.textContent=txt;
+  }
+  function atualizarSinais(d){
+    var g=sinalDe(d.gex_sinal), x=sinalDe(d.dex_sinal);
+    setSinal('card-gamma','gamma-sinal','gamma-detalhe',g,d.gex_valor_usd_bi,
+      'dealer amortece movimento','dealer amplifica movimento');
+    setSinal('card-delta','delta-sinal','delta-detalhe',x,d.dex_valor_usd_bi,
+      'fluxo comprador do dealer','fluxo vendedor do dealer');
+  }
   function atualizarGama(){
     fetch('../gama_auto.txt?t='+Date.now(), {cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
@@ -403,6 +449,7 @@
         setGama('gama-flip', d.gamma_flip);
         setGama('gama-put', d.put_wall);
         setGama('leitura-call', d.call_wall);
+        atualizarSinais(d);
         var st=document.getElementById('gama-status');
         if(st && d.data) st.textContent='Níveis de '+d.data.split('-').reverse().join('/')+' ('+(d.fonte||'CBOE')+'), conferidos agora — a página busca nível novo a cada minuto.';
       })
