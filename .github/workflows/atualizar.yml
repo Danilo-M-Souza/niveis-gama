@@ -6,6 +6,8 @@ on:
     # E uma vez por hora no resto do tempo (cripto, noite e fim de semana)
     - cron: "33 * * * *"
   workflow_dispatch:
+  push:
+    branches: [atualizacao-automatica]  # só para teste
 permissions:
   contents: write
 concurrency:
