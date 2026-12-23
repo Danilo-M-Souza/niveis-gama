@@ -79,7 +79,7 @@
   .level.flip{border-left-color:var(--gold)} .level.flip .lval{color:var(--gold)}
   .level.flipdia{border-left-color:#eab308} .level.flipdia .lval{color:#eab308}
   .level.ajuste{border-left-color:var(--blue)} .level.ajuste .lval{color:var(--blue)}
-  .sinal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sinal-grid{display:grid;grid-template-columns:1fr;gap:10px}
   .tcard.sinal{border-left:3px solid var(--border)}
   .tcard.sinal.pos{border-left-color:var(--green)} .tcard.sinal.pos .val{color:var(--green)}
   .tcard.sinal.neg{border-left-color:var(--red)} .tcard.sinal.neg .val{color:var(--red)}
@@ -110,11 +110,11 @@
   .news a:hover{text-decoration:underline}
   /* calendário */
   .cal{width:100%;table-layout:fixed;border-collapse:collapse}
-  .cal th,.cal td{padding:7px 4px;vertical-align:top}
-  .cal th{font-size:10px}
-  .cal .c-hora{width:52px}
-  .cal .c-num{width:58px}
-  .cal .c-imp{width:34px}
+  .cal th,.cal td{padding:9px 8px;vertical-align:top;font-size:14px}
+  .cal th{font-size:11px}
+  .cal .c-hora{width:84px}
+  .cal .c-num{width:104px}
+  .cal .c-imp{width:56px}
   .cal td.hora{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
   .cal td.hora b{display:block;color:var(--text);font-weight:600}
   .cal .ev{text-align:left;line-height:1.35;overflow-wrap:break-word}
@@ -143,11 +143,13 @@
   footer{margin-top:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;font-size:11px;color:var(--muted);line-height:1.7}
   footer b{color:var(--text)}
   @media(max-width:1100px){
-    .grid{grid-template-columns:1fr 1fr}
+    .grid{grid-template-columns:300px 1fr}
+    .grid>.col:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start}
     .thermo{grid-template-columns:repeat(4,1fr)}
   }
   @media(max-width:680px){
     .grid{grid-template-columns:1fr}
+    .grid>.col:last-child{grid-template-columns:1fr}
     .thermo{grid-template-columns:repeat(2,1fr)}
   }
 </style>
@@ -213,26 +215,46 @@
 
   <div class="grid">
 
-    <!-- LATERAL ESQUERDA: NOTÍCIAS -->
+    <!-- LATERAL ESQUERDA ESTREITA: MAPA DE GAMA + GAMMA/DELTA EMPILHADOS + AJUSTE -->
     <div class="col">
       <section class="card">
-        <h2><span class="title">Notícias</span> <span class="badge delay" id="news-badge" title="Hora da última atualização">—</span></h2>
-        <div class="filter" data-filter-for="news-list">
-          <button type="button" data-min="3" class="active">Só alto impacto ●●●</button>
-          <button type="button" data-min="2">Médio+ ●●○</button>
-          <button type="button" data-min="1">Tudo</button>
-        </div>
-        <ul class="news" id="news-list">
-          <li data-impact="2"><span class="time">11:09</span><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span><span class="src">FinancialJuice</span><a href="#">Vice-primeiro-ministro russo: exportações de gás podem subir a 155 bcm em 2026</a></li>
-          <li data-impact="3"><span class="time">11:06</span><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span><span class="src">CNBC</span><a href="#">Yields dos Treasuries sobem no início da semana curta de Natal</a></li>
-          <li data-impact="2"><span class="time">11:00</span><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span><span class="src">FinancialJuice</span><a href="#">Fed Funds efetiva em 4,14% em 18/dez, igual a 17/dez</a></li>
-          <li data-impact="1"><span class="time">10:55</span><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span><span class="src">InfoMoney</span><a href="#">BCE recomenda dinheiro em espécie na zona do euro</a></li>
-          <li data-impact="1"><span class="time">10:50</span><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span><span class="src">FinancialJuice</span><a href="#">OpenAI estreia GPT-Ada via Voyager, mirando clientes de cibersegurança</a></li>
-        </ul>
-        <p class="empty" id="news-empty">Nenhuma notícia neste nível agora. Selecione “Médio+” ou “Tudo” para ver mais.</p>
-        <p class="note" id="news-note">Manchetes de exemplo enquanto o feed ao vivo carrega. Se o feed falhar, o exemplo fica rotulado assim.</p>
+        <h2><span class="title">Mapa de gama — MNQ</span></h2>
+        <div class="level call"><span class="lname">Call Wall</span><span class="lval" id="gama-call">28.162</span></div>
+        <div class="level flipdia"><span class="lname">Gamma Flip do dia (0DTE)</span><span class="lval" id="gama-flip-dia">27.732</span></div>
+        <div class="level flip"><span class="lname">Gamma Flip</span><span class="lval" id="gama-flip">27.347</span></div>
+        <div class="level put"><span class="lname">Put Wall</span><span class="lval" id="gama-put">27.287</span></div>
+        <p class="note">Níveis calculados da cadeia de opções (fonte CBOE, atraso ~15 min). <span id="gama-status">Atualiza sozinho a cada minuto a partir do arquivo publicado pela rotina.</span> Registro de prova com critérios travados antes do pregão.</p>
       </section>
 
+
+      <div class="sinal-grid">
+        <div class="tcard sinal pos" id="card-gamma">
+          <div class="name"><span>Gamma (GEX)</span></div>
+          <div class="val" id="gamma-sinal">Positivo</div>
+          <div class="chg flat" id="gamma-detalhe">dealer amortece movimento</div>
+        </div>
+        <div class="tcard sinal pos" id="card-delta">
+          <div class="name"><span>Delta (DEX)</span></div>
+          <div class="val" id="delta-sinal">Positivo</div>
+          <div class="chg flat" id="delta-detalhe">fluxo comprador do dealer</div>
+        </div>
+      </div>
+
+
+      <section class="card">
+        <h2><span class="title">Ajuste CME — MNQ</span></h2>
+        <div class="level"><span class="lname">+1,50%</span><span class="lval" id="ajuste-mais-150" style="color:var(--orange)">28.540</span></div>
+        <div class="level"><span class="lname">+0,75%</span><span class="lval" id="ajuste-mais-075" style="color:var(--lime)">28.329</span></div>
+        <div class="level ajuste"><span class="lname">Ajuste (settlement)</span><span class="lval" id="ajuste-val">28.118,25</span></div>
+        <div class="level"><span class="lname">-0,75%</span><span class="lval" id="ajuste-menos-075" style="color:var(--red)">27.907</span></div>
+        <div class="level"><span class="lname">-1,50%</span><span class="lval" id="ajuste-menos-150" style="color:var(--orange)">27.696</span></div>
+        <p class="note">Ajuste novo vale das 20h de Brasília (reabertura da CME). Institucional usa o ajuste como base, não a abertura. <span id="ajuste-status"></span></p>
+      </section>
+
+    </div>
+
+    <!-- CENTRO LARGO: CALENDÁRIO + RANGES + LEITURA -->
+    <div class="col">
       <section class="card">
         <h2><span class="title">Calendário econômico</span> <span class="badge delay" title="Última atualização manual do calendário">23/12</span></h2>
         <div class="filter" data-filter-for="cal-table">
@@ -255,41 +277,6 @@
         <p class="empty" id="cal-empty">Nenhum evento neste nível agora. Selecione “Médio+” ou “Tudo” para ver mais.</p>
         <p class="note">Horários de Brasília · Atual · Projeção · Anterior. Atualizado em 23/12 com os dados oficiais divulgados (BEA, Census, Labor, IBGE); ainda sem feed automático de calendário — “—” é dado que não se aplica ou não saiu.</p>
       </section>
-    </div>
-
-    <!-- CENTRO: DIFERENCIAL -->
-    <div class="col">
-      <section class="card">
-        <h2><span class="title">Mapa de gama — MNQ</span></h2>
-        <div class="level call"><span class="lname">Call Wall</span><span class="lval" id="gama-call">28.162</span></div>
-        <div class="level flipdia"><span class="lname">Gamma Flip do dia (0DTE)</span><span class="lval" id="gama-flip-dia">27.732</span></div>
-        <div class="level flip"><span class="lname">Gamma Flip</span><span class="lval" id="gama-flip">27.347</span></div>
-        <div class="level put"><span class="lname">Put Wall</span><span class="lval" id="gama-put">27.287</span></div>
-        <p class="note">Níveis calculados da cadeia de opções (fonte CBOE, atraso ~15 min). <span id="gama-status">Atualiza sozinho a cada minuto a partir do arquivo publicado pela rotina.</span> Registro de prova com critérios travados antes do pregão.</p>
-      </section>
-
-      <div class="sinal-grid">
-        <div class="tcard sinal pos" id="card-gamma">
-          <div class="name"><span>Gamma (GEX)</span></div>
-          <div class="val" id="gamma-sinal">Positivo</div>
-          <div class="chg flat" id="gamma-detalhe">dealer amortece movimento</div>
-        </div>
-        <div class="tcard sinal pos" id="card-delta">
-          <div class="name"><span>Delta (DEX)</span></div>
-          <div class="val" id="delta-sinal">Positivo</div>
-          <div class="chg flat" id="delta-detalhe">fluxo comprador do dealer</div>
-        </div>
-      </div>
-
-      <section class="card">
-        <h2><span class="title">Ajuste CME — MNQ</span></h2>
-        <div class="level"><span class="lname">+1,50%</span><span class="lval" id="ajuste-mais-150" style="color:var(--orange)">28.540</span></div>
-        <div class="level"><span class="lname">+0,75%</span><span class="lval" id="ajuste-mais-075" style="color:var(--lime)">28.329</span></div>
-        <div class="level ajuste"><span class="lname">Ajuste (settlement)</span><span class="lval" id="ajuste-val">28.118,25</span></div>
-        <div class="level"><span class="lname">-0,75%</span><span class="lval" id="ajuste-menos-075" style="color:var(--red)">27.907</span></div>
-        <div class="level"><span class="lname">-1,50%</span><span class="lval" id="ajuste-menos-150" style="color:var(--orange)">27.696</span></div>
-        <p class="note">Ajuste novo vale das 20h de Brasília (reabertura da CME). Institucional usa o ajuste como base, não a abertura. <span id="ajuste-status"></span></p>
-      </section>
 
       <section class="card">
         <h2><span class="title">Ranges B3 — WING27</span></h2>
@@ -310,10 +297,33 @@
         <div class="center">Ajuste B3 de sexta: <b>167.891</b></div>
         <p class="note">±0,50% é a primeira zona de decisão (~67-71% dos dias), ±0,75% a fronteira do dia normal, aceitação além de ±1,00% marca dia de tendência. Mediana da máxima +0,78%, da mínima -0,96%.</p>
       </section>
+
+      <section class="card">
+        <h2><span class="title">Leitura do dia</span></h2>
+        <p style="font-size:13px;line-height:1.6">MNQ acima do gamma flip, regime de amortecimento, call wall <span id="leitura-call">28.162</span> como teto e ajuste <span id="leitura-ajuste">28.118</span> como base institucional. Na B3, DIs em queda sustentam o índice; ranges do ajuste marcam as zonas de decisão. 10Y subindo é o contrapeso a vigiar.</p>
+      </section>
     </div>
 
-    <!-- LATERAL DIREITA: TÍTULOS + DIs -->
+    <!-- LATERAL DIREITA: NOTÍCIAS + TÍTULOS + DIs -->
     <div class="col">
+      <section class="card">
+        <h2><span class="title">Notícias</span> <span class="badge delay" id="news-badge" title="Hora da última atualização">—</span></h2>
+        <div class="filter" data-filter-for="news-list">
+          <button type="button" data-min="3" class="active">Só alto impacto ●●●</button>
+          <button type="button" data-min="2">Médio+ ●●○</button>
+          <button type="button" data-min="1">Tudo</button>
+        </div>
+        <ul class="news" id="news-list">
+          <li data-impact="2"><span class="time">11:09</span><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span><span class="src">FinancialJuice</span><a href="#">Vice-primeiro-ministro russo: exportações de gás podem subir a 155 bcm em 2026</a></li>
+          <li data-impact="3"><span class="time">11:06</span><span class="bulls" title="Impacto alto"><span class="on">●●●</span></span><span class="src">CNBC</span><a href="#">Yields dos Treasuries sobem no início da semana curta de Natal</a></li>
+          <li data-impact="2"><span class="time">11:00</span><span class="bulls" title="Impacto médio"><span class="on">●●</span><span class="off">●</span></span><span class="src">FinancialJuice</span><a href="#">Fed Funds efetiva em 4,14% em 18/dez, igual a 17/dez</a></li>
+          <li data-impact="1"><span class="time">10:55</span><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span><span class="src">InfoMoney</span><a href="#">BCE recomenda dinheiro em espécie na zona do euro</a></li>
+          <li data-impact="1"><span class="time">10:50</span><span class="bulls" title="Impacto baixo"><span class="on">●</span><span class="off">●●</span></span><span class="src">FinancialJuice</span><a href="#">OpenAI estreia GPT-Ada via Voyager, mirando clientes de cibersegurança</a></li>
+        </ul>
+        <p class="empty" id="news-empty">Nenhuma notícia neste nível agora. Selecione “Médio+” ou “Tudo” para ver mais.</p>
+        <p class="note" id="news-note">Manchetes de exemplo enquanto o feed ao vivo carrega. Se o feed falhar, o exemplo fica rotulado assim.</p>
+      </section>
+
       <section class="card">
         <h2><span class="title">Títulos — Treasuries</span> <span class="badge delay" id="tre-badge" title="Hora da última atualização">11:15</span></h2>
         <table>
@@ -325,6 +335,7 @@
         </table>
         <p class="note">O 10Y é o termômetro principal: precifica crédito, hipoteca e valuation. <span id="tre-note">Leitura das 11:15 BRT.</span></p>
       </section>
+
 
       <section class="card">
         <h2><span class="title">Juros futuros — DI</span> <span class="badge delay" title="Hora da última atualização">11:06</span></h2>
@@ -340,10 +351,6 @@
         <p class="note">Curva caindo hoje, ponta longa caindo mais — vento a favor pro índice. Selic em 13,75%.</p>
       </section>
 
-      <section class="card">
-        <h2><span class="title">Leitura do dia</span></h2>
-        <p style="font-size:13px;line-height:1.6">MNQ acima do gamma flip, regime de amortecimento, call wall <span id="leitura-call">28.162</span> como teto e ajuste <span id="leitura-ajuste">28.118</span> como base institucional. Na B3, DIs em queda sustentam o índice; ranges do ajuste marcam as zonas de decisão. 10Y subindo é o contrapeso a vigiar.</p>
-      </section>
     </div>
   </div>
 
@@ -354,7 +361,7 @@
       <li><b>USD/BRL:</b> AwesomeAPI, ~tempo real, atualizado a cada 2 min.</li>
       <li><b>Títulos (Treasuries 5Y/10Y/30Y):</b> índices CBOE via Yahoo, delay da fonte, mesma leitura dos termômetros; 2Y é leitura manual das 11:15 (sem símbolo gratuito confiável).</li>
       <li><b>Notícias:</b> RSS público ao vivo (FinancialJuice direto; InfoMoney/CNBC via rss2json), manchete + link para a fonte original, recarrega a cada 5 min; impacto ● classificado por palavras-chave. Se o feed falhar, as manchetes de exemplo ficam rotuladas no card.</li>
-      <li><b>Calendário econômico:</b> horários em BRT, ordem Atual · Projeção · Anterior; eventos e valores reais da semana, atualizados manualmente em 23/12/2026 (BEA/Census/Labor/IBGE) — ainda sem feed automático; “—” é dado que não se aplica ou não saiu.</li>
+      <li><b>Calendário econômico:</b> horários em BRT, ordem Atual · Projeção · Anterior; eventos e valores reais da semana, atualizados manualmente em 23/12/2026 (BEA/Census/Labor/IBGE) — ainda sem feed automático; “—” é dado que não se aplica ou não saiu. Não usamos o widget do Investing.com: a licença gratuita dele é só para uso pessoal/não-comercial e uso comercial exige consentimento escrito prévio.</li>
       <li><b>Mapa de gama — MNQ:</b> cálculo próprio sobre a cadeia de opções da CBOE (atraso ~15 min), recalculado a cada 15 min no pregão americano e buscado pela página a cada minuto; registro de prova com critérios travados antes do pregão. Cards Gamma (GEX) e Delta (DEX) leem o sinal publicado no mesmo arquivo (gex_sinal/dex_sinal); sem campo publicado, o card mostra “—”.</li>
       <li><b>Ajuste CME — MNQ:</b> settlement oficial publicado em ajuste_auto.txt e buscado pela página a cada minuto, com faixas de ±0,75% e ±1,50% calculadas sobre ele; ajuste novo vale das 20h de Brasília (reabertura da CME).</li>
       <li><b>Ranges B3 — WING27:</b> estudo próprio sobre 75 pregões de dados oficiais da B3, a partir do ajuste anterior.</li>
