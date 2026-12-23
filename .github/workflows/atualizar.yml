@@ -1,0 +1,37 @@
+name: Atualizar dados do site
+on:
+  schedule:
+    # Horário em UTC: a cada 10 min, seg a sex, das 8h às 20h de Brasília
+    - cron: "3-53/10 11-22 * * 1-5"
+    # E uma vez por hora no resto do tempo (cripto, noite e fim de semana)
+    - cron: "33 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet openpyxl==3.1.5
+      - name: Buscar dados
+        run: python coletor/coletar.py --fluxo
+      - name: Publicar o que mudou
+        run: |
+          git config user.name "suco-do-mercado-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cotacoes.json candles.json ajuste_auto.txt fluxo_cambial.json
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Dados $(TZ=America/Sao_Paulo date '+%d/%m %H:%M')"
+          for i in 1 2 3; do
+            git push --quiet && exit 0
+            git pull --quiet --rebase -X theirs
+          done
+          exit 1

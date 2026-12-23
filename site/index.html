@@ -222,29 +222,29 @@
   <!-- TERMÔMETROS -->
   <section class="thermo" data-zone="termometros" data-accept="tcard">
     <div class="tcard" data-drag-id="card-t-10y" data-drag-group="tcard">
-      <div class="name">US 10Y <span class="badge delay" id="t-10y-badge" title="Hora da última atualização">11:15</span></div>
+      <div class="name">US 10Y <span class="badge delay" id="t-10y-badge" title="Hora da última atualização">21/12 11:15</span></div>
       <div class="val" id="t-10y-val">5,021%</div>
       <div class="chg up" id="t-10y-chg">+0,90% no dia</div>
     </div>
     <div class="tcard" data-drag-id="card-t-dxy" data-drag-group="tcard">
-      <div class="name">DXY <span class="badge delay" id="t-dxy-badge" title="Hora da última atualização">11:15</span></div>
+      <div class="name">DXY <span class="badge delay" id="t-dxy-badge" title="Hora da última atualização">21/12 11:15</span></div>
       <div class="val" id="t-dxy-val">105,80</div>
       <div class="chg down" id="t-dxy-chg">-0,17% no dia</div>
     </div>
     <div class="tcard" data-drag-id="card-t-vix" data-drag-group="tcard">
-      <div class="name">VIX <span class="badge delay" id="t-vix-badge" title="Hora da última atualização">11:15</span></div>
+      <div class="name">VIX <span class="badge delay" id="t-vix-badge" title="Hora da última atualização">21/12 11:15</span></div>
       <div class="val" id="t-vix-val">19,20</div>
       <div class="chg down" id="t-vix-chg">-2,06% no dia</div>
     </div>
     <div class="tcard" data-drag-id="card-t-wti" data-drag-group="tcard">
-      <div class="name">WTI <span class="badge delay" id="t-wti-badge" title="Hora da última atualização">11:15</span></div>
+      <div class="name">WTI <span class="badge delay" id="t-wti-badge" title="Hora da última atualização">21/12 11:15</span></div>
       <div class="val" id="t-wti-val">81,87</div>
       <div class="chg up" id="t-wti-chg">+1,46% no dia</div>
     </div>
     <div class="tcard" data-drag-id="card-t-brl" data-drag-group="tcard">
-      <div class="name">USD/BRL <span class="badge delay" id="t-brl-badge" title="Hora da última atualização">11:15</span></div>
-      <div class="val" id="t-brl-val">5,6650</div>
-      <div class="chg down" id="t-brl-chg">-0,23% no dia</div>
+      <div class="name">USD/BRL <span class="badge delay" id="t-brl-badge" title="Hora da última atualização">—</span></div>
+      <div class="val" id="t-brl-val">—</div>
+      <div class="chg" id="t-brl-chg">aguardando leitura</div>
     </div>
     <div class="tcard" data-drag-id="card-t-btc" data-drag-group="tcard">
       <div class="name">Bitcoin <span class="badge delay" id="t-btc-badge" title="Hora da última atualização">—</span></div>
@@ -257,28 +257,28 @@
       <div class="chg" id="t-eth-chg">aguardando leitura</div>
     </div>
     <div class="tcard" data-drag-id="card-t-ibov" data-drag-group="tcard">
-      <div class="name">Ibov futuro <span class="badge delay" id="t-ibov-badge" title="Hora da última atualização">11:15</span></div>
-      <div class="val" id="t-ibov-val">168.990</div>
-      <div class="chg up" id="t-ibov-chg">+0,59% no dia</div>
+      <div class="name">Ibovespa à vista <span class="badge delay" id="t-ibov-badge" title="Hora da última atualização">—</span></div>
+      <div class="val" id="t-ibov-val">—</div>
+      <div class="chg" id="t-ibov-chg">aguardando leitura</div>
     </div>
   </section>
 
   <!-- JUROS: TREASURIES + DI LADO A LADO, ABAIXO DOS TERMÔMETROS -->
   <section class="juros" data-zone="juros" data-accept="card">
     <section class="card" data-drag-id="card-treasuries" data-drag-group="card">
-      <h2><span class="title">Títulos — Treasuries</span> <span class="badge delay" id="tre-badge" title="Hora da última atualização">11:15</span></h2>
+      <h2><span class="title">Títulos — Treasuries</span> <span class="badge delay" id="tre-badge" title="Hora da última atualização">21/12 11:15</span></h2>
       <table>
         <tr><th>Prazo</th><th>Yield</th><th>Var. dia</th></tr>
-        <tr><td>US 2Y</td><td>4,84%</td><td class="up">+0,58%</td></tr>
+        <tr><td>US 2Y</td><td><span id="tre-2y-val">—</span></td><td class="flat"><span id="tre-2y-chg">—</span></td></tr>
         <tr><td>US 5Y</td><td><span id="tre-5y-val">4,85%</span></td><td class="up"><span id="tre-5y-chg">+0,75%</span></td></tr>
         <tr class="hl"><td>US 10Y</td><td><span id="tre-10y-val">5,021%</span></td><td class="up"><span id="tre-10y-chg">+0,90%</span></td></tr>
         <tr><td>US 30Y</td><td><span id="tre-30y-val">5,40%</span></td><td class="up"><span id="tre-30y-chg">+0,58%</span></td></tr>
       </table>
-      <p class="note">O 10Y é o termômetro principal: precifica crédito, hipoteca e valuation. <span id="tre-note">Leitura das 11:15 BRT.</span></p>
+      <p class="note">O 10Y é o termômetro principal: precifica crédito, hipoteca e valuation. <span id="tre-note">Leitura de 21/12, 11:15 BRT.</span></p>
     </section>
 
     <section class="card" data-drag-id="card-di" data-drag-group="card">
-      <h2><span class="title">Juros futuros — DI</span> <span class="badge delay" title="Hora da última atualização">11:06</span></h2>
+      <h2><span class="title">Juros futuros — DI</span> <span class="badge delay" title="Leitura manual, sem feed automático">21/12 11:06</span></h2>
       <table>
         <tr><th>Vencimento</th><th>Taxa</th><th>vs sexta</th></tr>
         <tr><td>jan/28</td><td>13,55%</td><td class="down">-4 pb</td></tr>
@@ -288,7 +288,7 @@
         <tr><td>jan/35</td><td>13,88%</td><td class="flat">—</td></tr>
         <tr><td>jan/36</td><td>13,88%</td><td class="flat">—</td></tr>
       </table>
-      <p class="note">Curva caindo hoje, ponta longa caindo mais — vento a favor pro índice. Selic em 13,75%.</p>
+      <p class="note">Leitura manual de 21/12: a curva caía, com a ponta longa caindo mais. Selic em 13,75%.</p>
     </section>
   </section>
 
@@ -395,7 +395,7 @@
           <div class="range neg r1"><span class="pct">-0,50%</span><span class="pts" id="range-menos-050">167.052</span></div>
         </div>
         <div class="center"><span id="ranges-ajuste-rotulo">Ajuste B3 de sexta</span>: <b id="ranges-ajuste">167.891</b></div>
-        <p class="note">±0,50% é a primeira zona de decisão (~67-71% dos dias), ±0,75% a fronteira do dia normal, aceitação além de ±1,00% marca dia de tendência. Mediana da máxima +0,78%, da mínima -0,96%.</p>
+        <p class="note">±0,50% é a primeira zona de decisão (~67-71% dos dias), ±0,75% a fronteira do dia normal, aceitação além de ±1,00% marca dia de tendência. Mediana da máxima +0,78%, da mínima -0,96%. Estes níveis são do <b>WIN futuro</b>: compare com o WIN da sua plataforma, não com o Ibovespa à vista do topo.</p>
       </section>
 
     </div>
@@ -421,8 +421,9 @@
       </section>
 
       <section class="card" data-drag-id="card-leitura-dia" data-drag-group="card">
-        <h2><span class="title">Leitura do dia</span></h2>
-        <p style="font-size:13px;line-height:1.6">MNQ acima do gamma flip, regime de amortecimento, call wall <span id="leitura-call">28.162</span> como teto e ajuste <span id="leitura-ajuste">28.118</span> como base institucional. Na B3, DIs em queda sustentam o índice; ranges do ajuste marcam as zonas de decisão. 10Y subindo é o contrapeso a vigiar.</p>
+        <h2><span class="title">Leitura do dia</span> <span class="badge delay" id="leitura-badge" title="Hora do último candle do MNQ">—</span></h2>
+<p style="font-size:13px;line-height:1.6" id="leitura-texto">Montando a leitura…</p>
+        <p class="note" id="leitura-nota">Texto gerado sozinho a partir dos cards.</p>
       </section>
 
 
@@ -432,18 +433,18 @@
   <footer>
     <b>Fontes e delay</b> — o selo de cada card mostra só a hora da última atualização (BRT); o detalhe fica aqui, sem esconder nada:
     <ul style="margin:6px 0 6px 16px">
-      <li><b>Termômetros (10Y, DXY, VIX, WTI, BTC, ETH, Ibov):</b> Yahoo Finance, delay da fonte; leitura publicada em cotacoes.json e atualizada pela rotina a cada 15 min no pregão. Se a fonte bloquear, fica a última leitura com a hora no selo.</li>
-      <li><b>USD/BRL:</b> AwesomeAPI, ~tempo real, atualizado a cada 2 min.</li>
-      <li><b>Títulos (Treasuries 5Y/10Y/30Y):</b> índices CBOE via Yahoo, delay da fonte, mesma leitura dos termômetros; 2Y é leitura manual das 11:15 (sem símbolo gratuito confiável).</li>
+      <li><b>Termômetros (10Y, DXY, VIX, WTI, BTC, ETH, Ibovespa à vista):</b> Yahoo Finance, delay da fonte; leitura publicada em cotacoes.json pela rotina automática, a cada 10 min aproximadamente no pregão. A hora no selo é a do dado na fonte. Cripto: variação no dia em UTC. Se a fonte bloquear, fica a última leitura com a hora no selo. O Ibovespa é o índice à vista (^BVSP), não o contrato futuro.</li>
+      <li><b>USD/BRL:</b> mesma leitura dos termômetros (cotacoes.json, Yahoo BRL=X); se faltar ou passar de 40 min, AwesomeAPI e depois Yahoo direto. Sem variação publicada, o card avisa em vez de repetir a anterior.</li>
+      <li><b>Títulos (Treasuries 5Y/10Y/30Y):</b> índices CBOE via Yahoo, delay da fonte, mesma leitura dos termômetros; 2Y é a taxa oficial diária do Tesouro dos EUA.</li>
       <li><b>Notícias:</b> RSS público ao vivo (FinancialJuice direto; InfoMoney/CNBC via rss2json), manchete + link para a fonte original, recarrega a cada 5 min; impacto ● classificado por palavras-chave. Se o feed falhar, as manchetes de exemplo ficam rotuladas no card.</li>
       <li><b>Calendário econômico:</b> horários em BRT, ordem Atual · Projeção · Anterior; eventos e valores reais da semana, atualizados manualmente em 23/12/2026 (BEA/Census/Labor/IBGE) — ainda sem feed automático; “—” é dado que não se aplica ou não saiu. Não usamos o widget do Investing.com: a licença gratuita dele é só para uso pessoal/não-comercial e uso comercial exige consentimento escrito prévio.</li>
       <li><b>Mapa de gama — MNQ:</b> cálculo próprio sobre a cadeia de opções da CBOE (atraso ~15 min), recalculado a cada 15 min no pregão americano e buscado pela página a cada minuto; registro de prova com critérios travados antes do pregão. Cards Gamma (GEX) e Delta (DEX) leem o sinal publicado no mesmo arquivo (gex_sinal/dex_sinal); sem campo publicado, o card mostra “—”.</li>
-      <li><b>Ajuste CME — MNQ:</b> settlement oficial publicado em ajuste_auto.txt e buscado pela página a cada minuto, com faixas de ±0,75% e ±1,50% calculadas sobre ele; ajuste novo vale das 20h de Brasília (reabertura da CME).</li>
+      <li><b>Ajuste CME — MNQ:</b> fechamento anterior do MNQ (settlement), publicado em ajuste_auto.txt e buscado pela página a cada minuto, com faixas de ±0,75% e ±1,50% calculadas sobre ele; ajuste novo vale das 20h de Brasília (reabertura da CME).</li>
       <li><b>Ranges B3:</b> percentuais do estudo próprio sobre 75 pregões de dados oficiais da B3, aplicados ao ajuste oficial do pregão anterior (arquivo BVBG.086.01 PriceReport da B3, contrato WIN mais líquido do dia), publicado em ranges_b3.json pela rotina das 9h em dias úteis e buscado pela página a cada minuto; o selo do card mostra a data do ajuste.</li>
-      <li><b>Juros futuros — DI:</b> leitura da manhã (11:06), ainda sem feed automático.</li>
+      <li><b>Juros futuros — DI:</b> leitura manual de 21/12 (11:06), ainda sem feed automático.</li>
       <li><b>Gráfico — MNQ com gama:</b> candles de 5 min do futuro MNQ via Yahoo Finance (MNQ=F), delay ~10 min da fonte, publicados em candles.json pela rotina a cada 15 min no pregão e buscados pela página a cada minuto; biblioteca Lightweight Charts (TradingView, código aberto Apache-2.0). Linhas de gama (CBOE, atraso ~15 min) e ajuste CME plotadas na escala do futuro, atualizadas a cada minuto a partir de gama_auto.txt/ajuste_auto.txt.</li>
       <li><b>Fluxo cambial semanal:</b> Banco Central, Indicadores Econômicos Selecionados, tabela 13 (câmbio contratado); dados preliminares, sujeitos a revisão, publicados às quartas-feiras. A página lê fluxo_cambial.json e oferece o relatório em PDF.</li>
-      <li><b>Leitura do dia:</b> síntese própria a partir dos cards acima.</li>
+      <li><b>Leitura do dia:</b> texto montado sozinho, por regras fixas, com o último candle do MNQ, gama, ajuste CME e 10Y; atualiza a cada minuto e avisa quando os dados não são de agora.</li>
     </ul>
     Layout: arraste cada quadro pela alça ⠿ no cabeçalho para reorganizar; a preferência fica salva neste navegador e o botão “Restaurar layout” volta ao original.<br>Conteúdo educacional, não é recomendação de investimento.
   </footer>
@@ -544,7 +545,6 @@
         setGama('gama-flip-dia', d.gamma_flip_dia);
         setGama('gama-flip', d.gamma_flip);
         setGama('gama-put', d.put_wall);
-        setGama('leitura-call', d.call_wall);
         atualizarSinais(d);
         var st=document.getElementById('gama-status');
         if(st && d.data) st.textContent='Níveis de '+d.data.split('-').reverse().join('/')+' ('+(d.fonte||'CBOE')+'), conferidos agora — a página busca nível novo a cada minuto.';
@@ -574,7 +574,6 @@
         set('ajuste-mais-075', fmt(Math.round(a*1.0075)));
         set('ajuste-menos-075', fmt(Math.round(a*0.9925)));
         set('ajuste-menos-150', fmt(Math.round(a*0.985)));
-        set('leitura-ajuste', fmt(Math.round(a)));
         var st=document.getElementById('ajuste-status');
         if(st && d.data) st.textContent='Settlement de '+d.data.split('-').reverse().join('/')+' ('+(d.fonte||'CME')+'), conferido agora — a página busca ajuste novo a cada minuto.';
       })
@@ -613,8 +612,14 @@
   function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
   function bulls(n){var on='●'.repeat(n),off='●'.repeat(3-n);
     return '<span class="bulls" title="Impacto '+(n===3?'alto':n===2?'médio':'baixo')+'"><span class="on">'+on+'</span>'+(off?'<span class="off">'+off+'</span>':'')+'</span>';}
-  var ALTO=/fed\b|federal reserve|powell|infla|pce|cpi|payroll|emprego|juros|selic|copom|treasur|yield|guerra|war|tarifa|tariff|trump|recess|pib|gdp|banco central|central bank/i;
-  var MEDIO=/mercado|bolsa|ibovespa|dólar|dolar|petróleo|oil|banco|lucro|resultado|ações|acoes|stock|earnings|china|europa|brasil/i;
+  /* Palavras inteiras: "war" não casa com "Warriors", "ações" não casa com
+     "negociações". Termo com * aceita qualquer final (inflaç* = inflação). */
+  function filtroPalavras(lista){
+    return new RegExp('(^|[^\\p{L}\\p{N}])('+lista.split('|').map(function(p){
+      return p.slice(-1)==='*'?p.slice(0,-1)+'[\\p{L}\\p{N}]*':p;}).join('|')+')(?![\\p{L}\\p{N}])','iu');
+  }
+  var ALTO=filtroPalavras("fed|federal reserve|powell|inflaç*|inflacion*|inflation*|pce|cpi|ipca*|payroll*|emprego*|desemprego*|jobless|juros|selic|copom|treasur*|yield*|guerra*|war|wars|tarifa*|tariff*|trump|recessão|recession*|pib|gdp|banco central|bancos centrais|central bank*");
+  var MEDIO=filtroPalavras("mercado*|market*|bolsa*|ibovespa|dólar|dolar|dollar|petróleo|petroleo|oil|crude|banco*|lucro*|resultado*|ações|acoes|stock*|earnings|china|europa|brasil");
   function impacto(t){return ALTO.test(t)?3:(MEDIO.test(t)?2:1);}
   /* Cabeçalho: data de hoje (Brasília), nunca fixa no código. */
   (function(){
@@ -624,6 +629,7 @@
     el.textContent=hoje.charAt(0).toUpperCase()+hoje.slice(1)+' · Pregão B3 + CME';
   })();
 
+  function diaBRT(d){return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'});}
   function horaBRT(d){try{return d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});}catch(e){return '';}}
   function parseRSS(xml, fonte){
     var doc=new DOMParser().parseFromString(xml,'text/xml'), out=[];
@@ -676,6 +682,7 @@
     if(!v||val==null||isNaN(val))return;
     v.textContent=fmtBR(val,dec)+(sufixo||'');
     if(c&&chg!=null&&!isNaN(chg)){c.textContent=(chg>=0?'+':'')+fmtBR(chg,2)+'% no dia';c.className='chg '+(chg>0?'up':chg<0?'down':'flat');}
+    else if(c){c.textContent='variação indisponível';c.className='chg flat';}
     if(b&&badgeTxt){b.textContent=badgeTxt;b.className='badge live';}
   }
   function yahoo(sym){
@@ -686,11 +693,18 @@
     function tenta(i){
       if(i>=tentativas.length) return Promise.reject(new Error('yahoo'));
       return fetch(tentativas[i],{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-        .then(function(j){var m=j.chart.result[0].meta;return {preco:m.regularMarketPrice,chg:m.regularMarketChangePercent,ts:m.regularMarketTime};})
+        .then(function(j){var m=j.chart.result[0].meta;var ant=m.previousClose||m.chartPreviousClose,chg=m.regularMarketChangePercent;
+          if(chg==null&&ant) chg=(m.regularMarketPrice/ant-1)*100;
+          return {preco:m.regularMarketPrice,chg:chg,ts:m.regularMarketTime};})
         .catch(function(){return tenta(i+1);});
     }
     return tenta(0);
   }
+  function seloDe(q,padrao){
+    if(!q.ts) return padrao;
+    var d=new Date(q.ts*1000);return (diaBRT(d)===diaBRT(new Date())?'':diaBRT(d)+' ')+horaBRT(d);
+  }
+  function pintaSelo(id,q){var b=document.getElementById(id);if(b&&q.ts)b.className='badge '+(Date.now()-q.ts*1000<=45*60000?'live':'delay');}
   function aplicarCotacoes(j){
     /* cotacoes.json publicado junto do gama_auto.txt (Yahoo nao manda CORS,
        entao o navegador nao le a fonte direto; mesma origem resolve) */
@@ -699,7 +713,13 @@
     var diaHoje=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'});
     var selo=(diaLeitura===diaHoje?'':diaLeitura+' ')+horaBRT(quando);
     var mapa=[['t-10y',3,'%'],['t-dxy',2,''],['t-vix',2,''],['t-wti',2,''],['t-btc',0,''],['t-eth',0,''],['t-ibov',0,'']];
-    mapa.forEach(function(m){var q=j.quotes[m[0]];if(q)setQuote(m[0],q.preco,q.chg_pct,m[1],m[2],selo);});
+    mapa.forEach(function(m){var q=j.quotes[m[0]];if(q){setQuote(m[0],q.preco,q.chg_pct,m[1],m[2],seloDe(q,selo));pintaSelo(m[0]+'-badge',q);}});
+    var y2=j.quotes['tre-2y'];
+    if(y2&&y2.data){
+      document.getElementById('tre-2y-val').textContent=fmtBR(y2.preco,2)+'%';
+      var c2=document.getElementById('tre-2y-chg');c2.textContent=y2.chg_pct==null?'—':(y2.chg_pct>=0?'+':'')+fmtBR(y2.chg_pct,2)+'%';
+      c2.parentElement.className=y2.chg_pct>0?'up':y2.chg_pct<0?'down':'flat';
+    }
     ['tre-5y','tre-10y','tre-30y'].forEach(function(id){
       var q=j.quotes[id];if(!q)return;
       var v=document.getElementById(id+'-val'),c=document.getElementById(id+'-chg');
@@ -707,9 +727,10 @@
       if(c&&q.chg_pct!=null){c.textContent=(q.chg_pct>=0?'+':'')+fmtBR(q.chg_pct,2)+'%';c.parentElement.className=q.chg_pct>0?'up':q.chg_pct<0?'down':'flat';}
     });
     var b=document.getElementById('tre-badge');
-    if(b){b.textContent=selo;b.className='badge '+(idadeMin<=45?'live':'delay');}
+    var q10=j.quotes['tre-10y']||{};
+    if(b){b.textContent=seloDe(q10,selo);b.className='badge '+(idadeMin<=45?'live':'delay');pintaSelo('tre-badge',q10);}
     var nota=document.getElementById('tre-note');
-    if(nota)nota.textContent='5Y/10Y/30Y via Yahoo (indices CBOE, delay da fonte), leitura de '+selo+' BRT; 2Y segue leitura das 11:15.';
+    if(nota)nota.textContent='5Y/10Y/30Y via Yahoo (indices CBOE, delay da fonte), leitura de '+seloDe(j.quotes['tre-10y']||{},selo)+' BRT'+(y2&&y2.data?'; 2Y é a taxa oficial diária do Tesouro dos EUA, de '+y2.data.split('-').reverse().slice(0,2).join('/'):'')+'.';
     return true;
   }
   function carregarTermometros(){
@@ -728,23 +749,93 @@
             if(v)v.textContent=fmtBR(q.preco,3)+'%';
             if(c&&q.chg!=null){c.textContent=(q.chg>=0?'+':'')+fmtBR(q.chg,2)+'%';c.parentElement.className=q.chg>0?'up':q.chg<0?'down':'flat';}
             var b=document.getElementById('tre-badge');b.textContent=horaBRT(new Date());b.className='badge live';
-            document.getElementById('tre-note').textContent='5Y/10Y/30Y via Yahoo (indices CBOE, delay da fonte); 2Y segue leitura das 11:15.';
+            document.getElementById('tre-note').textContent='5Y/10Y/30Y via Yahoo (indices CBOE, delay da fonte).';
           }).catch(function(){});
         });
       });
-    /* USD/BRL: AwesomeAPI tem CORS aberto */
-    fetch('https://economia.awesomeapi.com.br/last/USD-BRL',{cache:'no-store'})
-      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-      .then(function(j){var d=j.USDBRL;setQuote('t-brl',parseFloat(d.bid),parseFloat(d.pctChange),4,'',horaBRT(new Date()));})
-      .catch(function(){return yahoo('BRL=X').then(function(q){setQuote('t-brl',q.preco,q.chg,4,'',horaBRT(new Date()));});})
-      .catch(function(){});
   }
+  /* USD/BRL: 1) cotacoes.json da rotina; 2) AwesomeAPI (tem cota por leitor);
+     3) Yahoo; 4) a leitura antiga da rotina, com a data no selo. */
+  function carregarDolar(){
+    var velha=null;
+    fetch('../cotacoes.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(j){
+        var q=j.quotes&&j.quotes['t-brl']; if(!q||!q.preco) throw new Error('sem t-brl');
+        var quando=new Date(j.gerado_em); velha={q:q,quando:quando};
+        if(Date.now()-quando.getTime()>40*60000) throw new Error('antiga');
+        setQuote('t-brl',q.preco,q.chg_pct,4,'',seloDe(q,horaBRT(quando)));pintaSelo('t-brl-badge',q);
+      })
+      .catch(function(){
+        return fetch('https://economia.awesomeapi.com.br/last/USD-BRL',{cache:'no-store'})
+          .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+          .then(function(j){var d=j.USDBRL;setQuote('t-brl',parseFloat(d.bid),parseFloat(d.pctChange),4,'',horaBRT(new Date()));});
+      })
+      .catch(function(){return yahoo('BRL=X').then(function(q){setQuote('t-brl',q.preco,q.chg,4,'',horaBRT(new Date()));});})
+      .catch(function(){
+        if(velha) setQuote('t-brl',velha.q.preco,velha.q.chg_pct,4,'',diaBRT(velha.quando)+' '+horaBRT(velha.quando));
+      });
+  }
+  carregarDolar(); setInterval(carregarDolar, 120000);
   carregarTermometros(); setInterval(carregarTermometros, 120000);
+
+  /* ===== Leitura do dia: regras fixas sobre os mesmos arquivos dos cards ===== */
+  function lerKV(t){var d={};t.split(/\r?\n/).forEach(function(l){var i=l.indexOf('=');if(i>0)d[l.slice(0,i).trim()]=l.slice(i+1).trim();});return d;}
+  function pctTxt(v){return (v>0?'+':v<0?'-':'')+fmtBR(Math.abs(v),2)+'%';}
+  function montarLeitura(preco,quando,agora,g,a,c){
+    /* devolve {texto,velho}; só fala do que foi lido */
+    var f=[],diaP=diaBRT(quando),velho=(agora-quando)>45*60000||diaP!==diaBRT(agora);
+    var flip=+g.gamma_flip,call=+g.call_wall,put=+g.put_wall,aj=+a.ajuste;
+    var d=function(n){return (preco/n-1)*100;};
+    var abre=velho?'No último dado ('+diaP+' às '+horaBRT(quando)+'), o MNQ estava em ':'MNQ em ';
+    if(flip>0){
+      var x=d(flip);
+      f.push(abre+fmt(Math.round(preco))+(Math.abs(x)<0.1?', colado no gamma flip ('+fmt(flip)+'): o regime pode virar.':
+        x>0?', acima do gamma flip ('+fmt(flip)+'): regime de amortecimento.':
+            ', abaixo do gamma flip ('+fmt(flip)+'): regime em que os movimentos tendem a se ampliar.'));
+    } else f.push(abre+fmt(Math.round(preco))+'.');
+    if(call>0&&put>0){
+      if(preco>call) f.push('O preço passou da Call Wall ('+fmt(call)+').');
+      else if(preco<put) f.push('O preço perdeu a Put Wall ('+fmt(put)+').');
+      else f.push('Call Wall em '+fmt(call)+' é a referência acima; Put Wall em '+fmt(put)+', abaixo.');
+    }
+    if(aj>0){
+      var y=d(aj),m=Math.abs(y),pos=fmtBR(m,2)+'% '+(y>0?'acima':'abaixo')+' do ajuste CME ('+fmt(Math.round(aj))+')';
+      f.push(m<0.05?'Negocia no ajuste CME ('+fmt(Math.round(aj))+').':
+        m>=1.5?'Está '+pos+', além da faixa de 1,50%.':
+        m>=0.75?'Está '+pos+', entre as faixas de 0,75% e 1,50%.':'Está '+pos+', dentro da faixa de 0,75%.');
+    }
+    var q=c&&c.quotes&&c.quotes['t-10y'];
+    if(q&&q.chg_pct!=null&&diaBRT(new Date(c.gerado_em))===diaP){
+      f.push(Math.abs(q.chg_pct)<0.1?'O 10Y está estável no dia.':q.chg_pct>0?'O 10Y sobe ('+pctTxt(q.chg_pct)+') e é o contrapeso a vigiar.':'O 10Y cai ('+pctTxt(q.chg_pct)+'), o que alivia a pressão sobre as ações.');
+    }
+    if(g.data&&g.data.split('-').reverse().slice(0,2).join('/')!==diaP) f.push('Atenção: os níveis de gama são de '+g.data.split('-').reverse().slice(0,2).join('/')+'.');
+    return {texto:f.join(' '),velho:velho};
+  }
+  function atualizarLeitura(){
+    function pega(u,tipo){return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r[tipo]();});}
+    Promise.all([pega('../candles.json','json'),
+      pega('../gama_auto.txt','text').then(lerKV).catch(function(){return {};}),
+      pega('../ajuste_auto.txt','text').then(lerKV).catch(function(){return {};}),
+      pega('../cotacoes.json','json').catch(function(){return null;})
+    ]).then(function(r){
+      var u=r[0].candles[r[0].candles.length-1],quando=new Date(u.time*1000);
+      var l=montarLeitura(u.close,quando,new Date(),r[1],r[2],r[3]);
+      document.getElementById('leitura-texto').textContent=l.texto;
+      document.getElementById('leitura-nota').textContent='Texto gerado sozinho a partir dos cards, com o MNQ de '+(l.velho?diaBRT(quando)+' às ':'')+horaBRT(quando)+' (delay ~10 min). Não é recomendação.';
+      var b=document.getElementById('leitura-badge');
+      b.textContent=(l.velho?diaBRT(quando)+' ':'')+horaBRT(quando);b.className='badge '+(l.velho?'delay':'live');
+    }).catch(function(){
+      var t=document.getElementById('leitura-texto');
+      if(t.textContent==='Montando a leitura…') t.textContent='Leitura indisponível agora: os dados do MNQ não carregaram.';
+    });
+  }
+  atualizarLeitura(); setInterval(atualizarLeitura, 60000);
 
   /* ===== Fluxo cambial semanal (BC) =====
      Lê ../fluxo_cambial.json (mesma pasta do gama_auto.txt). Se não carregar,
      fica a última edição gravada aqui. O botão só aparece se o PDF existir. */
-  var FX_PADRAO={"dados_ate": "2026-12-18", "divulgado_em": "2026-12-23", "proxima": "2026-12-30", "semana": {"rotulo": "14 a 18/12", "comercial": -0.615, "financeiro": -2.227, "total": -2.842}, "mes": {"rotulo": "Dezembro, até 18", "comercial": 1.727, "financeiro": -4.361, "total": -2.634}, "ano": {"rotulo": "2026, até 18/12", "comercial": 61.128, "financeiro": -38.691, "total": 22.437}, "semanas": [["19 a 23/10", 3.505], ["26 a 30/10", 9.497], ["3 a 6/11", -2.059], ["9 a 13/11", 1.294], ["16 a 19/11", -1.536], ["23 a 27/11", -1.445], ["30/11 a 4/12", 1.771], ["7 a 11/12", -1.514], ["14 a 18/12", -2.842]], "leitura": "Os dois canais ficaram negativos na semana. O ano segue com entrada líquida de dólares.", "edicoes": [{"data": "2026-12-18", "pdf": "relatorios/fluxo-cambial-2026-12-18.pdf"}]};
+  var FX_PADRAO={"dados_ate": "2026-12-18", "divulgado_em": "2026-12-23", "proxima": "2026-12-30", "semana": {"rotulo": "14 a 18/12", "comercial": -0.66, "financeiro": -2.182, "total": -2.842}, "mes": {"rotulo": "Dezembro, até 18", "comercial": 1.682, "financeiro": -4.316, "total": -2.634}, "ano": {"rotulo": "2026, até 18/12", "comercial": 61.082, "financeiro": -38.646, "total": 22.437}, "semanas": [["19 a 23/10", 3.556], ["26 a 30/10", 9.865], ["3 a 6/11", -2.056], ["9 a 13/11", 1.319], ["16 a 19/11", -1.561], ["23 a 27/11", -1.402], ["30/11 a 4/12", 1.772], ["7 a 11/12", -1.515], ["14 a 18/12", -2.842]], "leitura": "Os dois canais ficaram negativos na semana. O ano tem entrada líquida de dólares.", "edicoes": [{"data": "2026-12-18", "pdf": "relatorios/fluxo-cambial-2026-12-18.pdf"}]};
   function fxNum(v,d){v=Number(v);return (v>0?'+':v<0?'-':'')+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});}
   function fxData(iso,ano){var p=String(iso).split('-');return p[2]+'/'+p[1]+(ano?'/'+p[0]:'');}
   function fxEl(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}

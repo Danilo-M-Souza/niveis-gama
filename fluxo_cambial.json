@@ -4,61 +4,61 @@
   "proxima": "2026-12-30",
   "semana": {
     "rotulo": "14 a 18/12",
-    "comercial": -0.615,
-    "financeiro": -2.227,
+    "comercial": -0.66,
+    "financeiro": -2.182,
     "total": -2.842
   },
   "mes": {
     "rotulo": "Dezembro, até 18",
-    "comercial": 1.727,
-    "financeiro": -4.361,
+    "comercial": 1.682,
+    "financeiro": -4.316,
     "total": -2.634
   },
   "ano": {
     "rotulo": "2026, até 18/12",
-    "comercial": 61.128,
-    "financeiro": -38.691,
+    "comercial": 61.082,
+    "financeiro": -38.646,
     "total": 22.437
   },
   "semanas": [
     [
       "19 a 23/10",
-      3.505
+      3.556
     ],
     [
       "26 a 30/10",
-      9.497
+      9.865
     ],
     [
       "3 a 6/11",
-      -2.059
+      -2.056
     ],
     [
       "9 a 13/11",
-      1.294
+      1.319
     ],
     [
       "16 a 19/11",
-      -1.536
+      -1.561
     ],
     [
       "23 a 27/11",
-      -1.445
+      -1.402
     ],
     [
       "30/11 a 4/12",
-      1.771
+      1.772
     ],
     [
       "7 a 11/12",
-      -1.514
+      -1.515
     ],
     [
       "14 a 18/12",
       -2.842
     ]
   ],
-  "leitura": "Os dois canais ficaram negativos na semana. O ano segue com entrada líquida de dólares.",
+  "leitura": "Os dois canais ficaram negativos na semana. O ano tem entrada líquida de dólares.",
   "edicoes": [
     {
       "data": "2026-12-18",

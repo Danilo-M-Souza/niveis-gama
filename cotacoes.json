@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-23T17:16:22-03:00",
-  "fonte": "Yahoo Finance (indices CBOE p/ Treasuries/VIX), delay da fonte",
+  "gerado_em": "2026-12-23T17:22:26-03:00",
+  "fonte": "Yahoo Finance (delay da fonte); US 2Y: Tesouro dos EUA, taxa diária",
   "quotes": {
     "t-10y": {
       "preco": 5.028,
@@ -9,44 +9,44 @@
       "simbolo": "^TNX"
     },
     "t-dxy": {
-      "preco": 106.373,
-      "chg_pct": 0.249,
-      "ts": 1798056378,
+      "preco": 106.366,
+      "chg_pct": 0.242,
+      "ts": 1798056743,
       "simbolo": "DX-Y.NYB"
     },
     "t-vix": {
-      "preco": 15.86,
-      "chg_pct": -8.593,
-      "ts": 1798056076,
+      "preco": 15.88,
+      "chg_pct": -8.473,
+      "ts": 1798056436,
       "simbolo": "^VIX"
     },
     "t-wti": {
-      "preco": 81.42,
-      "chg_pct": -3.462,
-      "ts": 1798056378,
+      "preco": 81.41,
+      "chg_pct": -3.474,
+      "ts": 1798056734,
       "simbolo": "CL=F"
     },
     "t-ibov": {
-      "preco": 166441.69,
-      "chg_pct": 0.299,
-      "ts": 1798056061,
+      "preco": 166504.48,
+      "chg_pct": 0.337,
+      "ts": 1798056421,
       "simbolo": "^BVSP"
     },
     "t-btc": {
-      "preco": 47037.54,
-      "chg_pct": 0.076,
-      "ts": 1798056976,
+      "preco": 47112.38,
+      "chg_pct": -1.795,
+      "ts": 1798057343,
       "simbolo": "BTC-USD"
     },
     "t-eth": {
-      "preco": 1515.04,
-      "chg_pct": -0.5697,
-      "ts": 1798056977,
+      "preco": 1514.71,
+      "chg_pct": -1.947,
+      "ts": 1798057340,
       "simbolo": "ETH-USD"
     },
     "tre-5y": {
       "preco": 4.869,
-      "chg_pct": 0.3296986,
+      "chg_pct": 0.33,
       "ts": 1798055996,
       "simbolo": "^FVX"
     },
@@ -61,6 +61,18 @@
       "chg_pct": 0.296,
       "ts": 1798055996,
       "simbolo": "^TYX"
+    },
+    "t-brl": {
+      "preco": 5.6458,
+      "chg_pct": 0.062,
+      "ts": 1798057342,
+      "simbolo": "BRL=X"
+    },
+    "tre-2y": {
+      "preco": 4.85,
+      "chg_pct": -0.206,
+      "data": "2026-12-22",
+      "simbolo": "UST 2Y (diária)"
     }
   }
 }
