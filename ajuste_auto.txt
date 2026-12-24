@@ -1,5 +1,5 @@
-ajuste=28142.50
-ajuste_anterior=27814.50
+ajuste=28272.50
+ajuste_anterior=28142.50
 deslocamento=-285
-data=2026-12-23
+data=2026-12-24
 fonte=Fechamento anterior do MNQ no Yahoo (settlement CME)

@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-24T19:13:27-03:00",
+  "gerado_em": "2026-12-24T20:45:53-03:00",
   "fonte": "Yahoo Finance (delay da fonte); US 2Y: Tesouro dos EUA, taxa diária",
   "quotes": {
     "t-10y": {
@@ -11,7 +11,7 @@
     "t-dxy": {
       "preco": 106.064,
       "chg_pct": -0.283,
-      "ts": 1798149602,
+      "ts": 1798153474,
       "simbolo": "DX-Y.NYB"
     },
     "t-vix": {
@@ -22,7 +22,7 @@
     },
     "t-wti": {
       "preco": 80.93,
-      "chg_pct": -0.443,
+      "chg_pct": 0.0,
       "ts": 1798137899,
       "simbolo": "CL=F"
     },
@@ -33,15 +33,15 @@
       "simbolo": "^BVSP"
     },
     "t-btc": {
-      "preco": 48726.02,
-      "chg_pct": 3.671,
-      "ts": 1798150402,
+      "preco": 49283.64,
+      "chg_pct": 4.858,
+      "ts": 1798155950,
       "simbolo": "BTC-USD"
     },
     "t-eth": {
-      "preco": 1552.74,
-      "chg_pct": 1.879,
-      "ts": 1798150403,
+      "preco": 1561.95,
+      "chg_pct": 2.484,
+      "ts": 1798155936,
       "simbolo": "ETH-USD"
     },
     "tre-5y": {
@@ -65,7 +65,7 @@
     "t-brl": {
       "preco": 5.642,
       "chg_pct": -0.076,
-      "ts": 1798149924,
+      "ts": 1798153201,
       "simbolo": "BRL=X"
     },
     "tre-2y": {
