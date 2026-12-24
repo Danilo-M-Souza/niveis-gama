@@ -1,29 +1,29 @@
 {
-  "gerado_em": "2026-12-24T14:40:42-03:00",
+  "gerado_em": "2026-12-24T16:14:09-03:00",
   "fonte": "Yahoo Finance (delay da fonte); US 2Y: Tesouro dos EUA, taxa diária",
   "quotes": {
     "t-10y": {
-      "preco": 5.032,
-      "chg_pct": 0.08,
-      "ts": 1798133124,
+      "preco": 5.03,
+      "chg_pct": 0.04,
+      "ts": 1798138744,
       "simbolo": "^TNX"
     },
     "t-dxy": {
-      "preco": 106.058,
-      "chg_pct": -0.289,
-      "ts": 1798133439,
+      "preco": 106.064,
+      "chg_pct": -0.283,
+      "ts": 1798139045,
       "simbolo": "DX-Y.NYB"
     },
     "t-vix": {
-      "preco": 14.94,
-      "chg_pct": -4.719,
-      "ts": 1798133131,
+      "preco": 14.82,
+      "chg_pct": -5.485,
+      "ts": 1798136100,
       "simbolo": "^VIX"
     },
     "t-wti": {
-      "preco": 81.17,
-      "chg_pct": -0.148,
-      "ts": 1798133440,
+      "preco": 80.93,
+      "chg_pct": -0.443,
+      "ts": 1798137899,
       "simbolo": "CL=F"
     },
     "t-ibov": {
@@ -33,33 +33,33 @@
       "simbolo": "^BVSP"
     },
     "t-btc": {
-      "preco": 49810.69,
-      "chg_pct": 5.979,
-      "ts": 1798134037,
+      "preco": 48389.77,
+      "chg_pct": 2.956,
+      "ts": 1798139620,
       "simbolo": "BTC-USD"
     },
     "t-eth": {
-      "preco": 1582.61,
-      "chg_pct": 3.839,
-      "ts": 1798134040,
+      "preco": 1535.96,
+      "chg_pct": 0.778,
+      "ts": 1798139621,
       "simbolo": "ETH-USD"
     },
     "tre-5y": {
-      "preco": 4.87,
-      "chg_pct": 0.021,
-      "ts": 1798133134,
+      "preco": 4.862,
+      "chg_pct": -0.144,
+      "ts": 1798138744,
       "simbolo": "^FVX"
     },
     "tre-10y": {
-      "preco": 5.032,
-      "chg_pct": 0.08,
-      "ts": 1798133124,
+      "preco": 5.03,
+      "chg_pct": 0.04,
+      "ts": 1798138744,
       "simbolo": "^TNX"
     },
     "tre-30y": {
-      "preco": 5.434,
-      "chg_pct": 0.147,
-      "ts": 1798133134,
+      "preco": 5.433,
+      "chg_pct": 0.129,
+      "ts": 1798138744,
       "simbolo": "^TYX"
     },
     "t-brl": {
