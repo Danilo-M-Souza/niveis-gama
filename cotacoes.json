@@ -1,71 +1,71 @@
 {
-  "gerado_em": "2026-12-28T09:23:59-03:00",
+  "gerado_em": "2026-12-28T11:02:12-03:00",
   "fonte": "Yahoo Finance (delay da fonte); US 2Y: Tesouro dos EUA, taxa diária",
   "quotes": {
     "t-10y": {
-      "preco": 5.028,
-      "chg_pct": 0.0,
-      "ts": 1798142394,
+      "preco": 5.021,
+      "chg_pct": -0.139,
+      "ts": 1798465623,
       "simbolo": "^TNX"
     },
     "t-dxy": {
-      "preco": 106.455,
-      "chg_pct": 0.369,
-      "ts": 1798460036,
+      "preco": 106.421,
+      "chg_pct": 0.337,
+      "ts": 1798465928,
       "simbolo": "DX-Y.NYB"
     },
     "t-vix": {
-      "preco": 17.22,
-      "chg_pct": 16.194,
-      "ts": 1798459726,
+      "preco": 17.03,
+      "chg_pct": 14.912,
+      "ts": 1798465621,
       "simbolo": "^VIX"
     },
     "t-wti": {
-      "preco": 80.83,
-      "chg_pct": -0.124,
-      "ts": 1798460035,
+      "preco": 81.31,
+      "chg_pct": 0.47,
+      "ts": 1798465929,
       "simbolo": "CL=F"
     },
     "t-ibov": {
-      "preco": 166987.44,
-      "chg_pct": 0.628,
-      "ts": 1798060620,
+      "preco": 165673.98,
+      "chg_pct": -0.787,
+      "ts": 1798465621,
       "simbolo": "^BVSP"
     },
     "t-btc": {
-      "preco": 48133.48,
-      "chg_pct": -2.25,
-      "ts": 1798460631,
+      "preco": 48542.89,
+      "chg_pct": -1.418,
+      "ts": 1798466529,
       "simbolo": "BTC-USD"
     },
     "t-eth": {
-      "preco": 1530.63,
-      "chg_pct": -2.98,
-      "ts": 1798460634,
+      "preco": 1540.92,
+      "chg_pct": -2.328,
+      "ts": 1798466526,
       "simbolo": "ETH-USD"
     },
     "tre-5y": {
-      "preco": 4.862,
-      "chg_pct": -0.144,
-      "ts": 1798142394,
+      "preco": 4.853,
+      "chg_pct": -0.185,
+      "ts": 1798465623,
       "simbolo": "^FVX"
     },
     "tre-10y": {
-      "preco": 5.028,
-      "chg_pct": 0.0,
-      "ts": 1798142394,
+      "preco": 5.021,
+      "chg_pct": -0.139,
+      "ts": 1798465623,
       "simbolo": "^TNX"
     },
     "tre-30y": {
-      "preco": 5.432,
-      "chg_pct": 0.111,
-      "ts": 1798142394,
+      "preco": 5.434,
+      "chg_pct": 0.037,
+      "ts": 1798465623,
       "simbolo": "^TYX"
     },
     "t-brl": {
-      "preco": 5.6532,
-      "chg_pct": 0.17,
-      "ts": 1798460637,
+      "preco": 5.6671,
+      "chg_pct": 0.416,
+      "ts": 1798466531,
       "simbolo": "BRL=X"
     },
     "tre-2y": {
