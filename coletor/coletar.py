@@ -115,6 +115,23 @@ def candles_e_ajuste():
     ajuste()
 
 
+def deslocamento():
+    """Diferença MNQ - NDX do último pregão (mediana das barras de 5 min), com sinal negativo.
+    Encolhe até o vencimento do contrato; quem lê é o indicador do MT5, no US100."""
+    series = []
+    for s in ("MNQ=F", "^NDX"):
+        r = yahoo(s, "5d", "5m")
+        series.append({t: c for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if c})
+    m, n = series
+    comuns = sorted(set(m) & set(n))
+    ultimo = dt.datetime.fromtimestamp(comuns[-1], ZoneInfo("America/New_York")).date()
+    v = sorted(m[t] - n[t] for t in comuns
+               if dt.datetime.fromtimestamp(t, ZoneInfo("America/New_York")).date() == ultimo)
+    if len(v) < 20 or not -100 < v[len(v) // 2] < 900:
+        return None
+    return -round(v[len(v) // 2])
+
+
 def ajuste():
     """Fechamento oficial anterior do MNQ no Yahoo = settlement da CME. Mantém o
     formato chave=valor, porque o mesmo arquivo pode ser lido fora do site."""
@@ -127,6 +144,17 @@ def ajuste():
              if c is not None and abs(c - novo) < 0.13]
     arq = RAIZ / "ajuste_auto.txt"
     d = dict(l.split("=", 1) for l in arq.read_text(encoding="utf-8").splitlines() if "=" in l) if arq.exists() else {}
+    def salvar():
+        ordem = [k for k in ("ajuste", "ajuste_anterior", "deslocamento", "data", "fonte") if k in d]
+        arq.write_text("".join(f"{k}={d[k]}\n" for k in ordem), encoding="utf-8")
+
+    try:
+        novo_desl = deslocamento()
+    except Exception:
+        novo_desl = None          # sem a medida, fica o último valor
+    if novo_desl is not None and abs(novo_desl - float(d.get("deslocamento", 0))) >= 3:
+        d["deslocamento"] = str(novo_desl)
+        salvar()
     mesmo = abs(float(d.get("ajuste", 0)) - novo) < 0.01
     if mesmo and (not datas or datas[-1].isoformat() <= d.get("data", "")):
         return
@@ -145,8 +173,7 @@ def ajuste():
         d["ajuste_anterior"] = d["ajuste"]
     d.update({"ajuste": f"{novo:.2f}", "data": datas[-1].isoformat(),
               "fonte": "Fechamento anterior do MNQ no Yahoo (settlement CME)"})
-    ordem = [k for k in ("ajuste", "ajuste_anterior", "deslocamento", "data", "fonte") if k in d]
-    arq.write_text("".join(f"{k}={d[k]}\n" for k in ordem), encoding="utf-8")
+    salvar()
 
 
 def fluxo():
