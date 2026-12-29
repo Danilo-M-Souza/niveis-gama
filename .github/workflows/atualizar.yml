@@ -17,6 +17,9 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # o histórico diz quando o gama mudou pela última vez
+          filter: blob:none
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -27,7 +30,7 @@ jobs:
         run: |
           git config user.name "suco-do-mercado-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cotacoes.json candles.json ajuste_auto.txt fluxo_cambial.json
+          git add cotacoes.json candles.json ajuste_auto.txt fluxo_cambial.json calendario.json juros_br.json gama_meta.json
           git diff --cached --quiet && exit 0
           git commit --quiet -m "Dados $(TZ=America/Sao_Paulo date '+%d/%m %H:%M')"
           for i in 1 2 3; do

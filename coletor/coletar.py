@@ -3,11 +3,13 @@
 Uso: python coletor/coletar.py [--fluxo]
   sem opção: cotações, candles e ajuste (Yahoo) e US 2Y (Tesouro dos EUA)
   --fluxo:   também o fluxo cambial semanal (Banco Central, tabela 13)
+  sempre:    calendário econômico e juros do Brasil (no máximo uma leitura por hora)
+             e a hora em que o mapa de gama mudou pela última vez
 
 Regra: cada fonte falha sozinha. Se uma não responder, o valor anterior fica
 no arquivo com a hora antiga; nunca se grava valor velho com hora nova.
 """
-import csv, datetime as dt, io, json, pathlib, sys, time, urllib.parse, urllib.request
+import csv, datetime as dt, io, json, pathlib, re, subprocess, sys, time, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
@@ -227,9 +229,163 @@ def fluxo():
         "semanas": lista, "leitura": txt, "edicoes": ler("fluxo_cambial.json", {}).get("edicoes", [])})
 
 
+# ---------- calendário econômico ----------
+FF = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+IBGE = "https://servicodados.ibge.gov.br/api/v3/calendario/"
+PAISES = {"USD": "EUA", "EUR": "Zona do euro", "CNY": "China", "JPY": "Japão", "GBP": "Reino Unido"}
+# Segundo dia de cada reunião de 2027 (calendário do Banco Central); decisão a partir das 18h30
+COPOM = ["2027-01-27", "2027-03-17", "2027-04-28", "2027-06-16",
+         "2027-08-04", "2027-09-22", "2027-10-27", "2027-12-08"]
+IBGE_PRODUTOS = {   # nome do produto no IBGE: (nome no site, impacto)
+    "Índice Nacional de Preços ao Consumidor Amplo": ("IPCA", 3),
+    "Índice Nacional de Preços ao Consumidor Amplo 15": ("IPCA-15", 3),
+    "Sistema de Contas Nacionais Trimestrais": ("PIB do Brasil", 3),
+    "Divulgação mensal": ("Desemprego (PNAD Contínua)", 2),
+    "Pesquisa Mensal de Comércio": ("Vendas no varejo (PMC)", 2),
+    "Pesquisa Mensal de Serviços": ("Volume de serviços (PMS)", 2),
+    "PIM-PF Brasil": ("Produção industrial (PIM)", 2),
+}
+TRADUCAO = [   # trecho em inglês -> português; o primeiro que casar vale
+    ("FOMC Meeting Minutes", "Ata do Fomc"), ("FOMC Statement", "Comunicado do Fomc"),
+    ("FOMC Press Conference", "Coletiva do Fed"), ("FOMC Economic Projections", "Projeções do Fomc"),
+    ("Federal Funds Rate", "Decisão de juros do Fed"), ("FOMC Member", "Discurso de membro do Fomc"),
+    ("Fed Chair", "Discurso do presidente do Fed"), ("ECB President", "Discurso da presidência do BCE"), ("President Trump", "Discurso do presidente dos EUA"),
+    ("Non-Farm Employment Change", "Payroll"), ("ADP", "Emprego privado (ADP)"),
+    ("Unemployment Claims", "Pedidos de auxílio-desemprego"), ("Unemployment Rate", "Taxa de desemprego"),
+    ("Average Hourly Earnings", "Ganho médio por hora"), ("JOLTS", "Vagas abertas (JOLTS)"),
+    ("Core CPI", "CPI núcleo"), ("CPI", "CPI"), ("Core PPI", "PPI núcleo"), ("PPI", "PPI"),
+    ("Core PCE", "PCE núcleo"), ("Core Retail Sales", "Vendas no varejo, núcleo"), ("Retail Sales", "Vendas no varejo"),
+    ("ISM Manufacturing PMI", "ISM industrial"), ("ISM Services PMI", "ISM de serviços"),
+    ("Chicago PMI", "PMI de Chicago"), ("Crude Oil Inventories", "Estoques de petróleo"),
+    ("Natural Gas Storage", "Estoques de gás natural"), ("API Weekly", "Estoques de petróleo (API)"),
+    ("Core Durable Goods", "Bens duráveis, núcleo"), ("Durable Goods", "Bens duráveis"),
+    ("Goods Trade Balance", "Balança comercial de bens"), ("Wholesale Inventories", "Estoques no atacado"),
+    ("S&P/CS Composite-20 HPI", "Preço de imóveis (Case-Shiller)"), ("HPI", "Preço de imóveis (FHFA)"),
+    ("CB Consumer Confidence", "Confiança do consumidor (CB)"), ("UoM Consumer Sentiment", "Confiança do consumidor (Michigan)"),
+    ("UoM Inflation", "Expectativa de inflação (Michigan)"), ("Bank Holiday", "Feriado bancário"),
+]
+
+
+def traduzir(titulo):
+    for en, pt in TRADUCAO:
+        if en in titulo:
+            fim = re.search(r" ([mqy]/[mqy])$", titulo)
+            prefixo = "Prévia: " if titulo.startswith(("Prelim", "Flash", "Advance")) else ""
+            sufixo = {"m/m": " (mês)", "q/q": " (trimestre)", "y/y": " (12 meses)"}.get(fim.group(1), "") if fim else ""
+            return prefixo + pt + sufixo
+    return titulo
+
+
+def eventos_ff():
+    lista = json.loads(baixar(FF))
+    if not isinstance(lista, list) or not lista:
+        raise RuntimeError("calendário vazio")
+    saida = []
+    for e in lista:
+        pais, imp = e.get("country"), {"High": 3, "Medium": 2, "Low": 1, "Holiday": 1}.get(e.get("impact"), 1)
+        if pais not in PAISES or (pais != "USD" and imp < 3):
+            continue
+        quando, feriado = dt.datetime.fromisoformat(e["date"]), e.get("impact") == "Holiday"
+        saida.append({
+            "quando": quando.date().isoformat() if feriado else quando.astimezone(BRT).isoformat(),
+            "evento": traduzir(e["title"]), "original": e["title"], "pais": PAISES[pais], "impacto": imp,
+            "projecao": e.get("forecast") or "", "anterior": e.get("previous") or ""})
+    return saida
+
+
+def eventos_ibge():
+    hoje = agora().date()
+    fim = hoje + dt.timedelta(21)
+    itens = json.loads(baixar(f"{IBGE}?qtd=200&de={hoje:%m-%d-%Y}&ate={fim:%m-%d-%Y}"))["items"]
+    saida = {}
+    for i in itens:
+        nome = IBGE_PRODUTOS.get(str(i.get("nome_produto", "")).split("#")[0].strip())
+        if not nome:
+            continue
+        # A API do IBGE informa a hora em UTC (12h = 9h de Brasília)
+        q = dt.datetime.strptime(i["data_divulgacao"], "%d/%m/%Y %H:%M:%S").replace(tzinfo=dt.timezone.utc)
+        mes = i.get("mes_referencia_inicio") or 0
+        saida[(nome[0], q)] = {
+            "quando": q.astimezone(BRT).isoformat(), "evento": nome[0] + (f" ({mes:02d}/{i['ano_referencia_inicio']})" if mes else ""),
+            "original": i.get("titulo", ""), "pais": "Brasil", "impacto": nome[1], "projecao": "", "anterior": ""}
+    return list(saida.values())
+
+
+def recente(lido_em, minutos=50):
+    try:
+        return agora() - dt.datetime.fromisoformat(lido_em) < dt.timedelta(minutes=minutos)
+    except (TypeError, ValueError):
+        return False
+
+
+def calendario():
+    doc, erros, mudou = ler("calendario.json", {"fontes": {}}), [], False
+    for nome, f in (("eua", eventos_ff), ("ibge", eventos_ibge)):
+        if recente(doc["fontes"].get(nome, {}).get("lido_em")):
+            continue
+        try:
+            doc["fontes"][nome] = {"lido_em": agora().isoformat(), "eventos": f()}
+            mudou = True
+        except Exception as e:
+            erros.append(f"{nome}: {e}")     # fica a leitura anterior, com a hora dela
+    if mudou:
+        hoje = agora().date().isoformat()
+        doc["copom"] = [{"quando": f"{d}T18:30:00-03:00", "evento": "Decisão do Copom (Selic)", "original": "",
+                         "pais": "Brasil", "impacto": 3, "projecao": "", "anterior": ""} for d in COPOM if d >= hoje][:2]
+        gravar("calendario.json", doc)
+    if erros:
+        raise RuntimeError("; ".join(erros))
+
+
+# ---------- juros do Brasil (dados abertos do Tesouro e do Banco Central) ----------
+TD = ("https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/"
+      "resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv")
+SELIC = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json"
+
+
+def juros_br():
+    if recente(ler("juros_br.json", {}).get("lido_em")):
+        return
+    bases = {}
+    for l in csv.DictReader(io.StringIO(baixar(TD).decode("latin-1")), delimiter=";"):
+        if l["Tipo Titulo"] != "Tesouro Prefixado":
+            continue
+        base = dt.datetime.strptime(l["Data Base"], "%d/%m/%Y").date()
+        if (agora().date() - base).days <= 20:
+            venc = dt.datetime.strptime(l["Data Vencimento"], "%d/%m/%Y").date()
+            bases.setdefault(base, {})[venc] = float(l["Taxa Compra Manha"].replace(",", "."))
+    if len(bases) < 2:
+        raise RuntimeError("Tesouro sem duas datas recentes")
+    antes, ult = sorted(bases)[-2:]
+    taxas = [{"vencimento": v.isoformat(), "taxa": t,
+              "var_pb": round((t - bases[antes][v]) * 100, 1) if v in bases[antes] else None}
+             for v, t in sorted(bases[ult].items()) if (v - ult).days > 60]
+    hoje = agora().date()
+    url = f"{SELIC}&dataInicial={hoje - dt.timedelta(20):%d/%m/%Y}&dataFinal={hoje:%d/%m/%Y}"
+    try:
+        metas = [(dt.datetime.strptime(x["data"], "%d/%m/%Y").date(), float(x["valor"])) for x in json.loads(baixar(url))]
+        selic = max(m for m in metas if m[0] <= hoje)[1]
+    except Exception as e:              # o BC oscila; a Selic antiga não derruba as taxas
+        print(f"::warning::Selic: {e}")
+        selic = ler("juros_br.json", {}).get("selic")
+    gravar("juros_br.json", {
+        "lido_em": agora().isoformat(), "data_base": ult.isoformat(), "comparado_com": antes.isoformat(),
+        "fonte": "Tesouro Direto, taxas de compra da manhã (dados abertos, ODbL); Selic: Banco Central, SGS 432",
+        "selic": selic, "taxas": taxas})
+
+
+def gama_meta():
+    """Hora da última mudança do gama_auto.txt (só leitura: quem escreve o arquivo é outra rotina)."""
+    h = subprocess.run(["git", "log", "-1", "--format=%cI", "--", "gama_auto.txt"],
+                       cwd=RAIZ, capture_output=True, text=True, check=True).stdout.strip()
+    if h and h != ler("gama_meta.json", {}).get("publicado_em"):
+        gravar("gama_meta.json", {"publicado_em": h})
+
+
 def main():
     falhas = cotacoes()
-    for nome, f in [("candles/ajuste", candles_e_ajuste)] + ([("fluxo", fluxo)] if "--fluxo" in sys.argv else []):
+    for nome, f in [("candles/ajuste", candles_e_ajuste), ("calendário", calendario),
+                    ("juros BR", juros_br), ("hora do gama", gama_meta)] + ([("fluxo", fluxo)] if "--fluxo" in sys.argv else []):
         try:
             f()
         except Exception as e:

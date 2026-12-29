@@ -1,0 +1,187 @@
+{
+  "fontes": {
+    "eua": {
+      "lido_em": "2026-12-29T19:54:31-03:00",
+      "eventos": [
+        {
+          "quando": "2026-12-28T10:30:00-03:00",
+          "evento": "Balança comercial de bens",
+          "original": "Goods Trade Balance",
+          "pais": "EUA",
+          "impacto": 1,
+          "projecao": "-145.7B",
+          "anterior": "-149.5B"
+        },
+        {
+          "quando": "2026-12-28T10:30:00-03:00",
+          "evento": "Prévia: Estoques no atacado (mês)",
+          "original": "Prelim Wholesale Inventories m/m",
+          "pais": "EUA",
+          "impacto": 1,
+          "projecao": "0.5%",
+          "anterior": "0.9%"
+        },
+        {
+          "quando": "2026-12-28T11:30:00-03:00",
+          "evento": "Discurso do presidente dos EUA",
+          "original": "President Trump Speaks",
+          "pais": "EUA",
+          "impacto": 2,
+          "projecao": "",
+          "anterior": ""
+        },
+        {
+          "quando": "2026-12-29T11:00:00-03:00",
+          "evento": "Preço de imóveis (FHFA) (mês)",
+          "original": "HPI m/m",
+          "pais": "EUA",
+          "impacto": 1,
+          "projecao": "0.1%",
+          "anterior": "0.0%"
+        },
+        {
+          "quando": "2026-12-29T11:00:00-03:00",
+          "evento": "Preço de imóveis (Case-Shiller) (12 meses)",
+          "original": "S&P/CS Composite-20 HPI y/y",
+          "pais": "EUA",
+          "impacto": 1,
+          "projecao": "2.4%",
+          "anterior": "2.6%"
+        },
+        {
+          "quando": "2026-12-29T18:30:00-03:00",
+          "evento": "Estoques de petróleo (API)",
+          "original": "API Weekly Statistical Bulletin",
+          "pais": "EUA",
+          "impacto": 1,
+          "projecao": "",
+          "anterior": ""
+        },
+        {
+          "quando": "2026-12-30T11:45:00-03:00",
+          "evento": "PMI de Chicago",
+          "original": "Chicago PMI",
+          "pais": "EUA",
+          "impacto": 1,
+          "projecao": "56.2",
+          "anterior": "57.4"
+        },
+        {
+          "quando": "2026-12-30T12:30:00-03:00",
+          "evento": "Estoques de petróleo",
+          "original": "Crude Oil Inventories",
+          "pais": "EUA",
+          "impacto": 1,
+          "projecao": "0.5M",
+          "anterior": "0.8M"
+        },
+        {
+          "quando": "2026-12-30T16:00:00-03:00",
+          "evento": "Ata do Fomc",
+          "original": "FOMC Meeting Minutes",
+          "pais": "EUA",
+          "impacto": 3,
+          "projecao": "",
+          "anterior": ""
+        },
+        {
+          "quando": "2026-12-31T10:30:00-03:00",
+          "evento": "Pedidos de auxílio-desemprego",
+          "original": "Unemployment Claims",
+          "pais": "EUA",
+          "impacto": 1,
+          "projecao": "188K",
+          "anterior": "181K"
+        },
+        {
+          "quando": "2026-12-31T12:30:00-03:00",
+          "evento": "Estoques de gás natural",
+          "original": "Natural Gas Storage",
+          "pais": "EUA",
+          "impacto": 1,
+          "projecao": "-92B",
+          "anterior": "-101B"
+        },
+        {
+          "quando": "2027-01-01",
+          "evento": "Feriado bancário",
+          "original": "Bank Holiday",
+          "pais": "EUA",
+          "impacto": 1,
+          "projecao": "",
+          "anterior": ""
+        }
+      ]
+    },
+    "ibge": {
+      "lido_em": "2026-12-29T19:54:31-03:00",
+      "eventos": [
+        {
+          "quando": "2027-01-15T09:00:00-03:00",
+          "evento": "Vendas no varejo (PMC) (11/2026)",
+          "original": "Pesquisa Mensal de Comércio",
+          "pais": "Brasil",
+          "impacto": 2,
+          "projecao": "",
+          "anterior": ""
+        },
+        {
+          "quando": "2027-01-13T09:00:00-03:00",
+          "evento": "Volume de serviços (PMS) (11/2026)",
+          "original": "Pesquisa Mensal de Serviços",
+          "pais": "Brasil",
+          "impacto": 2,
+          "projecao": "",
+          "anterior": ""
+        },
+        {
+          "quando": "2027-01-12T09:00:00-03:00",
+          "evento": "IPCA (12/2026)",
+          "original": "Índice Nacional de Preços ao Consumidor Amplo",
+          "pais": "Brasil",
+          "impacto": 3,
+          "projecao": "",
+          "anterior": ""
+        },
+        {
+          "quando": "2027-01-07T09:00:00-03:00",
+          "evento": "Produção industrial (PIM) (11/2026)",
+          "original": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+          "pais": "Brasil",
+          "impacto": 2,
+          "projecao": "",
+          "anterior": ""
+        },
+        {
+          "quando": "2026-12-29T09:00:00-03:00",
+          "evento": "Desemprego (PNAD Contínua) (11/2026)",
+          "original": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+          "pais": "Brasil",
+          "impacto": 2,
+          "projecao": "",
+          "anterior": ""
+        }
+      ]
+    }
+  },
+  "copom": [
+    {
+      "quando": "2027-01-27T18:30:00-03:00",
+      "evento": "Decisão do Copom (Selic)",
+      "original": "",
+      "pais": "Brasil",
+      "impacto": 3,
+      "projecao": "",
+      "anterior": ""
+    },
+    {
+      "quando": "2027-03-17T18:30:00-03:00",
+      "evento": "Decisão do Copom (Selic)",
+      "original": "",
+      "pais": "Brasil",
+      "impacto": 3,
+      "projecao": "",
+      "anterior": ""
+    }
+  ]
+}
