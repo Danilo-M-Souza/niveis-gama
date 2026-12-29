@@ -62,7 +62,7 @@
   .badge.velho{color:var(--red);border-color:var(--red);font-weight:700}
   .badge.fechado{color:var(--muted)}
   /* dado velho: o conteúdo apaga, o título e o selo continuam legíveis */
-  .dado-velho>*:not(h2):not(.name):not(.note):not(.filter):not(.aj):not(.fx-acoes){opacity:.38;filter:grayscale(1)}
+  .dado-velho>*:not(h2):not(.name):not(.note):not(.filter):not(.fx-acoes){opacity:.38;filter:grayscale(1)}
   .saude{font-size:12px;color:var(--green)} .saude.ruim{color:var(--red);font-weight:700}
   .cal tr.passou td{opacity:.45}
   .cal tr.proximo td{background:var(--panel2)}
@@ -96,13 +96,6 @@
   .tcard.sinal.pos{border-left-color:var(--green)} .tcard.sinal.pos .val{color:var(--green)}
   .tcard.sinal.neg{border-left-color:var(--red)} .tcard.sinal.neg .val{color:var(--red)}
   .note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
-  /* ranges B3 */
-  .ranges{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .range{display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px;background:var(--panel2);font-variant-numeric:tabular-nums}
-  .range .pct{font-size:12px;color:var(--muted)}
-  .range .pts{font-weight:700}
-  .range.r1 .pts{color:var(--lime)} .range.r2 .pts{color:var(--orange)}
-  .range.neg.r1 .pts{color:var(--red)} .range.neg.r2 .pts{color:var(--orange)}
   .center{text-align:center;padding:8px;font-size:13px;color:var(--muted)}
   .center b{color:var(--blue);font-size:16px}
   /* tabelas */
@@ -181,17 +174,6 @@
   .drag-ghost{position:fixed;z-index:999;pointer-events:none;opacity:.92;box-shadow:0 12px 32px rgba(0,0,0,.45);margin:0}
   .sinal-grid:empty{display:none}
 
-  /* ranges do WIN: ajuste digitado pelo leitor */
-  .aj{margin-bottom:12px}
-  .aj label{display:block;font-size:13px;margin-bottom:6px}
-  .aj-linha{display:flex;flex-wrap:wrap;gap:8px}
-  .aj input{flex:1 1 130px;min-width:0;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--muted);background:var(--panel2);color:var(--text);font:700 17px inherit;font-family:inherit;font-variant-numeric:tabular-nums}
-  .aj button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #f5b301;background:#f5b301;color:#111;font:700 14px inherit;font-family:inherit;cursor:pointer}
-  .aj button.sec{background:transparent;border-color:var(--border);color:var(--text)}
-  .aj button[hidden]{display:none}
-  .aj input:focus-visible,.aj button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-  .aj-aviso{font-size:12px;line-height:1.5;color:var(--muted);margin-top:6px}
-  .aj-aviso.erro{color:var(--red)} .aj-aviso.velho{color:var(--gold)}
   /* fluxo cambial semanal (BC) */
   .fx-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
   .fx-num{background:var(--panel2);border-radius:8px;padding:10px 12px;min-width:0}
@@ -387,33 +369,6 @@
         <p class="note">Comercial é o dólar das mercadorias; financeiro, o dos investimentos, lucros e dívidas. Sai na quarta com dados até a sexta anterior: é contexto, não gatilho. <span id="fx-proxima"></span></p>
       </section>
 
-      <section class="card" data-drag-id="card-ranges-b3" data-drag-group="card">
-        <h2><span class="title">Ranges do WIN</span> <span class="badge delay" id="aj-badge">sem ajuste</span></h2>
-        <form class="aj" id="aj-form" novalidate>
-          <label for="aj-campo">Ajuste do WIN no pregão anterior</label>
-          <div class="aj-linha">
-            <input id="aj-campo" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 150.000" aria-describedby="aj-aviso">
-            <button type="submit">Calcular</button>
-            <button type="button" class="sec" id="aj-limpar" hidden>Limpar</button>
-          </div>
-          <p class="aj-aviso" id="aj-aviso" role="status">Digite o ajuste que aparece na sua plataforma. Ele fica salvo só neste navegador.</p>
-        </form>
-        <div class="ranges">
-          <div class="range r2"><span class="pct">+1,50%</span><span class="pts" id="range-mais-150">—</span></div>
-          <div class="range neg r2"><span class="pct">-1,50%</span><span class="pts" id="range-menos-150">—</span></div>
-          <div class="range r2"><span class="pct">+1,25%</span><span class="pts" id="range-mais-125">—</span></div>
-          <div class="range neg r2"><span class="pct">-1,25%</span><span class="pts" id="range-menos-125">—</span></div>
-          <div class="range r2"><span class="pct">+1,00%</span><span class="pts" id="range-mais-100">—</span></div>
-          <div class="range neg r2"><span class="pct">-1,00%</span><span class="pts" id="range-menos-100">—</span></div>
-          <div class="range r1"><span class="pct">+0,75%</span><span class="pts" id="range-mais-075">—</span></div>
-          <div class="range neg r1"><span class="pct">-0,75%</span><span class="pts" id="range-menos-075">—</span></div>
-          <div class="range r1"><span class="pct">+0,625%</span><span class="pts" id="range-mais-0625">—</span></div>
-          <div class="range neg r1"><span class="pct">-0,625%</span><span class="pts" id="range-menos-0625">—</span></div>
-          <div class="range r1"><span class="pct">+0,50%</span><span class="pts" id="range-mais-050">—</span></div>
-          <div class="range neg r1"><span class="pct">-0,50%</span><span class="pts" id="range-menos-050">—</span></div>
-        </div>
-        <p class="note">±0,50% é a primeira zona de decisão (~67-71% dos dias), ±0,75% a fronteira do dia normal, aceitação além de ±1,00% marca dia de tendência. Mediana da máxima +0,78%, da mínima -0,96%. Estes níveis são do <b>WIN futuro</b>: compare com o WIN da sua plataforma, não com o Ibovespa à vista do topo.</p>
-      </section>
 
     </div>
 
@@ -451,7 +406,6 @@
       <li><b>Calendário econômico:</b> automático, relido de hora em hora. EUA: Forex Factory (semana corrente; de outros países, só alto impacto). Brasil: calendário oficial do IBGE e datas do Copom 2027 (Banco Central). Mostra projeção e anterior, sem o resultado divulgado.</li>
       <li><b>Mapa de gama — MNQ:</b> cálculo próprio sobre a cadeia de opções da CBOE (atraso ~15 min), recalculado a cada 15 min no pregão americano e buscado pela página a cada minuto; registro de prova com critérios travados antes do pregão. Cards Gamma (GEX) e Delta (DEX) leem o sinal publicado no mesmo arquivo (gex_sinal/dex_sinal); sem campo publicado, o card mostra “—”.</li>
       <li><b>Ajuste CME — MNQ:</b> fechamento anterior do MNQ (settlement), publicado em ajuste_auto.txt e buscado pela página a cada minuto, com faixas de ±0,75% e ±1,50% calculadas sobre ele; ajuste novo vale das 20h de Brasília (reabertura da CME).</li>
-      <li><b>Ranges do WIN:</b> percentuais do estudo próprio sobre 75 pregões, aplicados ao ajuste que você digita. O número fica salvo só no seu navegador; o site não publica o ajuste.</li>
       <li><b>Juros Brasil:</b> Tesouro Prefixado, taxas de compra da manhã, dados abertos do Tesouro Nacional (ODbL), um dado por dia útil; Selic: Banco Central. O DI futuro é dado da B3 e não é publicado aqui.</li>
       <li><b>Idade do dado:</b> o selo de cada quadro mostra quando o dado nasceu na fonte. Passou do limite com o mercado aberto, o quadro apaga e o selo fica vermelho.</li>
       <li><b>Gráfico — MNQ com gama:</b> candles de 5 min do futuro MNQ via Yahoo Finance (MNQ=F), delay ~10 min da fonte, publicados em candles.json pela rotina a cada 15 min no pregão e buscados pela página a cada minuto; biblioteca Lightweight Charts (TradingView, código aberto Apache-2.0). Linhas de gama (CBOE, atraso ~15 min) e ajuste CME plotadas na escala do futuro, atualizadas a cada minuto a partir de gama_auto.txt/ajuste_auto.txt.</li>
@@ -554,7 +508,6 @@
     function pintar(){
       var agora=Date.now(),ruins=[];
       document.querySelectorAll('.badge[id$="-badge"]').forEach(function(b){
-        if(b.id==='aj-badge'&&!reg[b.id]) return;
         var a=avaliar(reg[b.id],agora),q=b.closest('.tcard,.card');
         if(!a){ if(agora-inicio<20000) return; a={velho:true,texto:'sem dado',classe:'velho'}; }
         b.textContent=a.texto;b.className='badge '+a.classe;
@@ -573,7 +526,6 @@
     return {
       marcar:function(id,ts,op){if(!ts||isNaN(ts)) return;reg[id]=Object.assign({ts:ts},op);pintar();},
       fixar:function(id,velho,texto){reg[id]={velho:velho,texto:texto};pintar();},
-      soltar:function(id){delete reg[id];var b=document.getElementById(id);if(b){b.textContent='sem ajuste';b.className='badge';var q=b.closest('.card');if(q)q.classList.remove('dado-velho');}},
       dia:dia,hora:hora
     };
   })();
@@ -692,43 +644,6 @@
   atualizarAjuste();
   setInterval(atualizarAjuste, 60000);
 
-  /* Ranges do WIN: o leitor digita o ajuste e a página calcula as faixas.
-     Nenhum dado da B3 é publicado aqui; o número fica só no navegador. */
-  (function(){
-    var CH='painel-ajuste-win',form=document.getElementById('aj-form'),campo=document.getElementById('aj-campo'),
-        aviso=document.getElementById('aj-aviso'),limpar=document.getElementById('aj-limpar'),padrao=aviso.textContent;
-    function dia(){return new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'America/Sao_Paulo'});}
-    function avisar(t,c){aviso.textContent=t;aviso.className='aj-aviso'+(c?' '+c:'');}
-    function ler(t){
-      t=String(t).trim();
-      if(!/^\d{5,6}([.,]0{1,2})?$/.test(t)&&!/^\d{2,3}\.\d{3}(,\d{1,2})?$/.test(t)) return NaN;
-      if(/^\d{2,3}\.\d{3}/.test(t)) t=t.replace('.','');
-      var v=Number(t.replace(',','.'));return v>=20000&&v<=900000?v:NaN;
-    }
-    function mostrar(a){
-      [['150',1.5],['125',1.25],['100',1],['075',0.75],['0625',0.625],['050',0.5]].forEach(function(p){
-        document.getElementById('range-mais-'+p[0]).textContent=a?fmt(Math.round(a*(1+p[1]/100))):'—';
-        document.getElementById('range-menos-'+p[0]).textContent=a?fmt(Math.round(a*(1-p[1]/100))):'—';
-      });
-      limpar.hidden=!a;
-    }
-    function situacao(d){
-      Idade.fixar('aj-badge',d!==dia(),(d===dia()?'digitado hoje':'velho · '+d.slice(0,5)));
-      if(d===dia()) avisar('Faixas do ajuste digitado hoje. Salvo só neste navegador.');
-      else avisar('Ajuste digitado em '+d.slice(0,5)+'. Confira na sua plataforma se já mudou.','velho');
-    }
-    var g=null;try{g=JSON.parse(localStorage.getItem(CH)||'null');}catch(e){}
-    if(g&&g.v>=20000&&g.v<=900000&&g.d){campo.value=fmt(g.v);mostrar(g.v);situacao(g.d);}
-    form.addEventListener('submit',function(ev){
-      ev.preventDefault();var v=ler(campo.value);
-      if(isNaN(v)){campo.setAttribute('aria-invalid','true');avisar('Digite só o número do ajuste, como 150.000.','erro');campo.focus();return;}
-      campo.removeAttribute('aria-invalid');campo.value=fmt(v);mostrar(v);g={v:v,d:dia()};situacao(g.d);
-      try{localStorage.setItem(CH,JSON.stringify(g));}catch(e){avisar('Faixas calculadas. Este navegador não deixou salvar o número.');}
-    });
-    limpar.addEventListener('click',function(){
-      try{localStorage.removeItem(CH);}catch(e){} g=null;Idade.soltar('aj-badge');campo.value='';campo.removeAttribute('aria-invalid');mostrar(0);avisar(padrao);campo.focus();
-    });
-  })();
 
   /* ===== Feed ao vivo: notícias RSS + termômetros ===== */
   function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
