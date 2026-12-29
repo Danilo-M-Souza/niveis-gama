@@ -537,7 +537,7 @@
     function hora(d){return d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:SP});}
     function ha(ts,agora){
       var m=Math.max(0,Math.round((agora-ts)/6e4)),d=new Date(ts);
-      return m<60?'há '+m+' min':m<1440?'há '+Math.floor(m/60)+' h'+(m%60&&m<600?' '+(m%60):''):dia(d);
+      return m<60?'há '+m+' min':m<1440?'há '+Math.floor(m/60)+' h'+(m%60&&m<600?' '+(m%60)+' min':''):dia(d);
     }
     function noite(){ /* fora de 8h–20h em dia útil o robô atualiza de hora em hora */
       var d=new Date(Date.now()+fuso(SP)),h=d.getUTCHours();return d.getUTCDay()%6===0||h<8||h>=20;
