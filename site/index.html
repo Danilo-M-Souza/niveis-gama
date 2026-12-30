@@ -67,6 +67,16 @@
   .cal tr.passou td{opacity:.45}
   .cal tr.proximo td{background:var(--panel2)}
   .cal tr.proximo .hora b{color:var(--gold)}
+  /* curva de juros */
+  .cv-t{font-size:20px;font-weight:700}.cv-m{font-size:13px;line-height:1.5;margin-top:2px}
+  .cv-l{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted);margin-top:8px}
+  .cv-l i{display:inline-block;width:22px;border-top:2px solid var(--gold);margin-right:6px;vertical-align:middle}.cv-l i.b{border-top:2px dashed var(--muted)}
+  .cv-g{stroke:var(--border);stroke-width:1}.cv-a{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linejoin:round}
+  .cv-b{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4;opacity:.8}
+  .cv-pa{fill:var(--gold);stroke:var(--panel);stroke-width:2}.cv-pb{fill:var(--muted);stroke:var(--panel);stroke-width:1.5}
+  .curva svg{display:block}.curva text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round;text-anchor:middle;font-variant-numeric:tabular-nums}
+  .cv-v{fill:var(--text);font-size:13px;font-weight:700}.cv-d{fill:var(--muted);font-size:11.5px}.cv-x{fill:var(--muted);font-size:12px}
+  .cv-n{margin-top:6px;font-size:13px}.cv-n summary{cursor:pointer;color:var(--muted);padding:6px 0}
   /* termômetros */
   .thermo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
   .tcard{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
@@ -222,6 +232,19 @@
     </div>
   </header>
 
+  <!-- CURVAS DE JUROS -->
+  <section class="juros" data-zone="juros" data-accept="card">
+    <section class="card" data-drag-id="card-di" data-drag-group="card">
+      <h2><span class="title">Curva de juros — Brasil (Tesouro Prefixado)</span> <span class="badge delay" id="jbr-badge">…</span></h2>
+      <div class="curva" id="curva-br"><p class="cv-m">Carregando taxas…</p></div>
+      <p class="note"><span id="jbr-nota"></span> Um dado por dia: mostra o rumo da curva, não o DI do minuto.</p>
+    </section>
+    <section class="card" data-drag-id="card-treasuries" data-drag-group="card">
+      <h2><span class="title">Curva de juros — EUA (Treasuries)</span> <span class="badge delay" id="tre-badge" title="Idade do dado">…</span></h2>
+      <div class="curva" id="curva-us"><p class="cv-m">Carregando taxas…</p></div>
+      <p class="note" id="tre-note"></p>
+    </section>
+  </section>
   <!-- TERMÔMETROS -->
   <section class="thermo" data-zone="termometros" data-accept="tcard">
     <div class="tcard" data-drag-id="card-t-10y" data-drag-group="tcard">
@@ -264,30 +287,6 @@
       <div class="val" id="t-ibov-val">—</div>
       <div class="chg" id="t-ibov-chg">aguardando leitura</div>
     </div>
-  </section>
-
-  <!-- JUROS: TREASURIES + DI LADO A LADO, ABAIXO DOS TERMÔMETROS -->
-  <section class="juros" data-zone="juros" data-accept="card">
-    <section class="card" data-drag-id="card-treasuries" data-drag-group="card">
-      <h2><span class="title">Títulos — Treasuries</span> <span class="badge delay" id="tre-badge" title="Idade do dado">…</span></h2>
-      <table>
-        <tr><th>Prazo</th><th>Yield</th><th>Var. dia</th></tr>
-        <tr><td>US 2Y</td><td><span id="tre-2y-val">—</span></td><td class="flat"><span id="tre-2y-chg">—</span></td></tr>
-        <tr><td>US 5Y</td><td><span id="tre-5y-val">—</span></td><td class="up"><span id="tre-5y-chg">—</span></td></tr>
-        <tr class="hl"><td>US 10Y</td><td><span id="tre-10y-val">—</span></td><td class="up"><span id="tre-10y-chg">—</span></td></tr>
-        <tr><td>US 30Y</td><td><span id="tre-30y-val">—</span></td><td class="up"><span id="tre-30y-chg">—</span></td></tr>
-      </table>
-      <p class="note">O 10Y é o termômetro principal: precifica crédito, hipoteca e valuation. <span id="tre-note"></span></p>
-    </section>
-
-    <section class="card" data-drag-id="card-di" data-drag-group="card">
-      <h2><span class="title">Juros Brasil — Tesouro Prefixado</span> <span class="badge delay" id="jbr-badge">…</span></h2>
-      <table>
-        <thead><tr><th>Vencimento</th><th>Taxa</th><th id="jbr-comp">Variação</th></tr></thead>
-        <tbody id="jbr-linhas"><tr><td colspan="3">Carregando taxas…</td></tr></tbody>
-      </table>
-      <p class="note"><span id="jbr-nota"></span> Fechamento diário: mostra o rumo da curva, não o DI do minuto. O DI ao vivo fica na sua plataforma.</p>
-    </section>
   </section>
 
   <div class="grid">
@@ -394,7 +393,7 @@
     <b>Fontes e atraso</b> — o selo de cada quadro mostra a idade do dado na fonte. Se ele passa do limite com o mercado aberto, o quadro apaga e o selo fica vermelho.
     <ul id="fontes-lista" style="margin:6px 0 6px 18px">
       <li><b>Termômetros (10Y, DXY, VIX, WTI, USD/BRL, Bitcoin, Ethereum, Ibovespa):</b> Yahoo Finance, com o atraso da fonte. O robô do site lê a cada 15 min aproximadamente; de madrugada pode ficar horas sem ler. Se o dólar passar de 40 min, a página tenta a AwesomeAPI. O Ibovespa é o índice à vista, não o futuro.</li>
-      <li><b>Treasuries:</b> 5, 10 e 30 anos pelo Yahoo (índices CBOE); 2 anos é a taxa oficial diária do Tesouro dos EUA.</li>
+      <li><b>Treasuries:</b> 5, 10 e 30 anos pelo Yahoo (índices CBOE); 2 anos é a taxa oficial diária do Tesouro dos EUA, que só sai no fim do dia. A inclinação compara 5 e 30 anos.</li>
       <li><b>Juros Brasil:</b> Tesouro Prefixado, taxas de compra da manhã, dados abertos do Tesouro Nacional (ODbL), um dado por dia útil. Selic: Banco Central. Não é o DI futuro.</li>
       <li><b>Mapa de gama, GEX e DEX (MNQ):</b> cálculo próprio sobre opções do Nasdaq-100 (fonte CBOE, atraso de cerca de 15 min). Sai por uma rotina separada, em geral só quando algum nível muda, e pode falhar ou atrasar. O selo conta desde a última mudança publicada. Níveis em teste.</li>
       <li><b>Ajuste CME (MNQ):</b> fechamento anterior do contrato no Yahoo, com faixas de ±0,75% e ±1,50%. O ajuste novo entra por volta das 20h de Brasília.</li>
@@ -407,6 +406,67 @@
   </footer>
 
 </div>
+<script>
+/* ===== Curva de juros: agora contra o anterior, do curto ao longo =====
+   pts: [{r:'10 anos', x:10, a:5.06, b:5.04}]  a = agora, b = anterior; qualquer um pode faltar.
+   Usada também pela versão do PC (suco_local.pyw), com os DIs do Profit. */
+(function(){
+  function n(v,d){return v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function sn(v){return (v>=.05?'+':v<=-.05?'−':'')+n(Math.abs(v),1);}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
+  function leitura(p,q){
+    var dc=(p.a-p.b)*100,dl=(q.a-q.b)*100,inc=dl-dc,t,m;
+    if(Math.abs(inc)<1){var md=(dc+dl)/2;t=Math.abs(md)<1?'Curva parada':md>0?'Curva inteira subindo':'Curva inteira caindo';m='Curto e longo andaram quase igual.';}
+    else if(inc>0){t='Curva empinando';m=dl>0&&dc<0?'O curto cai e o longo sobe.':dl>0?'O longo sobe mais que o curto.':'O curto cai mais que o longo.';}
+    else{t='Curva achatando';m=dl<0&&dc>0?'O longo cai e o curto sobe.':dl<0?'O longo cai mais que o curto.':'O curto sobe mais que o longo.';}
+    return {t:t,m:m+' '+q.r+' menos '+p.r+': '+sn((q.a-p.a)*100)+' pb, antes '+sn((q.b-p.b)*100)+' pb.'};
+  }
+  function desenho(W,pts,rot){
+    var H=236,T=44,B=30,L=30,g=pts.length>5,ok=pts.filter(function(p){return p.a!=null;});
+    var xs=pts.map(function(p){return Math.sqrt(p.x);}),x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs);
+    function X(p){return L+(Math.sqrt(p.x)-x0)/((x1-x0)||1)*(W-2*L);}
+    var vs=[];pts.forEach(function(p){if(p.a!=null)vs.push(p.a);if(p.b!=null)vs.push(p.b);});
+    var lo=Math.min.apply(0,vs),hi=Math.max.apply(0,vs),pad=Math.max((hi-lo)*.12,.03);lo-=pad;hi+=pad;
+    function Y(v){return T+(hi-v)/(hi-lo)*(H-T-B);}
+    function linha(k){return pts.filter(function(p){return p[k]!=null;}).map(function(p,i){return (i?'L':'M')+X(p).toFixed(1)+' '+Y(p[k]).toFixed(1);}).join('');}
+    /* rótulos: primeiro e último sempre; os do meio só se couberem */
+    var min=g?47:62,ult=X(pts[pts.length-1]),ant=-999,ver=pts.map(function(p,i){
+      var x=X(p),v=i===pts.length-1||(x-ant>=min&&ult-x>=min)||i===0;if(v)ant=x;return v;});
+    var h='';
+    [0,.5,1].forEach(function(k){var y=T+k*(H-T-B);h+='<line x1="4" x2="'+(W-4)+'" y1="'+y+'" y2="'+y+'" class="cv-g"/>';});
+    h+='<path d="'+linha('b')+'" class="cv-b"/><path d="'+linha('a')+'" class="cv-a"/>';
+    pts.forEach(function(p){if(p.b!=null)h+='<circle cx="'+X(p)+'" cy="'+Y(p.b)+'" r="3" class="cv-pb"/>';if(p.a!=null)h+='<circle cx="'+X(p)+'" cy="'+Y(p.a)+'" r="4.5" class="cv-pa"/>';});
+    pts.forEach(function(p,i){
+      var x=X(p),d=p.a==null||p.b==null?null:(p.a-p.b)*100,topo=Y(Math.max(p.a==null?-1e9:p.a,p.b==null?-1e9:p.b));
+      if(ver[i]){
+        if(p.a!=null) h+='<text x="'+x+'" y="'+(topo-24)+'" class="cv-v">'+n(p.a,2)+(g?'':'%')+'</text>';
+        if(d!=null) h+='<text x="'+x+'" y="'+(topo-11)+'" class="cv-d">'+(Math.abs(d)<.05?'0':(d>0?'▲ ':'▼ ')+n(Math.abs(d),1))+(g?'':' pb')+'</text>';
+        h+='<text x="'+x+'" y="'+(H-8)+'" class="cv-x">'+esc(p.r)+'</text>';
+      }
+      h+='<rect x="'+(x-20)+'" y="0" width="40" height="'+H+'" fill="transparent"><title>'+esc(p.r)+(p.a==null?'':': agora '+n(p.a,3)+'%')+(p.b==null?'':', antes '+n(p.b,3)+'%')+'</title></rect>';
+    });
+    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" role="img" aria-label="'+esc(rot+': '+ok.map(function(p){return p.r+' '+n(p.a,2)+'%';}).join(', '))+'">'+h+'</svg>';
+  }
+  /* el: caixa; op: {curto,longo: rótulos usados na inclinação, antes: nome da linha tracejada, rotulo, falta} */
+  window.sucoCurva=function(el,pts,op){
+    if(!el) return;
+    var W=Math.round(el.clientWidth);if(W<200) W=320;
+    var chave=W+JSON.stringify(pts);if(el._chave===chave) return;
+    el._chave=chave;el._pts=pts;el._op=op;
+    if(!el._obs&&window.ResizeObserver){el._obs=new ResizeObserver(function(){sucoCurva(el,el._pts,el._op);});el._obs.observe(el);}
+    var ok=pts.filter(function(p){return p.a!=null;}),par=pts.filter(function(p){return p.a!=null&&p.b!=null;});
+    if(ok.length<2){el.innerHTML='<p class="cv-m">Esperando negócios para desenhar a curva.</p>';return;}
+    function acha(l,padrao){for(var i=0;i<l.length;i++){var p=par.filter(function(q){return q.r===l[i];})[0];if(p)return p;}return padrao;}
+    var c=acha(op.curto||[],par[0]),l=acha(op.longo||[],par[par.length-1]),lt=c&&l&&c.x<l.x?leitura(c,l):null;
+    var aberto=el.querySelector('details')&&el.querySelector('details').open;
+    el.innerHTML=(lt?'<div class="cv-t">'+lt.t+'</div><p class="cv-m">'+esc(lt.m)+'</p>':'')+
+      '<div class="cv-l"><span><i></i>Agora</span><span><i class="b"></i>'+esc(op.antes)+'</span><span>▲▼ variação em pb</span></div>'+desenho(W,pts,op.rotulo)+
+      '<details class="cv-n"'+(aberto?' open':'')+'><summary>Ver números</summary><table><tr><th>Prazo</th><th>Agora</th><th>Antes</th><th>Var.</th></tr>'+pts.map(function(p){
+        var d=p.a==null||p.b==null?null:(p.a-p.b)*100;
+        return '<tr><td>'+esc(p.r)+'</td><td>'+(p.a==null?esc(op.falta||'—'):n(p.a,3)+'%')+'</td><td>'+(p.b==null?'—':n(p.b,3)+'%')+'</td><td class="'+(d>=.05?'up':d<=-.05?'down':'flat')+'">'+(d==null?'—':sn(d)+' pb')+'</td></tr>';}).join('')+'</table></details>';
+  };
+})();
+</script>
 <script>
 (function(){
   /* ===== Tema Dark/Light (dark padrão, preferência salva) ===== */
@@ -736,21 +796,18 @@
     var lido=Date.parse(j.gerado_em);
     var mapa=[['t-10y',3,'%'],['t-dxy',2,''],['t-vix',2,''],['t-wti',2,''],['t-btc',0,''],['t-eth',0,''],['t-ibov',0,'']];
     mapa.forEach(function(m){var q=j.quotes[m[0]];if(q){setQuote(m[0],q.preco,q.chg_pct,m[1],m[2],msDe(q,lido));}});
-    var y2=j.quotes['tre-2y'];
-    if(y2&&y2.data){
-      document.getElementById('tre-2y-val').textContent=fmtBR(y2.preco,2)+'%';
-      var c2=document.getElementById('tre-2y-chg');c2.textContent=y2.chg_pct==null?'—':(y2.chg_pct>=0?'+':'')+fmtBR(y2.chg_pct,2)+'%';
-      c2.parentElement.className=y2.chg_pct>0?'up':y2.chg_pct<0?'down':'flat';
+    var y2=j.quotes['tre-2y'],y10=j.quotes['tre-10y'],pts=[];
+    if(y2&&y10&&y10.ts){ /* o 2Y oficial só sai no fim do dia: antes disso, ele é o ponto de ontem */
+      var hojeUS=new Date(y10.ts*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'}),doDia=y2.data>=hojeUS;
+      pts.push({r:'2 anos',x:2,a:doDia?y2.preco:null,b:doDia?(y2.chg_pct==null?null:y2.preco/(1+y2.chg_pct/100)):y2.preco});
     }
-    ['tre-5y','tre-10y','tre-30y'].forEach(function(id){
-      var q=j.quotes[id];if(!q)return;
-      var v=document.getElementById(id+'-val'),c=document.getElementById(id+'-chg');
-      if(v)v.textContent=fmtBR(q.preco,3)+'%';
-      if(c&&q.chg_pct!=null){c.textContent=(q.chg_pct>=0?'+':'')+fmtBR(q.chg_pct,2)+'%';c.parentElement.className=q.chg_pct>0?'up':q.chg_pct<0?'down':'flat';}
+    [['tre-5y','5 anos',5],['tre-10y','10 anos',10],['tre-30y','30 anos',30]].forEach(function(m){
+      var q=j.quotes[m[0]];if(q) pts.push({r:m[1],x:m[2],a:q.preco,b:q.chg_pct==null?null:q.preco/(1+q.chg_pct/100)});
     });
+    sucoCurva(document.getElementById('curva-us'),pts,{curto:['5 anos'],longo:['30 anos'],antes:'Dia anterior',rotulo:'Curva dos Estados Unidos',falta:'sai no fim do dia'});
     Idade.marcar('tre-badge',msDe(j.quotes['tre-10y'],lido),REGRA['t-10y']);
     var nota=document.getElementById('tre-note');
-    if(nota)nota.textContent='5Y/10Y/30Y via Yahoo (índices CBOE, com atraso da fonte)'+(y2&&y2.data?'; 2Y é a taxa oficial diária do Tesouro dos EUA, de '+y2.data.split('-').reverse().slice(0,2).join('/'):'')+'.';
+    if(nota)nota.textContent='Juro longo americano em alta costuma pesar contra o Nasdaq. 5, 10 e 30 anos pelo Yahoo, com atraso; o de 2 anos é a taxa oficial diária'+(y2&&y2.data?', de '+y2.data.split('-').reverse().slice(0,2).join('/'):'')+', e fica fora da conta da inclinação.';
     return true;
   }
   function carregarTermometros(){
@@ -762,15 +819,6 @@
         /* sem cotacoes.json publicado: tenta Yahoo direto/proxy, fallback rotulado */
         mapa.forEach(function(m){
           yahoo(m[1]).then(function(q){setQuote(m[0],q.preco,q.chg,m[2],m[3],q.ts*1000);}).catch(function(){});
-        });
-        [['tre-5y','^FVX'],['tre-10y','^TNX'],['tre-30y','^TYX']].forEach(function(m){
-          yahoo(m[1]).then(function(q){
-            var v=document.getElementById(m[0]+'-val'),c=document.getElementById(m[0]+'-chg');
-            if(v)v.textContent=fmtBR(q.preco,3)+'%';
-            if(c&&q.chg!=null){c.textContent=(q.chg>=0?'+':'')+fmtBR(q.chg,2)+'%';c.parentElement.className=q.chg>0?'up':q.chg<0?'down':'flat';}
-            Idade.marcar('tre-badge',q.ts*1000,REGRA['t-10y']);
-            document.getElementById('tre-note').textContent='5Y/10Y/30Y via Yahoo (indices CBOE, delay da fonte).';
-          }).catch(function(){});
         });
       });
   }
@@ -913,11 +961,9 @@
   /* ===== Juros Brasil: Tesouro Prefixado, dado diário ===== */
   function carregarJurosBR(){
     fetch('../juros_br.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
-      document.getElementById('jbr-linhas').innerHTML=j.taxas.map(function(x){
-        var p=x.vencimento.split('-'),v=x.var_pb;
-        return '<tr><td>'+esc(p[1]+'/'+p[0])+'</td><td>'+fmtBR(x.taxa,2)+'%</td><td class="'+(v>0?'up':v<0?'down':'flat')+'">'+(v==null?'—':(v>0?'+':'')+fmtBR(v,0)+' pb')+'</td></tr>';
-      }).join('');
-      document.getElementById('jbr-comp').textContent='vs '+fxData(j.comparado_com);
+      sucoCurva(document.getElementById('curva-br'),j.taxas.map(function(x){
+        return {r:'jan/'+x.vencimento.slice(2,4),x:Math.max(.1,(Date.parse(x.vencimento)-Date.parse(j.data_base))/31557600000),a:x.taxa,b:x.var_pb==null?null:x.taxa-x.var_pb/100};
+      }),{antes:'Dado de '+fxData(j.comparado_com),rotulo:'Curva do Brasil'});
       document.getElementById('jbr-nota').textContent=(j.selic?'Selic em '+fmtBR(j.selic,2)+'%. ':'')+'Taxas de compra do Tesouro Direto na manhã de '+fxData(j.data_base)+'.';
       var velho=uteisAte(j.data_base)>3;Idade.fixar('jbr-badge',velho,(velho?'velho · ':'dado de ')+fxData(j.data_base));
     }).catch(function(){});
