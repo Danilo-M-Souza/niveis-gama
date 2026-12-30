@@ -1,7 +1,7 @@
 {
   "fontes": {
     "eua": {
-      "lido_em": "2026-12-29T23:12:48-03:00",
+      "lido_em": "2026-12-30T00:03:16-03:00",
       "eventos": [
         {
           "quando": "2026-12-28T10:30:00-03:00",
@@ -114,7 +114,7 @@
       ]
     },
     "ibge": {
-      "lido_em": "2026-12-29T23:12:48-03:00",
+      "lido_em": "2026-12-30T00:03:16-03:00",
       "eventos": [
         {
           "quando": "2027-01-15T09:00:00-03:00",
@@ -147,15 +147,6 @@
           "quando": "2027-01-07T09:00:00-03:00",
           "evento": "Produção industrial (PIM) (11/2026)",
           "original": "Pesquisa Industrial Mensal: Produção Física - Brasil",
-          "pais": "Brasil",
-          "impacto": 2,
-          "projecao": "",
-          "anterior": ""
-        },
-        {
-          "quando": "2026-12-29T09:00:00-03:00",
-          "evento": "Desemprego (PNAD Contínua) (11/2026)",
-          "original": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
           "pais": "Brasil",
           "impacto": 2,
           "projecao": "",
