@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-29T23:03:17-03:00",
+  "gerado_em": "2026-12-29T23:12:48-03:00",
   "fonte": "Yahoo Finance (delay da fonte); US 2Y: Tesouro dos EUA, taxa diária",
   "quotes": {
     "t-10y": {
@@ -9,9 +9,9 @@
       "simbolo": "^TNX"
     },
     "t-dxy": {
-      "preco": 106.787,
-      "chg_pct": -0.018,
-      "ts": 1798595595,
+      "preco": 106.789,
+      "chg_pct": -0.016,
+      "ts": 1798596166,
       "simbolo": "DX-Y.NYB"
     },
     "t-vix": {
@@ -21,9 +21,9 @@
       "simbolo": "^VIX"
     },
     "t-wti": {
-      "preco": 78.43,
-      "chg_pct": -0.633,
-      "ts": 1798595585,
+      "preco": 78.26,
+      "chg_pct": -0.849,
+      "ts": 1798596164,
       "simbolo": "CL=F"
     },
     "t-ibov": {
@@ -33,15 +33,15 @@
       "simbolo": "^BVSP"
     },
     "t-btc": {
-      "preco": 48118.96,
-      "chg_pct": 0.177,
-      "ts": 1798596191,
+      "preco": 48146.26,
+      "chg_pct": 0.234,
+      "ts": 1798596759,
       "simbolo": "BTC-USD"
     },
     "t-eth": {
-      "preco": 1538.6,
-      "chg_pct": 0.152,
-      "ts": 1798596190,
+      "preco": 1539.26,
+      "chg_pct": 0.194,
+      "ts": 1798596762,
       "simbolo": "ETH-USD"
     },
     "tre-5y": {
@@ -65,7 +65,7 @@
     "t-brl": {
       "preco": 5.6739,
       "chg_pct": 0.0,
-      "ts": 1798595809,
+      "ts": 1798596766,
       "simbolo": "BRL=X"
     },
     "tre-2y": {
