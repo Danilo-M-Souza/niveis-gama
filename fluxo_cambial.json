@@ -1,30 +1,26 @@
 {
-  "dados_ate": "2026-12-18",
-  "divulgado_em": "2026-12-23",
-  "proxima": "2026-12-30",
+  "dados_ate": "2026-12-24",
+  "divulgado_em": "2026-12-30",
+  "proxima": "2027-01-06",
   "semana": {
-    "rotulo": "14 a 18/12",
-    "comercial": -0.66,
-    "financeiro": -2.182,
-    "total": -2.842
+    "rotulo": "21 a 24/12",
+    "comercial": 0.011,
+    "financeiro": -2.191,
+    "total": -2.18
   },
   "mes": {
-    "rotulo": "Dezembro, até 18",
-    "comercial": 1.682,
-    "financeiro": -4.316,
-    "total": -2.634
+    "rotulo": "Dezembro, até 24",
+    "comercial": 1.693,
+    "financeiro": -6.507,
+    "total": -4.814
   },
   "ano": {
-    "rotulo": "2026, até 18/12",
-    "comercial": 61.082,
-    "financeiro": -38.646,
-    "total": 22.437
+    "rotulo": "2026, até 24/12",
+    "comercial": 61.093,
+    "financeiro": -40.837,
+    "total": 20.257
   },
   "semanas": [
-    [
-      "19 a 23/10",
-      3.556
-    ],
     [
       "26 a 30/10",
       9.865
@@ -56,9 +52,13 @@
     [
       "14 a 18/12",
       -2.842
+    ],
+    [
+      "21 a 24/12",
+      -2.18
     ]
   ],
-  "leitura": "Os dois canais ficaram negativos na semana. O ano tem entrada líquida de dólares.",
+  "leitura": "Na semana, entrou dólar pelo comercial e saiu pelo financeiro. O ano tem entrada líquida de dólares.",
   "edicoes": [
     {
       "data": "2026-12-18",
