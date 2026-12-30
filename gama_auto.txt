@@ -1,13 +1,13 @@
 call_wall=27865
 put_wall=27265
-gamma_flip=27578
+gamma_flip=27563
 call_wall_dia=28065
 put_wall_dia=27715
-gamma_flip_dia=27823
+gamma_flip_dia=27817
 deslocamento=-265
 data=2026-12-30
 fonte=CBOE_proprio
 gex_sinal=positivo
 dex_sinal=positivo
-gex_valor_usd_bi=1.61
-dex_valor_usd_bi=55.37
+gex_valor_usd_bi=1.37
+dex_valor_usd_bi=55.27
