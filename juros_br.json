@@ -1,29 +1,29 @@
 {
-  "lido_em": "2026-12-30T06:51:43-03:00",
-  "data_base": "2026-12-28",
-  "comparado_com": "2026-12-23",
+  "lido_em": "2026-12-30T15:00:21-03:00",
+  "data_base": "2026-12-29",
+  "comparado_com": "2026-12-28",
   "fonte": "Tesouro Direto, taxas de compra da manhã (dados abertos, ODbL); Selic: Banco Central, SGS 432",
   "selic": 13.75,
   "taxas": [
     {
       "vencimento": "2028-01-01",
-      "taxa": 13.48,
-      "var_pb": -6.0
+      "taxa": 13.5,
+      "var_pb": 2.0
     },
     {
       "vencimento": "2029-01-01",
-      "taxa": 13.43,
-      "var_pb": -4.0
+      "taxa": 13.49,
+      "var_pb": 6.0
     },
     {
       "vencimento": "2031-01-01",
-      "taxa": 13.72,
-      "var_pb": 3.0
+      "taxa": 13.8,
+      "var_pb": 8.0
     },
     {
       "vencimento": "2032-01-01",
-      "taxa": 13.85,
-      "var_pb": 6.0
+      "taxa": 13.92,
+      "var_pb": 7.0
     }
   ]
 }
