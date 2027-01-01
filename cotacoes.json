@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2027-01-01T15:50:00-03:00",
+  "gerado_em": "2027-01-01T17:28:03-03:00",
   "fonte": "Yahoo Finance (delay da fonte); US 2Y: Tesouro dos EUA, taxa diária",
   "quotes": {
     "t-10y": {
@@ -33,15 +33,15 @@
       "simbolo": "^BVSP"
     },
     "t-btc": {
-      "preco": 49008.51,
-      "chg_pct": -0.636,
-      "ts": 1798829388,
+      "preco": 48909.67,
+      "chg_pct": -0.837,
+      "ts": 1798835271,
       "simbolo": "BTC-USD"
     },
     "t-eth": {
-      "preco": 1613.69,
-      "chg_pct": 1.006,
-      "ts": 1798829388,
+      "preco": 1606.36,
+      "chg_pct": 0.547,
+      "ts": 1798835270,
       "simbolo": "ETH-USD"
     },
     "tre-5y": {
